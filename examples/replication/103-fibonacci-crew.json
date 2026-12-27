@@ -1,0 +1,537 @@
+{
+  "task": "fibonacci",
+  "key": "fibonacci",
+  "spec_title": "Fibonacci function",
+  "signature": "fibonacci(n)",
+  "contract": "Return Fibonacci number n, starting with F(0)=0 and F(1)=1. Use iteration. Raise TypeError for bool or non-integers, ValueError for negative integers.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "crew",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 53028,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "edges": "model",
+    "draft": "model",
+    "review": "static",
+    "baseline": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Planner",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 12434,
+      "response": true,
+      "completion_tokens": 68,
+      "prompt_tokens": 97
+    },
+    {
+      "agent": "Coder-B",
+      "stage": "edges",
+      "start_ms": 12435,
+      "end_ms": 40907,
+      "response": true,
+      "completion_tokens": 109,
+      "prompt_tokens": 236
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "draft",
+      "start_ms": 12436,
+      "end_ms": 44343,
+      "response": true,
+      "completion_tokens": 126,
+      "prompt_tokens": 225
+    },
+    {
+      "agent": "Tester",
+      "stage": "baseline",
+      "start_ms": 44349,
+      "end_ms": 52607,
+      "response": true,
+      "completion_tokens": 35,
+      "prompt_tokens": 206
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "bool-input",
+      "text": "Should raise TypeError for boolean input",
+      "expr": "fibonacci(True)",
+      "expected_repr": "",
+      "raises": "TypeError"
+    },
+    {
+      "id": "negative-number",
+      "text": "Should raise ValueError for negative integers",
+      "expr": "fibonacci(-1)",
+      "expected_repr": "",
+      "raises": "ValueError"
+    },
+    {
+      "id": "large-positive-number",
+      "text": "Should handle large positive integers correctly",
+      "expr": "fibonacci(100)",
+      "expected_repr": "354224848179261915075",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": 0,
+      "index": null,
+      "expr": "fibonacci(0)",
+      "expected_repr": "0",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 1,
+      "index": null,
+      "expr": "fibonacci(1)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": -1,
+      "index": null,
+      "expr": "fibonacci(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_bool_input",
+      "arg": true,
+      "index": null,
+      "expr": "fibonacci(True)",
+      "expected_repr": "",
+      "raises": "TypeError",
+      "origin": "coder-b:bool-input",
+      "source_finding": "Should raise TypeError for boolean input"
+    },
+    {
+      "name": "test_coder_b_negative_number",
+      "arg": -1,
+      "index": null,
+      "expr": "fibonacci(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "coder-b:negative-number",
+      "source_finding": "Should raise ValueError for negative integers"
+    },
+    {
+      "name": "test_coder_b_large_positive_number",
+      "arg": 100,
+      "index": null,
+      "expr": "fibonacci(100)",
+      "expected_repr": "354224848179261915075",
+      "raises": "",
+      "origin": "coder-b:large-positive-number",
+      "source_finding": "Should handle large positive integers correctly"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Freeze fibonacci(n)",
+      "detail": "Return Fibonacci number n, starting with F(0)=0 and F(1)=1. Use iteration. Raise TypeError for bool or non-integers, ValueError for negative integers.",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Contract shared with both coders",
+      "detail": "**Coder-A:** Implement the Fibonacci function using an iterative approach. Ensure to handle TypeError for non-integer and bool inputs, and ValueError for negative integers. **Coder-B:** Independently verify the correctness of Coder-A's implementation by testing various cases, including edge cases like F(0), F(1), and negative numbers.",
+      "elapsed_ms": 12434,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Prepare the first revision",
+      "detail": "",
+      "elapsed_ms": 12434,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 5,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Find independent edge cases",
+      "detail": "",
+      "elapsed_ms": 12435,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 6,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "3 proposed edge cases",
+      "detail": "bool-input · Should raise TypeError for boolean input  fibonacci(True)\nnegative-number · Should raise ValueError for negative integers  fibonacci(-1)\nlarge-positive-number · Should handle large positive integers correctly  fibonacci(100)",
+      "elapsed_ms": 40909,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 7,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Draft ready · fibonacci",
+      "detail": "def fibonacci(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if isinstance(n, bool):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n",
+      "elapsed_ms": 44343,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 8,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Check the signature and each probe",
+      "detail": "",
+      "elapsed_ms": 44345,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Signature checked · 3 verified probes",
+      "detail": "fibonacci has no docstring\nfibonacci has no return type annotation\nfibonacci parameters lack type annotations\nbool-input → fibonacci(True) checked against fibonacci\nnegative-number → fibonacci(-1) checked against fibonacci\nlarge-positive-number → fibonacci(100) checked against fibonacci",
+      "elapsed_ms": 44349,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Build the baseline and freeze the suite",
+      "detail": "",
+      "elapsed_ms": 44349,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [tester-baseline] \ntest_baseline_1 [tester-baseline] \ntest_baseline_2 [tester-baseline] \ntest_coder_b_bool_input [coder-b:bool-input] Should raise TypeError for boolean input\ntest_coder_b_negative_number [coder-b:negative-number] Should raise ValueError for negative integers\ntest_coder_b_large_positive_number [coder-b:large-positive-number] Should handle large positive integers correctly",
+      "elapsed_ms": 52608,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_bool_input ... ok\ntest_coder_b_negative_number ... ok\ntest_coder_b_large_positive_number ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 52777,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 13,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 52777,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 53028,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def fibonacci(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if isinstance(n, bool):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n",
+      "sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": 0,
+            "index": null,
+            "expr": "fibonacci(0)",
+            "expected_repr": "0",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "0"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 1,
+            "index": null,
+            "expr": "fibonacci(1)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "1"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": -1,
+            "index": null,
+            "expr": "fibonacci(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_coder_b_bool_input",
+            "arg": true,
+            "index": null,
+            "expr": "fibonacci(True)",
+            "expected_repr": "",
+            "raises": "TypeError",
+            "origin": "coder-b:bool-input",
+            "source_finding": "Should raise TypeError for boolean input",
+            "status": "pass",
+            "actual": "raises TypeError"
+          },
+          {
+            "name": "test_coder_b_negative_number",
+            "arg": -1,
+            "index": null,
+            "expr": "fibonacci(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "coder-b:negative-number",
+            "source_finding": "Should raise ValueError for negative integers",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_coder_b_large_positive_number",
+            "arg": 100,
+            "index": null,
+            "expr": "fibonacci(100)",
+            "expected_repr": "354224848179261915075",
+            "raises": "",
+            "origin": "coder-b:large-positive-number",
+            "source_finding": "Should handle large positive integers correctly",
+            "status": "pass",
+            "actual": "354224848179261915075"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_bool_input ... ok\ntest_coder_b_negative_number ... ok\ntest_coder_b_large_positive_number ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "fibonacci has no docstring",
+        "fibonacci has no return type annotation",
+        "fibonacci parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_bool_input",
+      "origin": "coder-b:bool-input",
+      "finding": "Should raise TypeError for boolean input",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_negative_number",
+      "origin": "coder-b:negative-number",
+      "finding": "Should raise ValueError for negative integers",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_large_positive_number",
+      "origin": "coder-b:large-positive-number",
+      "finding": "Should handle large positive integers correctly",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -7,
+          "index": null,
+          "expr": "fibonacci(-7)",
+          "expected_repr": "",
+          "raises": "ValueError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": false,
+          "index": null,
+          "expr": "fibonacci(False)",
+          "expected_repr": "",
+          "raises": "TypeError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises TypeError"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 12,
+          "index": null,
+          "expr": "fibonacci(12)",
+          "expected_repr": "144",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "144"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -7,
+          "index": null,
+          "expr": "fibonacci(-7)",
+          "expected_repr": "",
+          "raises": "ValueError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": false,
+          "index": null,
+          "expr": "fibonacci(False)",
+          "expected_repr": "",
+          "raises": "TypeError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises TypeError"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 12,
+          "index": null,
+          "expr": "fibonacci(12)",
+          "expected_repr": "144",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "144"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 3,
+    "baseline_passed": 3,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9",
+    "extra_failures": 0
+  },
+  "final_code": "def fibonacci(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if isinstance(n, bool):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_bool_input ... ok\ntest_coder_b_negative_number ... ok\ntest_coder_b_large_positive_number ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Fibonacci function\n\n**LIVE MODE** · PASSED\nRequested live · crew · 0 repair(s) · 53028 ms\n\nReturn Fibonacci number n, starting with F(0)=0 and F(1)=1. Use iteration. Raise TypeError for bool or non-integers, ValueError for negative integers.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\nedges → model\ndraft → model\nreview → static\nbaseline → model\nexecution → local\nvalidation → local\n```\n\n## Same draft, different tests\nBaseline passed 3/3. With Coder-B, 6/6 passed. 0 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [tester-baseline]\nfibonacci(0) → 0\n```\n```text\ntest_baseline_1 [tester-baseline]\nfibonacci(1) → 1\n```\n```text\ntest_baseline_2 [tester-baseline]\nfibonacci(-1) → raises ValueError\n```\n```text\ntest_coder_b_bool_input [coder-b:bool-input]\nfibonacci(True) → raises TypeError\nShould raise TypeError for boolean input\n```\n```text\ntest_coder_b_negative_number [coder-b:negative-number]\nfibonacci(-1) → raises ValueError\nShould raise ValueError for negative integers\n```\n```text\ntest_coder_b_large_positive_number [coder-b:large-positive-number]\nfibonacci(100) → 354224848179261915075\nShould handle large positive integers correctly\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9\n```python\ndef fibonacci(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if isinstance(n, bool):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```\n```text\nfibonacci has no docstring\nfibonacci has no return type annotation\nfibonacci parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_bool_input ... ok\ntest_coder_b_negative_number ... ok\ntest_coder_b_large_positive_number ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  fibonacci(-7)  expected raises ValueError  observed raises ValueError\npass  fibonacci(False)  expected raises TypeError  observed raises TypeError\npass  fibonacci(12)  expected 144  observed 144\n```\n\nFinal · 3/3\n```text\npass  fibonacci(-7)  expected raises ValueError  observed raises ValueError\npass  fibonacci(False)  expected raises TypeError  observed raises TypeError\npass  fibonacci(12)  expected 144  observed 144\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Planner [plan] Freeze fibonacci(n)\n03. 12434 ms  Planner [plan] Contract shared with both coders\n04. 12434 ms  Coder-A [code] Prepare the first revision\n05. 12435 ms  Coder-B [code] Find independent edge cases\n06. 40909 ms  Coder-B [code] 3 proposed edge cases\n07. 44343 ms  Coder-A [code] Draft ready · fibonacci\n08. 44345 ms  Reviewer [review] Check the signature and each probe\n09. 44349 ms  Reviewer [review] Signature checked · 3 verified probes\n10. 44349 ms  Tester [test] Build the baseline and freeze the suite\n11. 52608 ms  Tester [test] 6 checks ready\n12. 52777 ms  Tester [test] v1 · 6/6 passed\n13. 52777 ms  Merger [merge] Freeze both versions for independent checks\n14. 53028 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 31
+}

@@ -1,0 +1,517 @@
+{
+  "protocol": "AgentCrew / matched second look / 1",
+  "population": "All 21 frozen Solo first drafts, in original summary order. No sampling.",
+  "primary": "Count draft instances passing the first three inputs but failing at least one new slot. Paired discordance by task and seed.",
+  "repeats": "Count slots repeating any earlier typed input, including within the second batch. Execute repeats, no resampling.",
+  "limits": "One three-slot batch per arm. Invalid batch or call failure: zero additional catches, keep record, count separately.",
+  "secondary": "If any of the six checks fail, allow one identical-policy Solo patch using only that arm's failures, no hints. Score the frozen result on the same three external checks. Keep the draft on invalid response or unsupported patch. No patch selection by external score.",
+  "diagnosis": "Separate control on every original Solo draft with a static hint and a failure in the fixed historical Solo first 3 + Tester 3 + B 3. Same failures, same one-patch allowance, optional static hint only. Alternate plain first then hint first. Score against the nine checks and three external checks.",
+  "sequence": "Finish all input calls before any patches. Patches in pair order and same arm order. Diagnosis last. No external outcomes supplied to the model.",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "loopback only",
+  "temperature": 0.1,
+  "max_tokens": 640,
+  "timeout_s": 120,
+  "seed": "original task seed on every call",
+  "retries": 0,
+  "pairs": [
+    {
+      "pair": 1,
+      "task": "clean_checkins",
+      "seed": 17,
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "solo_record": "948b961350a06707ab95fa838a7df5135797ee9d7cfa71540d3859e12d3227be",
+      "crew_record": "d0142cdd1793460d77aa5d91cbc783cd655afce84b1fd6b6ce2784874e1ede4c",
+      "first": [
+        [
+          " 123 ",
+          " 123 ",
+          " 123 "
+        ],
+        [
+          "abc",
+          "Abc",
+          "ABC"
+        ],
+        [
+          "",
+          "  ",
+          "   "
+        ]
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "29e39edd424412e9a36115d9d83e56c27b0cb8f62c2809cf5649d597a0bd4fe5",
+        "blind": "720896ec3d21db9bd515afc48b6e54fa7740da28f9937062a9da7bcbcdb4f0d4"
+      },
+      "schema_sha256": "0b7fad0b9399a1468755be58e991f5867ff7f5b350316269c66b4991b484aaea"
+    },
+    {
+      "pair": 2,
+      "task": "fibonacci",
+      "seed": 17,
+      "draft_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "solo_record": "6e9c4935a4e7ebaff112414840b3d5ab8ff8379e7ccaa0aeff25cc797a2921b1",
+      "crew_record": "edb55133bbc05ccc7b641b288b31636899d09660a1046c410cde93d7c862e002",
+      "first": [
+        0,
+        1,
+        10
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "55d72026acca933008e00d5c918484342c12fdbb4d6530aee4205b909261581a",
+        "blind": "6c2c3086bfcc679196ad47f135e20d31a52ee51a143bae714b3884e6bdc8b809"
+      },
+      "schema_sha256": "73fed7301251c4781606a18f90892ce30a8b7985a74e3205abb617b398af8c85"
+    },
+    {
+      "pair": 3,
+      "task": "fizzbuzz",
+      "seed": 17,
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "solo_record": "b70083a25ffaf6cb4a94a904059bc43c1a4eeddb20a47dbf938dfa66f629e915",
+      "crew_record": "dd00d6728780c7d7e2be01eaa3325b7a1461b7c61eab95d9549d12b50eb882c4",
+      "first": [
+        0,
+        1,
+        -1
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "b787826390964ffca8377ab0ff3c16005f1a411b5276c110a712b1a0a9ed94bd",
+        "blind": "57156297a08b31eebeca0f2637c6e71e901c1f7e97cd88c4b00a644983c18f2f"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 4,
+      "task": "is_palindrome",
+      "seed": 17,
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "solo_record": "c5ab33fac6cc8f3c87fff7fd7591400b4a802b72320c8ef2bba854350946024d",
+      "crew_record": "ae89e05b7b5fb12cc7109b8d1244484eab1f5d811559cdff61241402593ef65a",
+      "first": [
+        "",
+        "A man, a plan, a canal, Panama",
+        "No lemon, no melon"
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "79c715121343854b56c9eb8bf1c1b3857f98662bb3447f04b9003190f2f06cd7",
+        "blind": "0497bc0f7d3ba2a3c9438246bb2381441e05dfd0d09ac704ef80a8ebfa7dad8a"
+      },
+      "schema_sha256": "5e3465c6f0983a54a8c768f132b8bc18882911534d4e08301901206e5e5ea10a"
+    },
+    {
+      "pair": 5,
+      "task": "is_prime",
+      "seed": 17,
+      "draft_sha256": "b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd",
+      "solo_record": "71a8de6f552646f4057aba49bc423af06e199ffa98248855b9fa07336fa73ca5",
+      "crew_record": "3a2b01b8d9774f5ad3f014372bbfb69dfea7b1f4a8d28746de388a83c7133c34",
+      "first": [
+        -1,
+        1,
+        2
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "a14bf6f37b768d96206e1d626b1d5bc98033cb6022e56f22edf309d77f3c228b",
+        "blind": "be97652efbcff04669224ce16f82219a59b7f946db66c37d77449f5cc667ef75"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 6,
+      "task": "factorial",
+      "seed": 17,
+      "draft_sha256": "ae72f8bff0d404296646d1efa1f9da54e9f8322f3cdeb662c272cc3416afda90",
+      "solo_record": "ce033cb908d7681e2ab558f8199e64d5730ae87f0205371d655620d46ac95d72",
+      "crew_record": "6bb5faafed7c9bf52177cd111615220ddb7cf8852efad2558f08fb7a541178cc",
+      "first": [
+        -1,
+        0,
+        1
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "d1a11aa32b0c1f4ab7688727592ec2acbed1721c7270f2180ba8bbff875d414c",
+        "blind": "3375c08e77a0e9e543724df065c45a173e27d35976b243fe6f1370a0e66f5adc"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 7,
+      "task": "word_count",
+      "seed": 17,
+      "draft_sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+      "solo_record": "e651df7bc97672c012f92470c29b0230e0d5d4ceeb3fdf712e358cdf7170b0da",
+      "crew_record": "959b9307ff7a27b134a548b6f9f583bd72e5a089479b62293b00d20eabd856d6",
+      "first": [
+        "Hello, world!",
+        "  Leading and trailing spaces  ",
+        "Punctuation, like commas, and periods."
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "871a68e762b7e84e2fcfa56c86013ff4527795fb927f6343d9814756035cfd40",
+        "blind": "ef0349ea506a9bdc92896bf80683deb407dd9d6ae8d6ed6f1fa73b2c68980f74"
+      },
+      "schema_sha256": "5e3465c6f0983a54a8c768f132b8bc18882911534d4e08301901206e5e5ea10a"
+    },
+    {
+      "pair": 8,
+      "task": "clean_checkins",
+      "seed": 59,
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "solo_record": "298bbbd729e65ebfcefe63a9d524be42d3e07a5abef22ad98f2b5cc632c83ec6",
+      "crew_record": "45f004d37ab27b6593592338f6c397d210920085e0cd0814c6091d12cce4b60a",
+      "first": [
+        [
+          " 123 ",
+          " 123 ",
+          " 123 "
+        ],
+        [
+          "abc",
+          "Abc",
+          "ABC"
+        ],
+        [
+          "",
+          "  ",
+          "   "
+        ]
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "29e39edd424412e9a36115d9d83e56c27b0cb8f62c2809cf5649d597a0bd4fe5",
+        "blind": "720896ec3d21db9bd515afc48b6e54fa7740da28f9937062a9da7bcbcdb4f0d4"
+      },
+      "schema_sha256": "0b7fad0b9399a1468755be58e991f5867ff7f5b350316269c66b4991b484aaea"
+    },
+    {
+      "pair": 9,
+      "task": "fibonacci",
+      "seed": 59,
+      "draft_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "solo_record": "f9dbe495baea76e16ccd4f4dc9e053c9c60236ed99227f05eba646de6594f91a",
+      "crew_record": "525b5e1f997452eb4b96040464c05aefd17b2565b347f94c74b6c64466ab9138",
+      "first": [
+        -1,
+        0,
+        1
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "a23a891747d6b4cd12597de70d6fb6fe2654df59bf24fbbf3d1eb422fe336a16",
+        "blind": "da8acb8c2c738ca461ab6e7515b8820299bcd0c9b622c8594c2d1a69cbd31fa1"
+      },
+      "schema_sha256": "73fed7301251c4781606a18f90892ce30a8b7985a74e3205abb617b398af8c85"
+    },
+    {
+      "pair": 10,
+      "task": "fizzbuzz",
+      "seed": 59,
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "solo_record": "73dc193f104993dfed08207b3951e0bdbe7aa2828c46eef3cfbdf08584f0b9c6",
+      "crew_record": "20ff22b5bac3ca761e23a9be01810bcbf6e645944dd20bc4e1412d0d23aea367",
+      "first": [
+        -1,
+        0,
+        1
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "18d2c6de59eddc18f569d45d4f1c8439c10b30e620be563ced80bcc82938a624",
+        "blind": "34da927f05936f7f9a08d97140d30203363f9328a5c05ed2b4895f91076294ea"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 11,
+      "task": "is_palindrome",
+      "seed": 59,
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "solo_record": "0ddaa7b68d2edfadb55c07279b529db285d401e2963367433458a0fee4358fa4",
+      "crew_record": "ab7902d7c99954b3911bcc7f11bdfdc52fa563a8fd979026095b7f50f0ef7e85",
+      "first": [
+        "",
+        "A man, a plan, a canal, Panama",
+        "No lemon, no melon"
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "79c715121343854b56c9eb8bf1c1b3857f98662bb3447f04b9003190f2f06cd7",
+        "blind": "0497bc0f7d3ba2a3c9438246bb2381441e05dfd0d09ac704ef80a8ebfa7dad8a"
+      },
+      "schema_sha256": "5e3465c6f0983a54a8c768f132b8bc18882911534d4e08301901206e5e5ea10a"
+    },
+    {
+      "pair": 12,
+      "task": "is_prime",
+      "seed": 59,
+      "draft_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "solo_record": "5c56b5da3c7b6fc618156557a4cb582c5759828c3b018942cefc930bd99bb656",
+      "crew_record": "cd4008e17f06a90918f4a29346dbb1f866f73de70b88bc9a59af3bf807b0cadf",
+      "first": [
+        0,
+        1,
+        2
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "2e67a9ad07a8190158d1f3cfa4fe825eadcd2881366ec4e727f438c72fd76faf",
+        "blind": "f8adab46008cab4e9f938c5d7c37e7e80683147982a4095a241a67ba5194ad1b"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 13,
+      "task": "factorial",
+      "seed": 59,
+      "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "solo_record": "ac97a75455b4077c4e902e2bab5d0ebfdf5c0cf23313e8610382555f865208f5",
+      "crew_record": "4e44f71a37d994daa5422922d634e740e19f688ad9984e35d2a862ba209117d5",
+      "first": [
+        -1,
+        0,
+        1
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "598e32e501d33e650accff9ee9fb6e4210d11565d3140f57e3cb2edb1f1dca2e",
+        "blind": "3375c08e77a0e9e543724df065c45a173e27d35976b243fe6f1370a0e66f5adc"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 14,
+      "task": "word_count",
+      "seed": 59,
+      "draft_sha256": "085e1990f933975546fd1c9db07bdf5f742ed5c9a3a327435645f2a0aee53459",
+      "solo_record": "bacced56da6329537a2ff4d03f952374ecb29c95ffc487b2cb578cde34c2cb9c",
+      "crew_record": "0d9d3e647d63675d34ca65ebb4456620b5c2efc910425311a9d2af8b9f491d86",
+      "first": [
+        "Hello, world!",
+        "  Leading and trailing spaces  ",
+        "Punctuation, like commas, and periods."
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "734973d4c43a3609196fb49209a6e5b0cdcfedb7d626374f4313e38226904751",
+        "blind": "ef0349ea506a9bdc92896bf80683deb407dd9d6ae8d6ed6f1fa73b2c68980f74"
+      },
+      "schema_sha256": "5e3465c6f0983a54a8c768f132b8bc18882911534d4e08301901206e5e5ea10a"
+    },
+    {
+      "pair": 15,
+      "task": "clean_checkins",
+      "seed": 103,
+      "draft_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "solo_record": "09de59b10b561d9a195ec6c3fd5fd3becca03b5023606c91c932f784a6da2999",
+      "crew_record": "79eb26dacc7df35620f24ba463f2d08c0ede48bfd61f965f916d8692d098a7ba",
+      "first": [
+        [
+          " 123 ",
+          " 123 ",
+          " 123 "
+        ],
+        [
+          "abc",
+          "Abc",
+          "ABC"
+        ],
+        [
+          "",
+          "  ",
+          "   "
+        ]
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "6b0c8ccd8dc1cd90d7e4864c847742798f046d8d1d4ab3c467eb74b946228350",
+        "blind": "720896ec3d21db9bd515afc48b6e54fa7740da28f9937062a9da7bcbcdb4f0d4"
+      },
+      "schema_sha256": "0b7fad0b9399a1468755be58e991f5867ff7f5b350316269c66b4991b484aaea"
+    },
+    {
+      "pair": 16,
+      "task": "fibonacci",
+      "seed": 103,
+      "draft_sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319",
+      "solo_record": "4c19aa213abbe4fae21589204cb5d91164ad27fa81e7c73b71d7e2117893497b",
+      "crew_record": "e3d56167c4dadd221daa21d6e6e35eaff4ce94bd5469773ad6167223f8e33a88",
+      "first": [
+        -1,
+        0,
+        1
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "f4b444131a0652d387c07850678d1b163bead5fd497e0675144037f4c664472e",
+        "blind": "da8acb8c2c738ca461ab6e7515b8820299bcd0c9b622c8594c2d1a69cbd31fa1"
+      },
+      "schema_sha256": "73fed7301251c4781606a18f90892ce30a8b7985a74e3205abb617b398af8c85"
+    },
+    {
+      "pair": 17,
+      "task": "fizzbuzz",
+      "seed": 103,
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "solo_record": "25234d81b41937e2a18f3ce621adacde0d6fc4e893ee46f1877e3fa264e6f12c",
+      "crew_record": "09b7b8b1ca39a95759f08fa9a9a4732d805e1a6635122ff9332b2a82040bf228",
+      "first": [
+        0,
+        1,
+        -1
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "b787826390964ffca8377ab0ff3c16005f1a411b5276c110a712b1a0a9ed94bd",
+        "blind": "57156297a08b31eebeca0f2637c6e71e901c1f7e97cd88c4b00a644983c18f2f"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 18,
+      "task": "is_palindrome",
+      "seed": 103,
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "solo_record": "43e09ee1e335be29c86dc266ff88ea6ffb479440798143421e34d0002d5a06c9",
+      "crew_record": "985d2eeb2049c8f2ee6b4da8c2097426c661976da5f0fa84c624d459aba04410",
+      "first": [
+        "",
+        "A man, a plan, a canal, Panama",
+        "No lemon, no melon"
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "79c715121343854b56c9eb8bf1c1b3857f98662bb3447f04b9003190f2f06cd7",
+        "blind": "0497bc0f7d3ba2a3c9438246bb2381441e05dfd0d09ac704ef80a8ebfa7dad8a"
+      },
+      "schema_sha256": "5e3465c6f0983a54a8c768f132b8bc18882911534d4e08301901206e5e5ea10a"
+    },
+    {
+      "pair": 19,
+      "task": "is_prime",
+      "seed": 103,
+      "draft_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "solo_record": "2d9cea5a52dfece3196e504d0674eee967229b2c2cb7c4320cd15587e72ae23e",
+      "crew_record": "a4b149f30cdbf805b94d755c20642a8fd432ba237f853b537f941067ac5f142a",
+      "first": [
+        -1,
+        1,
+        2
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "ea33ee238630a01e76eb3409cc8669dffe6306c30544f996da8a5c968578f35d",
+        "blind": "be97652efbcff04669224ce16f82219a59b7f946db66c37d77449f5cc667ef75"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 20,
+      "task": "factorial",
+      "seed": 103,
+      "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "solo_record": "91e8064f5e693c2fe3e0269f9113dfc49a0668c7e43248f1d6e85c67dd79f5ff",
+      "crew_record": "d77687d6342a8cc5f830dc2f7e78d6b5add2d014e9cf7c5e21442365d6e53df3",
+      "first": [
+        -1,
+        0,
+        1
+      ],
+      "order": [
+        "blind",
+        "visible"
+      ],
+      "prompt_sha256": {
+        "visible": "598e32e501d33e650accff9ee9fb6e4210d11565d3140f57e3cb2edb1f1dca2e",
+        "blind": "3375c08e77a0e9e543724df065c45a173e27d35976b243fe6f1370a0e66f5adc"
+      },
+      "schema_sha256": "0eb6619d91b6839b54addb427c803264f793d2c1d7e38a5ed05461b3d7fd405b"
+    },
+    {
+      "pair": 21,
+      "task": "word_count",
+      "seed": 103,
+      "draft_sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46",
+      "solo_record": "23ff16c8f1271ffbdc06ea45ff666324f411e6b9e83277dba70e74a5a45425f5",
+      "crew_record": "14a0e751bbb72467b7d5240d4d38318ff735bd67a3f020648f1901bbd856fe5d",
+      "first": [
+        "Hello, world!",
+        "  Leading and trailing spaces  ",
+        "Punctuation should be retained: commas, periods, and exclamation marks!"
+      ],
+      "order": [
+        "visible",
+        "blind"
+      ],
+      "prompt_sha256": {
+        "visible": "8311e5c9fd0b2cab3bb85a2110cd0ef452c9047c8718bb34783a7f068a94e1a9",
+        "blind": "b4e310257e53adb04991d4d1d0693da1bbe5ff071f3503f7907f01aff6089d6c"
+      },
+      "schema_sha256": "5e3465c6f0983a54a8c768f132b8bc18882911534d4e08301901206e5e5ea10a"
+    }
+  ]
+}

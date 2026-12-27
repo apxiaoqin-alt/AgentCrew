@@ -1,0 +1,420 @@
+{
+  "task": "fizzbuzz",
+  "key": "fizzbuzz",
+  "spec_title": "FizzBuzz sequence",
+  "signature": "fizzbuzz(n)",
+  "contract": "Return a list of strings for 1 through n. Multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz. Zero gives []. Raise ValueError for negatives.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "solo",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 44081,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "self_tests": "model",
+    "second_look": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Solo",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 15348,
+      "response": true,
+      "completion_tokens": 80,
+      "prompt_tokens": 79
+    },
+    {
+      "agent": "Solo",
+      "stage": "draft",
+      "start_ms": 15348,
+      "end_ms": 31140,
+      "response": true,
+      "completion_tokens": 80,
+      "prompt_tokens": 234
+    },
+    {
+      "agent": "Solo",
+      "stage": "self_tests",
+      "start_ms": 31142,
+      "end_ms": 40089,
+      "response": true,
+      "completion_tokens": 29,
+      "prompt_tokens": 297
+    },
+    {
+      "agent": "Solo",
+      "stage": "second_look",
+      "start_ms": 40090,
+      "end_ms": 43711,
+      "response": true,
+      "completion_tokens": 18,
+      "prompt_tokens": 318
+    }
+  ],
+  "coder_b_enabled": false,
+  "coder_b_findings": [],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": 0,
+      "index": null,
+      "expr": "fizzbuzz(0)",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 1,
+      "index": null,
+      "expr": "fizzbuzz(1)",
+      "expected_repr": "['1']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": -1,
+      "index": null,
+      "expr": "fizzbuzz(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": 0,
+      "index": null,
+      "expr": "fizzbuzz(0)",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": 1,
+      "index": null,
+      "expr": "fizzbuzz(1)",
+      "expected_repr": "['1']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": -1,
+      "index": null,
+      "expr": "fizzbuzz(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "solo",
+      "source_finding": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "plan",
+      "message": "Solo programmer · self-review allowed",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "code",
+      "message": "Draft ready for self-review",
+      "detail": "def fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Negative input not allowed\")\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n+1)]\n",
+      "elapsed_ms": 31142,
+      "state": "running",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "test",
+      "message": "Selected 6 self-checks",
+      "detail": "",
+      "elapsed_ms": 43711,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 5,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] ",
+      "elapsed_ms": 43712,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 43856,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 7,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 43856,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 8,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 44081,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Negative input not allowed\")\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n+1)]\n",
+      "sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": 0,
+            "index": null,
+            "expr": "fizzbuzz(0)",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 1,
+            "index": null,
+            "expr": "fizzbuzz(1)",
+            "expected_repr": "['1']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['1']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": -1,
+            "index": null,
+            "expr": "fizzbuzz(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": 0,
+            "index": null,
+            "expr": "fizzbuzz(0)",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": 1,
+            "index": null,
+            "expr": "fizzbuzz(1)",
+            "expected_repr": "['1']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['1']"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": -1,
+            "index": null,
+            "expr": "fizzbuzz(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "raises ValueError"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "fizzbuzz has no docstring",
+        "fizzbuzz has no return type annotation",
+        "fizzbuzz parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": 30,
+          "index": 29,
+          "expr": "fizzbuzz(30)[29]",
+          "expected_repr": "'FizzBuzz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'FizzBuzz'"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 16,
+          "index": 15,
+          "expr": "fizzbuzz(16)[15]",
+          "expected_repr": "'16'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'16'"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 9,
+          "index": 8,
+          "expr": "fizzbuzz(9)[8]",
+          "expected_repr": "'Fizz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'Fizz'"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": 30,
+          "index": 29,
+          "expr": "fizzbuzz(30)[29]",
+          "expected_repr": "'FizzBuzz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'FizzBuzz'"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 16,
+          "index": 15,
+          "expr": "fizzbuzz(16)[15]",
+          "expected_repr": "'16'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'16'"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 9,
+          "index": 8,
+          "expr": "fizzbuzz(9)[8]",
+          "expected_repr": "'Fizz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'Fizz'"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 6,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+    "extra_failures": 0
+  },
+  "final_code": "def fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Negative input not allowed\")\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n+1)]\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — FizzBuzz sequence\n\n**LIVE MODE** · PASSED\nRequested live · solo · 0 repair(s) · 44081 ms\n\nReturn a list of strings for 1 through n. Multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz. Zero gives []. Raise ValueError for negatives.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nself_tests → model\nsecond_look → model\nexecution → local\nvalidation → local\n```\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nfizzbuzz(0) → []\n```\n```text\ntest_baseline_1 [solo]\nfizzbuzz(1) → ['1']\n```\n```text\ntest_baseline_2 [solo]\nfizzbuzz(-1) → raises ValueError\n```\n```text\ntest_baseline_3 [solo]\nfizzbuzz(0) → []\n```\n```text\ntest_baseline_4 [solo]\nfizzbuzz(1) → ['1']\n```\n```text\ntest_baseline_5 [solo]\nfizzbuzz(-1) → raises ValueError\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4\n```python\ndef fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Negative input not allowed\")\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n+1)]\n```\n```text\nfizzbuzz has no docstring\nfizzbuzz has no return type annotation\nfizzbuzz parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  fizzbuzz(30)[29]  expected 'FizzBuzz'  observed 'FizzBuzz'\npass  fizzbuzz(16)[15]  expected '16'  observed '16'\npass  fizzbuzz(9)[8]  expected 'Fizz'  observed 'Fizz'\n```\n\nFinal · 3/3\n```text\npass  fizzbuzz(30)[29]  expected 'FizzBuzz'  observed 'FizzBuzz'\npass  fizzbuzz(16)[15]  expected '16'  observed '16'\npass  fizzbuzz(9)[8]  expected 'Fizz'  observed 'Fizz'\n```\n\n## Crew timeline\n```text\n01. 0 ms  Solo [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Solo [plan] Solo programmer · self-review allowed\n03. 31142 ms  Solo [code] Draft ready for self-review\n04. 43711 ms  Solo [test] Selected 6 self-checks\n05. 43712 ms  Tester [test] 6 checks ready\n06. 43856 ms  Tester [test] v1 · 6/6 passed\n07. 43856 ms  Merger [merge] Freeze both versions for independent checks\n08. 44081 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 33
+}

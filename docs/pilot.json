@@ -1,0 +1,103 @@
+{
+  "kind": "solo",
+  "rows": [
+    {
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "validation_count": 3,
+      "solo": {
+        "status": "error",
+        "mode": "stopped",
+        "repairs": 0,
+        "checks": 0,
+        "calls": 3,
+        "tokens": null,
+        "draft": null,
+        "final": null,
+        "elapsed_ms": 125895,
+        "error": "self_tests stopped: model deadline exceeded. Strict Live forbids fallback.",
+        "sha256": null
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 495,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 82547,
+        "error": "",
+        "sha256": "55bc3b6003892a298f0d700cde00daf0c46e1462afefcc3b3bfcbae78ae1a3a5"
+      }
+    },
+    {
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "validation_count": 3,
+      "crew": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 338,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 47179,
+        "error": "",
+        "sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9"
+      },
+      "solo": {
+        "status": "failed",
+        "mode": "live",
+        "repairs": 2,
+        "checks": 6,
+        "calls": 6,
+        "tokens": 364,
+        "draft": 2,
+        "final": 2,
+        "elapsed_ms": 67254,
+        "error": "",
+        "sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319"
+      }
+    },
+    {
+      "key": "word_count",
+      "title": "Word counter",
+      "validation_count": 3,
+      "solo": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 261,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 48272,
+        "error": "",
+        "sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46"
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 328,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 47099,
+        "error": "",
+        "sha256": "0b0d7978cd3c415cb555e27ed028336dbd2f724eefbf12511a7697649ace49bf"
+      }
+    }
+  ],
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "max_calls_each": 6,
+  "max_tokens_per_response": 640,
+  "budget_s_each": 240,
+  "created_utc": "2026-12-26T12:01:49Z"
+}

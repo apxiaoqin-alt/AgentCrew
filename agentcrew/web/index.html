@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c1016" />
+    <title>AgentCrew · Workbench</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/editors.js" defer></script>
+    <script src="/replication.js" defer></script>
+    <script src="/rebuild.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="/patchlab.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="container bar">
+        <a class="brand" href="#workbench"
+          ><img src="/mark.svg" width="33" height="33" alt="" />AgentCrew</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#workbench" data-page="workbench"><i data-icon="work"></i>Workbench</a>
+          <a href="#patch" data-page="patch"><i data-icon="diff"></i>Patch lab</a>
+          <a href="#experiments" data-page="experiments"><i data-icon="chart"></i>Experiments</a>
+          <a href="#history" data-page="history"
+            ><i data-icon="clock"></i>History <small id="count">0</small></a
+          >
+        </nav>
+        <div class="spacer"></div>
+        <span class="online" id="system">Connecting</span>
+        <button type="button" class="quiet" id="guide"><i data-icon="book"></i>Guide</button>
+      </div>
+    </header>
+    <main class="container">
+      <div id="banner" role="alert" hidden></div>
+      <section id="workbench" class="page">
+        <div class="taskbox">
+          <div class="task-info">
+            <div class="titleRow">
+              <label class="taskpick" title="Choose a task">
+                <span id="chosen">Choose a task</span><i data-icon="down"></i>
+                <select id="task" aria-label="Choose a task"></select>
+              </label>
+              <code id="signature"></code>
+            </div>
+            <p id="description"></p>
+          </div>
+          <div class="taskbuttons">
+            <label class="select-wrap"
+              ><span class="signal"></span>
+              <select id="mode" aria-label="Run mode">
+                <option value="case">Saved run · offline</option>
+                <option value="demo">Demo · simulated</option>
+                <option value="live">New run · Live</option>
+                <option value="inspect">My draft · local</option>
+              </select>
+              <i data-icon="down"></i>
+            </label>
+            <button type="button" id="run" class="primary" disabled>
+              <i data-icon="play"></i>Run crew
+            </button>
+          </div>
+        </div>
+        <section class="case-note" id="caseInfo" hidden>
+          <div>
+            <b>One guest, two check-ins</b
+            ><span id="caseCaption" role="status" aria-atomic="true"
+              >This saved Qwen run pairs a solo draft with Coder-B’s independent checks. Recheck it
+              offline.</span
+            >
+          </div>
+          <button class="text" id="caseStory">How it failed <i data-icon="arrow"></i></button>
+        </section>
+        <div class="extra" id="demo-settings" hidden>
+          <label
+            ><input type="checkbox" id="withB" checked aria-describedby="demo-text" /> Include
+            Coder-B</label
+          >
+          <span id="demo-text"></span>
+        </div>
+        <div class="extra" id="live-settings" hidden>
+          <span id="live-text"></span>
+          <label
+            ><input type="checkbox" id="strict" checked aria-describedby="live-text" /> Stop instead
+            of switching to Demo</label
+          >
+        </div>
+        <div id="editor" hidden>
+          <div class="editor-top">
+            <b>Your Python function</b><span>Local only · No automatic patch</span>
+            <button class="text" id="restore">Load sample</button>
+            <button class="text" id="resumeDraft" hidden>Return to current draft</button>
+            <span id="draftMessage" hidden
+              >Viewing a previous run. Your current draft is preserved.</span
+            >
+          </div>
+          <div id="draftIssue" role="alert" class="bad" hidden></div>
+          <textarea
+            id="draft"
+            aria-label="Your Python draft"
+            aria-describedby="draftHint"
+            aria-errormessage="draftIssue"
+            spellcheck="false"
+            data-max-chars="8000"
+          ></textarea>
+          <div class="file-tools" id="draftFiles"></div>
+          <p id="draftHint">
+            One function matching the selected signature, up to 8,000 characters. Runs in the bounded
+            evaluator.
+            <button class="text" id="syntax">Supported Python</button>
+          </p>
+        </div>
+        <section class="pipeline panel" aria-label="Crew activity">
+          <div class="flow-head">
+            <h2><i data-icon="activity"></i>Crew activity</h2>
+            <span id="source-note" class="meta" role="status"></span><span class="spacer"></span>
+            <span class="elapsed" id="elapsed"></span>
+            <button class="quiet" id="timeline"><i data-icon="list"></i>Timeline</button>
+          </div>
+          <div class="graph" id="graph">
+            <svg class="wires" viewBox="0 0 1100 170" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M108 83H203Q218 83 218 68V57Q218 42 233 42H331 M218 83V109Q218 124 233 124H331"
+              />
+              <path
+                d="M331 42H425Q440 42 440 57V68Q440 83 455 83H550 M331 124H425Q440 124 440 109V82"
+              />
+              <path d="M550 83H990" />
+              <path
+                id="returnWire"
+                class="return-wire"
+                d="M770 104V144Q770 157 757 157H463Q449 157 449 143V28Q449 14 435 14H408"
+              />
+              <path
+                class="arrow"
+                d="M225 37l6 5-6 5 M225 119l6 5-6 5 M450 78l6 5-6 5 M670 78l6 5-6 5 M890 78l6 5-6 5"
+              />
+            </svg>
+            <div id="nodes"></div>
+            <div class="route"><span id="mobileRoute"></span><span id="loop" hidden></span></div>
+          </div>
+          <div id="activity" aria-live="polite"></div>
+        </section>
+        <div id="warning" role="alert" hidden></div>
+        <div id="empty"></div>
+        <div id="results" hidden>
+          <div class="split">
+            <section class="panel codePanel">
+              <div class="section-top">
+                <div class="tabs" id="tabs" role="group" aria-label="Evidence view"></div>
+                <span class="spacer"></span
+                ><button
+                  class="iconBtn"
+                  id="copy"
+                  title="Copy visible evidence"
+                  aria-label="Copy visible evidence"
+                >
+                  <i data-icon="copy"></i>
+                </button>
+                <button
+                  class="iconBtn"
+                  id="download"
+                  title="Download evidence"
+                  aria-label="Download evidence"
+                >
+                  <i data-icon="download"></i>
+                </button>
+              </div>
+              <div id="content"></div>
+            </section>
+            <aside class="panel" id="verdict" aria-label="Test outcomes"></aside>
+          </div>
+          <div class="bottom-line">
+            <span id="runtime"></span>
+            <div>
+              <button class="text" id="exportTests" hidden><i data-icon="flask"></i>Tests .py</button
+              ><button class="text" id="exportMd"><i data-icon="file"></i>Report .md</button>
+              <button class="text" id="exportJson"><i data-icon="download"></i>Run .json</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="patch" class="page" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Patch lab</h1>
+            <p>
+              Compare a Python patch with your reference. Test the cutoffs in both versions, even if
+              your examples miss them.
+            </p>
+          </div>
+          <div class="row lab-links">
+            <a class="quiet brief-link" href="#brief"
+              ><i data-icon="layers"></i>Build from a brief<i data-icon="arrow"></i
+            ></a>
+            <button class="text" id="labGuide"><i data-icon="book"></i>Input guide</button>
+          </div>
+        </div>
+        <div class="pair-edit">
+          <label class="panel"
+            ><span class="pair-head"
+              ><i data-icon="file"></i>Reference <small>Current behavior</small></span
+            >
+            <textarea
+              id="reference"
+              aria-label="Reference function"
+              data-max-chars="8000"
+              spellcheck="false"
+            ></textarea>
+          </label>
+          <label class="panel"
+            ><span class="pair-head"
+              ><i data-icon="diff"></i>Candidate <small>Proposed change</small></span
+            >
+            <textarea
+              id="candidate"
+              aria-label="Candidate function"
+              data-max-chars="8000"
+              spellcheck="false"
+            ></textarea>
+          </label>
+        </div>
+        <div class="panel lab-input">
+          <label for="seeds">Example inputs <span class="subtle">JSON array</span></label>
+          <div class="row">
+            <textarea
+              id="seeds"
+              aria-label="Example inputs"
+              data-max-kib="48"
+              rows="1"
+              spellcheck="false"
+            ></textarea>
+            <button class="primary" id="runPair"><i data-icon="play"></i>Compare functions</button>
+          </div>
+          <div class="row">
+            <span>Examples · Local variants · AST boundaries · Offline</span>
+            <span class="spacer"></span>
+            <button id="labSample" class="text">Load ticket example</button>
+            <button id="labShipping" class="quiet">Try shipping fees</button>
+          </div>
+        </div>
+        <div class="file-tools" id="patchFiles"></div>
+        <div id="labStatus" role="status" aria-live="polite"></div>
+        <div id="labOutput" hidden></div>
+      </section>
+      <section id="brief" class="page" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Build from a brief</h1>
+            <p>
+              Recheck a saved example offline, or give two agents a new rule using a local model. Your
+              reference function judges their work.
+            </p>
+          </div>
+          <a class="quiet" href="#patch">Back to Patch lab</a>
+        </div>
+        <div id="briefStatus" role="status" aria-live="polite">Loading saved briefs…</div>
+        <div id="briefEditor"></div>
+        <div id="briefResult"></div>
+      </section>
+      <section id="experiments" class="page" hidden></section>
+      <section id="history" class="page" hidden></section>
+      <noscript
+        >Enable JavaScript to run the local workbench. The command-line version also runs
+        offline.</noscript
+      >
+    </main>
+    <footer class="container">
+      <span>Built by agents. Built for agents.</span
+      ><span>AgentCrew &nbsp; / &nbsp; Local workspace</span>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="modal-head">
+        <h2 id="dialog-title"></h2>
+        <button class="iconBtn" id="close" aria-label="Close dialog"><i data-icon="x"></i></button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

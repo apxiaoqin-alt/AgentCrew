@@ -1,0 +1,733 @@
+{
+  "protocol_sha256": "ae09cdf622343204dec859ca63cf1ee4d656ebc0d4dbcfc9f4f03e7788f72fc5",
+  "calls": [
+    {
+      "pair": 1,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "d95137f0996d4345d6561033ef43c16a8a1c4b4f4d2b5d1d83d6d7a145ef032e",
+      "text": "{\n  \"cases\": [\n    {\"input\": [\" 123 \", \" 123 \", \" 123 \"]},\n    {\"input\": [\"abc\", \"Abc\", \"ABC\"]},\n    {\"input\": [\"\", \"  \", \"   \"]}\n  ]\n}",
+      "error": null,
+      "ms": 27575,
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 241
+      }
+    },
+    {
+      "pair": 1,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "7ede850a90a52f530d6c6b30442c4db643d66598221eeaf613dcf212584846a1",
+      "text": "{\n  \"cases\": [\n    {\"input\": [\" 001 \", \"001\", \" 001 \"]},\n    {\"input\": [\"123\", \"123\", \"123\", \"123\"]},\n    {\"input\": [\"a\", \"B\", \"c\", \"D\", \"e\", \"F\"]}\n  ]\n}",
+      "error": null,
+      "ms": 28078,
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 184
+      }
+    },
+    {
+      "pair": 2,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "ef5b37c2ca7f3dd87c0a9c07b6a7d3cc4bf3a28a9243cd96e22ab072ce212c49",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": \"5\"},\n    {\"input\": 21}\n  ]\n}",
+      "error": null,
+      "ms": 12338,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 159
+      }
+    },
+    {
+      "pair": 2,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "1432c0c4547c9d73d5936b5f7ca9edef116a1291cbe437380f05ae1ea9f18d8f",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": 0},\n    {\"input\": 100}\n  ]\n}",
+      "error": null,
+      "ms": 15722,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 236
+      }
+    },
+    {
+      "pair": 3,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "aa9c7fa684f0395c5c07025e0f12fc96f5df4f197fccd3bf2c73501316f427cd",
+      "text": "{\n  \"cases\": [\n    {\"input\": 0},\n    {\"input\": 15},\n    {\"input\": -1}\n  ]\n}",
+      "error": null,
+      "ms": 19539,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 226
+      }
+    },
+    {
+      "pair": 3,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "ce8241373b7a4e62405357142ebff4b5f2421145c69377e57de73d5fa3774fbf",
+      "text": "{\n  \"cases\": [\n    {\"input\": -2},\n    {\"input\": 100},\n    {\"input\": 0}\n  ]\n}",
+      "error": null,
+      "ms": 11378,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 148
+      }
+    },
+    {
+      "pair": 4,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "a846ab6821179d2068cf860c7cb2db4862e332c3aa6e48a48d2436460101658d",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Was it a car or a cat I saw?\"},\n    {\"input\": \"Madam, in Eden, I'm Adam\"},\n    {\"input\": \"Step on no pets\"}\n  ]\n}",
+      "error": null,
+      "ms": 16330,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 133
+      }
+    },
+    {
+      "pair": 4,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "7074b968fe310e207252be0eb825067a38a2ead669ecc499275a7253b2946f7d",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Was it a car or a cat I saw?\"},\n    {\"input\": \"Madam, in Eden, I'm Adam\"},\n    {\"input\": \"Step on no pets\"}\n  ]\n}",
+      "error": null,
+      "ms": 16724,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 167
+      }
+    },
+    {
+      "pair": 5,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "4370958983c9818129c0192082dba6d590abab7cc8f011b982cdd3c86f8f8518",
+      "text": "{\"cases\":[{\"input\":0},{\"input\":1},{\"input\":100}]}",
+      "error": null,
+      "ms": 9754,
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 190
+      }
+    },
+    {
+      "pair": 5,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "e6f0dea99461faeec73a013b53628922cece40225737c1e92c0b03082abdf625",
+      "text": "{\"cases\":[{\"input\":0},{\"input\":100},{\"input\":-100}]}",
+      "error": null,
+      "ms": 7556,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 118
+      }
+    },
+    {
+      "pair": 6,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "c67580db4b6689e77614766381539ca481214fae8431bec0ceb9f233278cadc5",
+      "text": "{\"cases\":[{\"input\":100},{\"input\":-100},{\"input\":0}]}",
+      "error": null,
+      "ms": 8024,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 131
+      }
+    },
+    {
+      "pair": 6,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "6ac9f6400a276c58063731cc300f8d8d560d3136c00d2151f52c1a40b9ab1561",
+      "text": "{\n  \"cases\": [\n    {\"input\": -2},\n    {\"input\": 100},\n    {\"input\": 0}\n  ]\n}",
+      "error": null,
+      "ms": 9445,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 185
+      }
+    },
+    {
+      "pair": 7,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "63508c6df4afd878e619e3b811b89f94f1af0ab46a5c6353e7914c54e54c7b4b",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"One two three. Two three four!\"},\n    {\"input\": \"  Leading and trailing spaces  \"},\n    {\"input\": \"Punctuation, like commas, and periods.\"}\n  ]\n}",
+      "error": null,
+      "ms": 17491,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 203
+      }
+    },
+    {
+      "pair": 7,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "065001efdd17762650f195f20e2ae6c242f40c2eca907e7e84f6b1998e73128d",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"One two three four five six seven eight nine ten\"},\n    {\"input\": \"  Multiple   spaces  between words  \"},\n    {\"input\": \"Punctuation!@#$%^&*()_+{}|:\\\"<>?`~\"}\n  ]\n}",
+      "error": null,
+      "ms": 22432,
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 143
+      }
+    },
+    {
+      "pair": 8,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "77a2c5bfec9eb08903bbae33d47efc3b8c33bf4010449dd87a64a9dda2595ffd",
+      "text": "{\n  \"cases\": [\n    {\"input\": [\" 123 \", \" 123 \", \" 123 \", \" 123 \"]},\n    {\"input\": [\"abc\", \"Abc\", \"ABC\", \"abc\", \"Abc\", \"ABC\"]},\n    {\"input\": [\"\", \"  \", \"   \", \"000\", \" 000 \", \"   000\"]}\n  ]\n}",
+      "error": null,
+      "ms": 26360,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 184
+      }
+    },
+    {
+      "pair": 8,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "58b234c70ab7d73d6770c5769db3733cf2592f550f898028ab674fb358137102",
+      "text": "{\n  \"cases\": [\n    {\"input\": [\" 001 \", \" 001 \", \" 001 \"]},\n    {\"input\": [\"123\", \"123\", \"123\", \"123\"]},\n    {\"input\": [\"abc\", \"ABC\", \"Abc\", \"abc\", \"ABC\"]}\n  ]\n}",
+      "error": null,
+      "ms": 30889,
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 241
+      }
+    },
+    {
+      "pair": 9,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "a6a1047b16cac7cd6f3e844a043b5e28234ce64e79a04b415a7b6d1b502482f6",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": 100},\n    {\"input\": 0}\n  ]\n}",
+      "error": null,
+      "ms": 9952,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 235
+      }
+    },
+    {
+      "pair": 9,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "a1131909a6fd3bdba4585e53cc627294e941b8139ec0700916b61e208de3687b",
+      "text": "{\n  \"cases\": [\n    {\"input\": 100},\n    {\"input\": -100},\n    {\"input\": \"10\"}\n  ]\n}",
+      "error": null,
+      "ms": 9881,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 158
+      }
+    },
+    {
+      "pair": 10,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "7be686135cd874dffe1a0916e8a1b97e050fa23a1f80efe3746a4e6cc29de8c3",
+      "text": "{\n  \"cases\": [\n    {\"input\": -2},\n    {\"input\": 15},\n    {\"input\": 0}\n  ]\n}",
+      "error": null,
+      "ms": 14916,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 148
+      }
+    },
+    {
+      "pair": 10,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "cd7b6540dd43a330628b6564a8b9c09bad25a4f7a4af2a92353dea4176e1deb6",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": 0},\n    {\"input\": 100}\n  ]\n}",
+      "error": null,
+      "ms": 38170,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 226
+      }
+    },
+    {
+      "pair": 11,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "bc65958c53118ff0e9d64849efb1fd04773d6a91804ae16c62cb7f1d701379e9",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Was it a car or a cat I saw?\"},\n    {\"input\": \"Madam, in Eden, I'm Adam\"},\n    {\"input\": \"12321\"}\n  ]\n}",
+      "error": null,
+      "ms": 14624,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 167
+      }
+    },
+    {
+      "pair": 11,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "bba15810b29b9912897d3af17aa1c6b1b5a1ce22b9fedd2aca416340480f97f8",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Was it a car or a cat I saw?\"},\n    {\"input\": \"Madam, in Eden, I'm Adam\"},\n    {\"input\": \"Not a palindrome\"}\n  ]\n}",
+      "error": null,
+      "ms": 14982,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 133
+      }
+    },
+    {
+      "pair": 12,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "defca91b0f29a366bbb7570d12e12a0f83202579ebf7118fd75f41665f0fa4bd",
+      "text": "{\"cases\":[{\"input\": -1},{\"input\": 100},{\"input\": 100}]}",
+      "error": null,
+      "ms": 6956,
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 118
+      }
+    },
+    {
+      "pair": 12,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "dd605a287b96ac549a7cb9bfa2e894839396a67828dd22f064720eee9abc1e0c",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": 1},\n    {\"input\": 100}\n  ]\n}",
+      "error": null,
+      "ms": 8126,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 173
+      }
+    },
+    {
+      "pair": 13,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "b49de4e47ad55fbbf5f16008cdfa8a70dcbb138e364cb1d05b1d7177ce7f3464",
+      "text": "{\n  \"cases\": [\n    {\"input\": -2},\n    {\"input\": 100},\n    {\"input\": 0}\n  ]\n}",
+      "error": null,
+      "ms": 9783,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 197
+      }
+    },
+    {
+      "pair": 13,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "42d7ed9b3bd8b33de79ab0140f031cb76decb090cbd2ac890021971bebcc6cc9",
+      "text": "{\"cases\":[{\"input\":100},{\"input\":-100},{\"input\":0}]}",
+      "error": null,
+      "ms": 6933,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 131
+      }
+    },
+    {
+      "pair": 14,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "e8528d5dc1a1dacad2b36bef8391c18cae4ccf3d138b0774ade0a23e9925a6cd",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"One two three. Four five six! Seven eight nine?\"},\n    {\"input\": \"  Multiple   spaces  between words  \"},\n    {\"input\": \"NoPunctuationHere\"}\n  ]\n}",
+      "error": null,
+      "ms": 16514,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 143
+      }
+    },
+    {
+      "pair": 14,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "554ed1d7f6a52631af07726624bf9bec4d9bc123e11f6fb5548806cba429fe18",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"  \"},\n    {\"input\": \"OneWord\"},\n    {\"input\": \"Multiple   Words   with   extra   spaces\"}\n  ]\n}",
+      "error": null,
+      "ms": 10564,
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 203
+      }
+    },
+    {
+      "pair": 15,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "32243add2f9cc0e80e00310f54987388f833199c4b1987e26e38e111878820bb",
+      "text": "{\n  \"cases\": [\n    {\"input\": [\" 001 \", \" 001 \", \" 001 \"]},\n    {\"input\": [\"123\", \"123\", \"123\", \"123\", \"123\"]},\n    {\"input\": [\"abc\", \"ABC\", \"Abc\", \"aBc\", \"abc\"]}\n  ]\n}",
+      "error": null,
+      "ms": 23079,
+      "usage": {
+        "completion_tokens": 89,
+        "prompt_tokens": 241
+      }
+    },
+    {
+      "pair": 15,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "42d33128ff48c19f9fa454ff7cf2dc9939f5783256bd3a690dc9ceec5d7c5dc5",
+      "text": "{\n  \"cases\": [\n    {\"input\": [\" 123 \", \" 123 \", \" 123 \", \" 123 \"]},\n    {\"input\": [\"abc\", \"Abc\", \"ABC\", \"abc\", \"Abc\", \"ABC\"]},\n    {\"input\": [\"\", \"  \", \"   \", \"000\", \" 000 \", \"   000\"]}\n  ]\n}",
+      "error": null,
+      "ms": 21093,
+      "usage": {
+        "completion_tokens": 98,
+        "prompt_tokens": 184
+      }
+    },
+    {
+      "pair": 16,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "c16cf6345d34a20bcbadb22baaf0f157c7c42a24841b714afba1dc6cf1793de3",
+      "text": "{\n  \"cases\": [\n    {\"input\": -2},\n    {\"input\": 2},\n    {\"input\": \"a\"}\n  ]\n}",
+      "error": null,
+      "ms": 7389,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 158
+      }
+    },
+    {
+      "pair": 16,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "4191ad79667044d3d61cd207922e954e295700a60508af732d0fa2f4e72a420c",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": 100},\n    {\"input\": \"1\"}\n  ]\n}",
+      "error": null,
+      "ms": 7787,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 235
+      }
+    },
+    {
+      "pair": 17,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "288dabf68cec994936ef8763e2b4170865419aa36704dffc7aa3c39c2ca9a38e",
+      "text": "{\n  \"cases\": [\n    {\"input\": 0},\n    {\"input\": 15},\n    {\"input\": -1}\n  ]\n}",
+      "error": null,
+      "ms": 8703,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 226
+      }
+    },
+    {
+      "pair": 17,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "78d8594efadf02f68d0eac3e09f7e63c17b9184b3f82f3497ee6c4dbf26f2cd8",
+      "text": "{\n  \"cases\": [\n    {\"input\": -2},\n    {\"input\": 0},\n    {\"input\": 100}\n  ]\n}",
+      "error": null,
+      "ms": 6225,
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 148
+      }
+    },
+    {
+      "pair": 18,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "b18cca7a443f4f6399c15157f57e989226d9f01b8f0c4d4676c8da21a4fba58d",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Was it a car or a cat I saw?\"},\n    {\"input\": \"Madam, in Eden, I'm Adam\"},\n    {\"input\": \"12321\"}\n  ]\n}",
+      "error": null,
+      "ms": 10152,
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 133
+      }
+    },
+    {
+      "pair": 18,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "28e0f7afa43dfbe770be4fe51625431c0639213d45c555eeb3c578d0b9721cda",
+      "text": "{\"cases\":[{\"input\":\"Madam, in Eden, I'm Adam\"},{\"input\":\"Was it a car or a cat I saw?\"},{\"input\":\"Not a palindrome\"}]}",
+      "error": null,
+      "ms": 7328,
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 167
+      }
+    },
+    {
+      "pair": 19,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "f58aed8dc716481b87c77eaf11cd00b248d3087778ac3dee7c151a119cb2d8dd",
+      "text": "{\n  \"cases\": [\n    {\"input\": -1},\n    {\"input\": 0},\n    {\"input\": 1}\n  ]\n}",
+      "error": null,
+      "ms": 6960,
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 173
+      }
+    },
+    {
+      "pair": 19,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "7e97ee96fcf6b8c933113462a6165463f57bf2878470363cc3f4379521d00a37",
+      "text": "{\"cases\":[{\"input\":0},{\"input\":-5},{\"input\":100}]}",
+      "error": null,
+      "ms": 4320,
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 118
+      }
+    },
+    {
+      "pair": 20,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "e3407ac1d76358745ab494398ad381ff1cfd7b89924d2e0c96bbb967991890ec",
+      "text": "{\"cases\":[{\"input\": -2},{\"input\": 100},{\"input\": 0}]}",
+      "error": null,
+      "ms": 5702,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 131
+      }
+    },
+    {
+      "pair": 20,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "27e4ba2e2945fcf9e8459f6fd2fd7ae433df433c0ea13e2e9a944de8395fdc14",
+      "text": "{\"cases\":[{\"input\":100},{\"input\":-100},{\"input\":21}]\n}",
+      "error": null,
+      "ms": 5449,
+      "usage": {
+        "completion_tokens": 26,
+        "prompt_tokens": 197
+      }
+    },
+    {
+      "pair": 21,
+      "stage": "select",
+      "arm": "visible",
+      "request_sha256": "fdb8554851ff6321ff1dff281dfeee1d38df654527af4fa7025e30d6c0d39dfa",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Multiple   spaces between words\"},\n    {\"input\": \"Tabs\\tand\\nnewlines\\n\\nshould be handled\"},\n    {\"input\": \"Punctuation, at the end! And at the beginning? And in the middle:.\"}\n  ]\n}",
+      "error": null,
+      "ms": 12567,
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 206
+      }
+    },
+    {
+      "pair": 21,
+      "stage": "select",
+      "arm": "blind",
+      "request_sha256": "583de8e7618d48c3cc8c56b0921b8db0ce0c83d4bc52e2b7fc1f5fd63498fa82",
+      "text": "{\n  \"cases\": [\n    {\"input\": \"Multiple    spaces\"},\n    {\"input\": \"Tabs\\tand\\nnewlines\"},\n    {\"input\": \"Edge-cases:  ,.!?;:'\\\"()[]{}\"}\n  ]\n}",
+      "error": null,
+      "ms": 9240,
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 150
+      }
+    },
+    {
+      "pair": 1,
+      "stage": "patch",
+      "arm": "visible",
+      "request_sha256": "0b9aab09176b079b107ff802bb9bf15ab52b9239cc3e5530b0b4f986686c5d47",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 15954,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 315
+      }
+    },
+    {
+      "pair": 1,
+      "stage": "patch",
+      "arm": "blind",
+      "request_sha256": "98d8fef0e1bccc3a76f5c0f276151a72600bace1e2b8da339d97040d5c0ad507",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 10316,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 280
+      }
+    },
+    {
+      "pair": 5,
+      "stage": "patch",
+      "arm": "visible",
+      "request_sha256": "8476d7420561e53ef8e049330612a0dada174621af8a38414fe9a8aaf0f97806",
+      "text": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True",
+      "error": null,
+      "ms": 13073,
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 306
+      }
+    },
+    {
+      "pair": 5,
+      "stage": "patch",
+      "arm": "blind",
+      "request_sha256": "22ab37fd5920f495c6f8df34f976954394d4820df5438dfd78585c8146b7cb0a",
+      "text": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True",
+      "error": null,
+      "ms": 13365,
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 308
+      }
+    },
+    {
+      "pair": 8,
+      "stage": "patch",
+      "arm": "blind",
+      "request_sha256": "2c394ae247f0c6a84f694672caa7ddc605846e50c8aa993fa3a2221b8660dd35",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 10813,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 332
+      }
+    },
+    {
+      "pair": 8,
+      "stage": "patch",
+      "arm": "visible",
+      "request_sha256": "7d4f6c5500cc653951b67cb07d14d463cd851dcead3bbae68b8b4b5e7d1452ed",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 9671,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 324
+      }
+    },
+    {
+      "pair": 15,
+      "stage": "patch",
+      "arm": "visible",
+      "request_sha256": "582c70b62a3484de1e4078ed80d58b8ae785b2c99cf9aba0d521457248af473f",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned",
+      "error": null,
+      "ms": 10831,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 328
+      }
+    },
+    {
+      "pair": 15,
+      "stage": "patch",
+      "arm": "blind",
+      "request_sha256": "a9daccb3334ae0a27edbec5e275d386714c88b3868f37ff60944e6201ac27dca",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned",
+      "error": null,
+      "ms": 10278,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 332
+      }
+    },
+    {
+      "pair": 1,
+      "stage": "diagnose",
+      "arm": "plain",
+      "request_sha256": "21da3eb1bed9d970a3ff319fa9316a0dff5182eff643ae37d76938e59bde2e0b",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 11568,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 385
+      }
+    },
+    {
+      "pair": 1,
+      "stage": "diagnose",
+      "arm": "hint",
+      "request_sha256": "2e79c9adaf3ae27e827c4c127bd98d810478fade04434ef11a3dad6db71cfd56",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 9989,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 424
+      }
+    },
+    {
+      "pair": 8,
+      "stage": "diagnose",
+      "arm": "hint",
+      "request_sha256": "05d61b3d9c151a988377f2799c0275c04efa908cbf02b66378648f7201bd50c6",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 11044,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 381
+      }
+    },
+    {
+      "pair": 8,
+      "stage": "diagnose",
+      "arm": "plain",
+      "request_sha256": "d755a8c2af4a14220da887802fb9bdd78fa0a8b99680f6062257d2844d881d43",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result",
+      "error": null,
+      "ms": 9062,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 342
+      }
+    },
+    {
+      "pair": 15,
+      "stage": "diagnose",
+      "arm": "plain",
+      "request_sha256": "a2977ba0cd50a41d9b173ef01f292557bf0d21e6b8d865548f8452e7a21a86c0",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned",
+      "error": null,
+      "ms": 11188,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 374
+      }
+    },
+    {
+      "pair": 15,
+      "stage": "diagnose",
+      "arm": "hint",
+      "request_sha256": "bdd7bb2de06faf6bb7610935c8c42f73723174f4ff0fe0bce994b7219687bace",
+      "text": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned",
+      "error": null,
+      "ms": 9938,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 413
+      }
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "format": "agentcrew-rebuild-4",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "request": {
+    "name": "daily_deltas",
+    "kind": "numbers",
+    "bounds": [
+      -1000,
+      1000
+    ],
+    "brief": "A ledger records daily net changes in cents. Return the longest number of consecutive days with total net change exactly zero. Positive and negative changes can cancel each other. A day with a change of zero counts. If there is no such period, return zero.",
+    "reference": "def daily_deltas(values):\n    best = 0\n    for i in range(len(values)):\n        total = 0\n        for j in range(i, len(values)):\n            total += values[j]\n            if total == 0:\n                best = max(best, j - i + 1)\n    return best\n",
+    "examples": [
+      [],
+      [
+        0
+      ],
+      [
+        2,
+        1,
+        -3,
+        4
+      ],
+      [
+        9,
+        -3,
+        0,
+        3,
+        9
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        5,
+        -5,
+        3,
+        -3,
+        1,
+        2
+      ],
+      [
+        -1000,
+        500,
+        500
+      ]
+    ]
+  },
+  "calls": [
+    {
+      "role": "Coder-A",
+      "start_ms": 1,
+      "end_ms": 31660,
+      "reply": "def daily_deltas(value):\n    if not isinstance(value, list) or len(value) > 12:\n        raise ValueError(\"Input must be a list of up to 12 integers.\")\n    for num in value:\n        if not isinstance(num, int) or not -1000 <= num <= 1000:\n            raise ValueError(\"List must contain integers between -1000 and 1000.\")\n    \n    max_length = 0\n    current_sum = 0\n    sum_indices = {0: -1}\n    \n    for i, num in enumerate(value):\n        current_sum += num\n        if current_sum in sum_indices:\n            max_length = max(max_length, i - sum_indices[current_sum])\n        else:\n            sum_indices[current_sum] = i\n    \n    return max_length",
+      "prompt_sha256": "b98d6e11c2c8f1352999f61d63a073dc39cdf684029c13394bd2a492c0dbdc03"
+    },
+    {
+      "role": "Coder-B",
+      "start_ms": 1,
+      "end_ms": 43175,
+      "reply": "{\n  \"cases\": [\n    {\n      \"id\": \"all_zeros\",\n      \"finding\": \"Edge Case\",\n      \"input\": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n    },\n    {\n      \"id\": \"alternating_pos_neg\",\n      \"finding\": \"Balancing Positive and Negative\",\n      \"input\": [100, -100, 100, -100, 100, -100, 100, -100, 100, -100, 100, -100]\n    },\n    {\n      \"id\": \"longest_sequence\",\n      \"finding\": \"Longest Consecutive Sequence\",\n      \"input\": [100, -100, 200, -200, 300, -300, 400, -400, 500, -500, 600, -600]\n    }\n  ]\n}",
+      "prompt_sha256": "e67c2448e190663a240ac0fa4175fd0de3b04ef0c0e4b0278549f694773448e6"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def daily_deltas(value):\n    if not isinstance(value, list) or len(value) > 12:\n        raise ValueError(\"Input must be a list of up to 12 integers.\")\n    for num in value:\n        if not isinstance(num, int) or not -1000 <= num <= 1000:\n            raise ValueError(\"List must contain integers between -1000 and 1000.\")\n    \n    max_length = 0\n    current_sum = 0\n    sum_indices = {0: -1}\n    \n    for i, num in enumerate(value):\n        current_sum += num\n        if current_sum in sum_indices:\n            max_length = max(max_length, i - sum_indices[current_sum])\n        else:\n            sum_indices[current_sum] = i\n    \n    return max_length\n",
+      "sha256": "4379b2d8baa59572b5aec0466170bcdbb29946e7c778077f0be50cbac3f8a8f9",
+      "rows": [
+        {
+          "arg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "origin": "coder-b:all_zeros",
+          "rule": "Edge Case",
+          "seed": 0,
+          "reference": {
+            "value": 12
+          },
+          "candidate": {
+            "value": 12
+          },
+          "reference_display": "12",
+          "candidate_display": "12",
+          "match": true
+        },
+        {
+          "arg": [
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100
+          ],
+          "origin": "coder-b:alternating_pos_neg",
+          "rule": "Balancing Positive and Negative",
+          "seed": 1,
+          "reference": {
+            "value": 12
+          },
+          "candidate": {
+            "value": 12
+          },
+          "reference_display": "12",
+          "candidate_display": "12",
+          "match": true
+        },
+        {
+          "arg": [
+            100,
+            -100,
+            200,
+            -200,
+            300,
+            -300,
+            400,
+            -400,
+            500,
+            -500,
+            600,
+            -600
+          ],
+          "origin": "coder-b:longest_sequence",
+          "rule": "Longest Consecutive Sequence",
+          "seed": 2,
+          "reference": {
+            "value": 12
+          },
+          "candidate": {
+            "value": 12
+          },
+          "reference_display": "12",
+          "candidate_display": "12",
+          "match": true
+        }
+      ],
+      "passed": 3,
+      "neighbors": [
+        {
+          "arg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "origin": "neighbor",
+          "seed": 0,
+          "rule": "Adjacent input derived from coder-b:all_zeros",
+          "reference": {
+            "value": 11
+          },
+          "candidate": {
+            "value": 11
+          },
+          "reference_display": "11",
+          "candidate_display": "11",
+          "match": true
+        },
+        {
+          "arg": [
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100,
+            100,
+            -100,
+            100
+          ],
+          "origin": "neighbor",
+          "seed": 1,
+          "rule": "Adjacent input derived from coder-b:alternating_pos_neg",
+          "reference": {
+            "value": 10
+          },
+          "candidate": {
+            "value": 10
+          },
+          "reference_display": "10",
+          "candidate_display": "10",
+          "match": true
+        },
+        {
+          "arg": [
+            100,
+            -100,
+            200,
+            -200,
+            300,
+            -300,
+            400,
+            -400,
+            500,
+            -500,
+            600
+          ],
+          "origin": "neighbor",
+          "seed": 2,
+          "rule": "Adjacent input derived from coder-b:longest_sequence",
+          "reference": {
+            "value": 10
+          },
+          "candidate": {
+            "value": 10
+          },
+          "reference_display": "10",
+          "candidate_display": "10",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "status": "passed",
+  "reference_sha256": "57c34afc4d47ff92eae22c3ccbae13b231219cc02a620fd173d54ae97963db41",
+  "diff": "",
+  "private": [
+    {
+      "arg": [],
+      "origin": "private",
+      "seed": 0,
+      "rule": "Private example 1",
+      "reference": {
+        "value": 0
+      },
+      "candidate": {
+        "value": 0
+      },
+      "reference_display": "0",
+      "candidate_display": "0",
+      "match": true
+    },
+    {
+      "arg": [
+        0
+      ],
+      "origin": "private",
+      "seed": 1,
+      "rule": "Private example 2",
+      "reference": {
+        "value": 1
+      },
+      "candidate": {
+        "value": 1
+      },
+      "reference_display": "1",
+      "candidate_display": "1",
+      "match": true
+    },
+    {
+      "arg": [
+        2,
+        1,
+        -3,
+        4
+      ],
+      "origin": "private",
+      "seed": 2,
+      "rule": "Private example 3",
+      "reference": {
+        "value": 3
+      },
+      "candidate": {
+        "value": 3
+      },
+      "reference_display": "3",
+      "candidate_display": "3",
+      "match": true
+    },
+    {
+      "arg": [
+        9,
+        -3,
+        0,
+        3,
+        9
+      ],
+      "origin": "private",
+      "seed": 3,
+      "rule": "Private example 4",
+      "reference": {
+        "value": 3
+      },
+      "candidate": {
+        "value": 3
+      },
+      "reference_display": "3",
+      "candidate_display": "3",
+      "match": true
+    },
+    {
+      "arg": [
+        1,
+        2,
+        4
+      ],
+      "origin": "private",
+      "seed": 4,
+      "rule": "Private example 5",
+      "reference": {
+        "value": 0
+      },
+      "candidate": {
+        "value": 0
+      },
+      "reference_display": "0",
+      "candidate_display": "0",
+      "match": true
+    },
+    {
+      "arg": [
+        5,
+        -5,
+        3,
+        -3,
+        1,
+        2
+      ],
+      "origin": "private",
+      "seed": 5,
+      "rule": "Private example 6",
+      "reference": {
+        "value": 4
+      },
+      "candidate": {
+        "value": 4
+      },
+      "reference_display": "4",
+      "candidate_display": "4",
+      "match": true
+    },
+    {
+      "arg": [
+        -1000,
+        500,
+        500
+      ],
+      "origin": "private",
+      "seed": 6,
+      "rule": "Private example 7",
+      "reference": {
+        "value": 3
+      },
+      "candidate": {
+        "value": 3
+      },
+      "reference_display": "3",
+      "candidate_display": "3",
+      "match": true
+    }
+  ],
+  "overlap": 0,
+  "diagnostics": {
+    "before": [],
+    "final": []
+  }
+}

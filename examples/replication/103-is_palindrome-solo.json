@@ -1,0 +1,420 @@
+{
+  "task": "is_palindrome",
+  "key": "is_palindrome",
+  "spec_title": "Palindrome checker",
+  "signature": "is_palindrome(s)",
+  "contract": "Check whether a string is a palindrome, ignoring case and punctuation.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "solo",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 45000,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "self_tests": "model",
+    "second_look": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Solo",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 16267,
+      "response": true,
+      "completion_tokens": 85,
+      "prompt_tokens": 54
+    },
+    {
+      "agent": "Solo",
+      "stage": "draft",
+      "start_ms": 16268,
+      "end_ms": 24782,
+      "response": true,
+      "completion_tokens": 36,
+      "prompt_tokens": 214
+    },
+    {
+      "agent": "Solo",
+      "stage": "self_tests",
+      "start_ms": 24782,
+      "end_ms": 35812,
+      "response": true,
+      "completion_tokens": 43,
+      "prompt_tokens": 223
+    },
+    {
+      "agent": "Solo",
+      "stage": "second_look",
+      "start_ms": 35813,
+      "end_ms": 44578,
+      "response": true,
+      "completion_tokens": 47,
+      "prompt_tokens": 256
+    }
+  ],
+  "coder_b_enabled": false,
+  "coder_b_findings": [],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": "",
+      "index": null,
+      "expr": "is_palindrome('')",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": "A man, a plan, a canal, Panama",
+      "index": null,
+      "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": "No lemon, no melon",
+      "index": null,
+      "expr": "is_palindrome('No lemon, no melon')",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": "",
+      "index": null,
+      "expr": "is_palindrome('')",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": "A man, a plan, a canal, Panama",
+      "index": null,
+      "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": "No lemon, no melon",
+      "index": null,
+      "expr": "is_palindrome('No lemon, no melon')",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "plan",
+      "message": "Solo programmer · self-review allowed",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "code",
+      "message": "Draft ready for self-review",
+      "detail": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n",
+      "elapsed_ms": 24782,
+      "state": "running",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "test",
+      "message": "Selected 6 self-checks",
+      "detail": "",
+      "elapsed_ms": 44578,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 5,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] ",
+      "elapsed_ms": 44579,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 44734,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 7,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 44734,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 8,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 45000,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n",
+      "sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": "",
+            "index": null,
+            "expr": "is_palindrome('')",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": "A man, a plan, a canal, Panama",
+            "index": null,
+            "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": "No lemon, no melon",
+            "index": null,
+            "expr": "is_palindrome('No lemon, no melon')",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": "",
+            "index": null,
+            "expr": "is_palindrome('')",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": "A man, a plan, a canal, Panama",
+            "index": null,
+            "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": "No lemon, no melon",
+            "index": null,
+            "expr": "is_palindrome('No lemon, no melon')",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "is_palindrome has no docstring",
+        "is_palindrome has no return type annotation",
+        "is_palindrome parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": "Aba",
+          "index": null,
+          "expr": "is_palindrome('Aba')",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        },
+        {
+          "name": "test_external_1",
+          "arg": "Never odd or even!",
+          "index": null,
+          "expr": "is_palindrome('Never odd or even!')",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        },
+        {
+          "name": "test_external_2",
+          "arg": "python",
+          "index": null,
+          "expr": "is_palindrome('python')",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": "Aba",
+          "index": null,
+          "expr": "is_palindrome('Aba')",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        },
+        {
+          "name": "test_external_1",
+          "arg": "Never odd or even!",
+          "index": null,
+          "expr": "is_palindrome('Never odd or even!')",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        },
+        {
+          "name": "test_external_2",
+          "arg": "python",
+          "index": null,
+          "expr": "is_palindrome('python')",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 6,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+    "extra_failures": 0
+  },
+  "final_code": "def is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Palindrome checker\n\n**LIVE MODE** · PASSED\nRequested live · solo · 0 repair(s) · 45000 ms\n\nCheck whether a string is a palindrome, ignoring case and punctuation.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nself_tests → model\nsecond_look → model\nexecution → local\nvalidation → local\n```\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nis_palindrome('') → True\n```\n```text\ntest_baseline_1 [solo]\nis_palindrome('A man, a plan, a canal, Panama') → True\n```\n```text\ntest_baseline_2 [solo]\nis_palindrome('No lemon, no melon') → True\n```\n```text\ntest_baseline_3 [solo]\nis_palindrome('') → True\n```\n```text\ntest_baseline_4 [solo]\nis_palindrome('A man, a plan, a canal, Panama') → True\n```\n```text\ntest_baseline_5 [solo]\nis_palindrome('No lemon, no melon') → True\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1\n```python\ndef is_palindrome(s):\n    cleaned = ''.join(c.lower() for c in s if c.isalnum())\n    return cleaned == cleaned[::-1]\n```\n```text\nis_palindrome has no docstring\nis_palindrome has no return type annotation\nis_palindrome parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  is_palindrome('Aba')  expected True  observed True\npass  is_palindrome('Never odd or even!')  expected True  observed True\npass  is_palindrome('python')  expected False  observed False\n```\n\nFinal · 3/3\n```text\npass  is_palindrome('Aba')  expected True  observed True\npass  is_palindrome('Never odd or even!')  expected True  observed True\npass  is_palindrome('python')  expected False  observed False\n```\n\n## Crew timeline\n```text\n01. 0 ms  Solo [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Solo [plan] Solo programmer · self-review allowed\n03. 24782 ms  Solo [code] Draft ready for self-review\n04. 44578 ms  Solo [test] Selected 6 self-checks\n05. 44579 ms  Tester [test] 6 checks ready\n06. 44734 ms  Tester [test] v1 · 6/6 passed\n07. 44734 ms  Merger [merge] Freeze both versions for independent checks\n08. 45000 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 36
+}

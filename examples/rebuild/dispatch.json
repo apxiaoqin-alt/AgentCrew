@@ -1,0 +1,490 @@
+{
+  "format": "agentcrew-rebuild-4",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "request": {
+    "name": "parcel_slots",
+    "kind": "integer",
+    "bounds": [
+      0,
+      10000
+    ],
+    "brief": "A delivery service places up to six parcels per locker. One locker in each group of four is reserved for returns. Given a number of outgoing parcels, return the smallest total number of installed lockers needed. The first three lockers in each group are usable, the fourth is reserved. A partial final group is allowed. For zero parcels return zero.",
+    "reference": "def parcel_slots(count):\n    usable = (count + 5) // 6\n    if usable == 0:\n        return 0\n    return usable + (usable - 1) // 3\n",
+    "examples": [
+      0,
+      1,
+      17,
+      18,
+      19,
+      36,
+      37,
+      10000
+    ]
+  },
+  "calls": [
+    {
+      "role": "Coder-A",
+      "start_ms": 1,
+      "end_ms": 34632,
+      "reply": "def parcel_slots(value):\n    if not isinstance(value, int) or value < 0 or value > 10000:\n        raise ValueError(\"Input must be an integer between 0 and 10000\")\n    \n    if value == 0:\n        return 0\n    \n    lockers = 0\n    while value > 0:\n        if value >= 12:\n            lockers += 1\n            value -= 12\n        elif value >= 9:\n            lockers += 1\n            value -= 9\n        elif value >= 6:\n            lockers += 1\n            value -= 6\n        elif value >= 3:\n            lockers += 1\n            value -= 3\n        elif value >= 1:\n            lockers += 1\n            value -= 1\n    \n    return lockers",
+      "prompt_sha256": "a60a7e206cd030daa5f82441cdcda9d15999ec6284f4ff136090045f783c2ad8"
+    },
+    {
+      "role": "Coder-B",
+      "start_ms": 1,
+      "end_ms": 23418,
+      "reply": "{\n  \"cases\": [\n    {\n      \"id\": \"zero_parcels\",\n      \"finding\": \"Edge case handling\",\n      \"input\": 0\n    },\n    {\n      \"id\": \"max_parcels\",\n      \"finding\": \"Integer overflow\",\n      \"input\": 10000\n    },\n    {\n      \"id\": \"partial_group\",\n      \"finding\": \"Grouping logic\",\n      \"input\": 11\n    }\n  ]\n}",
+      "prompt_sha256": "ef7ca38ada11b2141049e83e58abb2e96f6d7c85738976b83141935303f7139f"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 34834,
+      "end_ms": 69177,
+      "reply": "def parcel_slots(value):\n    if not isinstance(value, int) or value < 0 or value > 10000:\n        raise ValueError(\"Input must be an integer between 0 and 10000\")\n    \n    if value == 0:\n        return 0\n    \n    lockers = 0\n    while value > 0:\n        if value >= 12:\n            lockers += 1\n            value -= 12\n        elif value >= 9:\n            lockers += 1\n            value -= 9\n        elif value >= 6:\n            lockers += 1\n            value -= 6\n        elif value >= 3:\n            lockers += 1\n            value -= 3\n        elif value >= 1:\n            lockers += 1\n            value -= 1\n    \n    return lockers",
+      "prompt_sha256": "84debd79e72849352f506bb84b7b5ab994e24ffe79951820af9a45caeedab1f0"
+    },
+    {
+      "role": "Coder-B review",
+      "start_ms": 69385,
+      "end_ms": 95364,
+      "reply": "{\n  \"diagnosis\": \"The function does not correctly handle the distribution of parcels into lockers. It fails to account for the reserved locker in each group of four and incorrectly calculates the number of lockers needed for partial groups.\",\n  \"plan\": \"The function should be modified to correctly calculate the number of lockers needed by dividing the number of parcels by 12 (3 usable lockers per group) and rounding up. If there are remaining parcels after this division, an additional locker is needed. The reserved locker in each group of four should not affect the calculation of the number of lockers needed.\"\n}",
+      "prompt_sha256": "7527d766ef917744a9b6ce820d9f23e1f5241c6fb82f72419c4875da8bc85e40"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 95365,
+      "end_ms": 118760,
+      "reply": "```python\ndef parcel_slots(value):\n    if not isinstance(value, int) or value < 0 or value > 10000:\n        raise ValueError(\"Input must be an integer between 0 and 10000\")\n    \n    if value == 0:\n        return 0\n    \n    lockers = value // 12\n    if value % 12 != 0:\n        lockers += 1\n    \n    return lockers\n```",
+      "prompt_sha256": "9991070688a9801eb510c08f78ed40a44f26f67f029f57bbc1a3d3baeac0b426"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def parcel_slots(value):\n    if not isinstance(value, int) or value < 0 or value > 10000:\n        raise ValueError(\"Input must be an integer between 0 and 10000\")\n    \n    if value == 0:\n        return 0\n    \n    lockers = 0\n    while value > 0:\n        if value >= 12:\n            lockers += 1\n            value -= 12\n        elif value >= 9:\n            lockers += 1\n            value -= 9\n        elif value >= 6:\n            lockers += 1\n            value -= 6\n        elif value >= 3:\n            lockers += 1\n            value -= 3\n        elif value >= 1:\n            lockers += 1\n            value -= 1\n    \n    return lockers\n",
+      "sha256": "0d62f98a4eb706091c56ee1b5550e0d8518e8dbc605d6ce4d73825abc98d04b3",
+      "rows": [
+        {
+          "arg": 0,
+          "origin": "coder-b:zero_parcels",
+          "rule": "Edge case handling",
+          "seed": 0,
+          "reference": {
+            "value": 0
+          },
+          "candidate": {
+            "value": 0
+          },
+          "reference_display": "0",
+          "candidate_display": "0",
+          "match": true
+        },
+        {
+          "arg": 10000,
+          "origin": "coder-b:max_parcels",
+          "rule": "Integer overflow",
+          "seed": 1,
+          "reference": {
+            "value": 2222
+          },
+          "candidate": {
+            "value": 835
+          },
+          "reference_display": "2222",
+          "candidate_display": "835",
+          "match": false
+        },
+        {
+          "arg": 11,
+          "origin": "coder-b:partial_group",
+          "rule": "Grouping logic",
+          "seed": 2,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 3
+          },
+          "reference_display": "2",
+          "candidate_display": "3",
+          "match": false
+        }
+      ],
+      "passed": 1,
+      "neighbors": [
+        {
+          "arg": 1,
+          "origin": "neighbor",
+          "seed": 0,
+          "rule": "Adjacent input derived from coder-b:zero_parcels",
+          "reference": {
+            "value": 1
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "1",
+          "candidate_display": "1",
+          "match": true
+        },
+        {
+          "arg": 9999,
+          "origin": "neighbor",
+          "seed": 1,
+          "rule": "Adjacent input derived from coder-b:max_parcels",
+          "reference": {
+            "value": 2222
+          },
+          "candidate": {
+            "value": 834
+          },
+          "reference_display": "2222",
+          "candidate_display": "834",
+          "match": false
+        },
+        {
+          "arg": 12,
+          "origin": "neighbor",
+          "seed": 2,
+          "rule": "Adjacent input derived from coder-b:partial_group",
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        }
+      ]
+    },
+    {
+      "code": "def parcel_slots(value):\n    if not isinstance(value, int) or value < 0 or value > 10000:\n        raise ValueError(\"Input must be an integer between 0 and 10000\")\n    \n    if value == 0:\n        return 0\n    \n    lockers = 0\n    while value > 0:\n        if value >= 12:\n            lockers += 1\n            value -= 12\n        elif value >= 9:\n            lockers += 1\n            value -= 9\n        elif value >= 6:\n            lockers += 1\n            value -= 6\n        elif value >= 3:\n            lockers += 1\n            value -= 3\n        elif value >= 1:\n            lockers += 1\n            value -= 1\n    \n    return lockers\n",
+      "sha256": "0d62f98a4eb706091c56ee1b5550e0d8518e8dbc605d6ce4d73825abc98d04b3",
+      "rows": [
+        {
+          "arg": 0,
+          "origin": "coder-b:zero_parcels",
+          "rule": "Edge case handling",
+          "seed": 0,
+          "reference": {
+            "value": 0
+          },
+          "candidate": {
+            "value": 0
+          },
+          "reference_display": "0",
+          "candidate_display": "0",
+          "match": true
+        },
+        {
+          "arg": 10000,
+          "origin": "coder-b:max_parcels",
+          "rule": "Integer overflow",
+          "seed": 1,
+          "reference": {
+            "value": 2222
+          },
+          "candidate": {
+            "value": 835
+          },
+          "reference_display": "2222",
+          "candidate_display": "835",
+          "match": false
+        },
+        {
+          "arg": 11,
+          "origin": "coder-b:partial_group",
+          "rule": "Grouping logic",
+          "seed": 2,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 3
+          },
+          "reference_display": "2",
+          "candidate_display": "3",
+          "match": false
+        }
+      ],
+      "passed": 1,
+      "neighbors": [
+        {
+          "arg": 1,
+          "origin": "neighbor",
+          "seed": 0,
+          "rule": "Adjacent input derived from coder-b:zero_parcels",
+          "reference": {
+            "value": 1
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "1",
+          "candidate_display": "1",
+          "match": true
+        },
+        {
+          "arg": 9999,
+          "origin": "neighbor",
+          "seed": 1,
+          "rule": "Adjacent input derived from coder-b:max_parcels",
+          "reference": {
+            "value": 2222
+          },
+          "candidate": {
+            "value": 834
+          },
+          "reference_display": "2222",
+          "candidate_display": "834",
+          "match": false
+        },
+        {
+          "arg": 12,
+          "origin": "neighbor",
+          "seed": 2,
+          "rule": "Adjacent input derived from coder-b:partial_group",
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        }
+      ]
+    },
+    {
+      "code": "def parcel_slots(value):\n    if not isinstance(value, int) or value < 0 or value > 10000:\n        raise ValueError(\"Input must be an integer between 0 and 10000\")\n    \n    if value == 0:\n        return 0\n    \n    lockers = value // 12\n    if value % 12 != 0:\n        lockers += 1\n    \n    return lockers\n",
+      "sha256": "04f39d944f34c65b3e856243f2cecc1897155d1734d234e4d90540a2e5cf10a2",
+      "rows": [
+        {
+          "arg": 0,
+          "origin": "coder-b:zero_parcels",
+          "rule": "Edge case handling",
+          "seed": 0,
+          "reference": {
+            "value": 0
+          },
+          "candidate": {
+            "value": 0
+          },
+          "reference_display": "0",
+          "candidate_display": "0",
+          "match": true
+        },
+        {
+          "arg": 10000,
+          "origin": "coder-b:max_parcels",
+          "rule": "Integer overflow",
+          "seed": 1,
+          "reference": {
+            "value": 2222
+          },
+          "candidate": {
+            "value": 834
+          },
+          "reference_display": "2222",
+          "candidate_display": "834",
+          "match": false
+        },
+        {
+          "arg": 11,
+          "origin": "coder-b:partial_group",
+          "rule": "Grouping logic",
+          "seed": 2,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        }
+      ],
+      "passed": 1,
+      "neighbors": [
+        {
+          "arg": 1,
+          "origin": "neighbor",
+          "seed": 0,
+          "rule": "Adjacent input derived from coder-b:zero_parcels",
+          "reference": {
+            "value": 1
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "1",
+          "candidate_display": "1",
+          "match": true
+        },
+        {
+          "arg": 9999,
+          "origin": "neighbor",
+          "seed": 1,
+          "rule": "Adjacent input derived from coder-b:max_parcels",
+          "reference": {
+            "value": 2222
+          },
+          "candidate": {
+            "value": 834
+          },
+          "reference_display": "2222",
+          "candidate_display": "834",
+          "match": false
+        },
+        {
+          "arg": 12,
+          "origin": "neighbor",
+          "seed": 2,
+          "rule": "Adjacent input derived from coder-b:partial_group",
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        }
+      ]
+    }
+  ],
+  "status": "failed",
+  "reference_sha256": "7558d00f23ccb486d109e4583e90affb71fdf0616dd1660f7665d378311984eb",
+  "diff": "--- draft.py\n+++ candidate.py\n@@ -1,26 +1,12 @@\n def parcel_slots(value):\n     if not isinstance(value, int) or value < 0 or value > 10000:\n         raise ValueError(\"Input must be an integer between 0 and 10000\")\n     \n     if value == 0:\n         return 0\n     \n-    lockers = 0\n-    while value > 0:\n-        if value >= 12:\n-            lockers += 1\n-            value -= 12\n-        elif value >= 9:\n-            lockers += 1\n-            value -= 9\n-        elif value >= 6:\n-            lockers += 1\n-            value -= 6\n-        elif value >= 3:\n-            lockers += 1\n-            value -= 3\n-        elif value >= 1:\n-            lockers += 1\n-            value -= 1\n+    lockers = value // 12\n+    if value % 12 != 0:\n+        lockers += 1\n     \n     return lockers",
+  "private": [
+    {
+      "arg": 0,
+      "origin": "private",
+      "seed": 0,
+      "rule": "Private example 1",
+      "reference": {
+        "value": 0
+      },
+      "candidate": {
+        "value": 0
+      },
+      "reference_display": "0",
+      "candidate_display": "0",
+      "match": true
+    },
+    {
+      "arg": 1,
+      "origin": "private",
+      "seed": 1,
+      "rule": "Private example 2",
+      "reference": {
+        "value": 1
+      },
+      "candidate": {
+        "value": 1
+      },
+      "reference_display": "1",
+      "candidate_display": "1",
+      "match": true
+    },
+    {
+      "arg": 17,
+      "origin": "private",
+      "seed": 2,
+      "rule": "Private example 3",
+      "reference": {
+        "value": 3
+      },
+      "candidate": {
+        "value": 2
+      },
+      "reference_display": "3",
+      "candidate_display": "2",
+      "match": false
+    },
+    {
+      "arg": 18,
+      "origin": "private",
+      "seed": 3,
+      "rule": "Private example 4",
+      "reference": {
+        "value": 3
+      },
+      "candidate": {
+        "value": 2
+      },
+      "reference_display": "3",
+      "candidate_display": "2",
+      "match": false
+    },
+    {
+      "arg": 19,
+      "origin": "private",
+      "seed": 4,
+      "rule": "Private example 5",
+      "reference": {
+        "value": 5
+      },
+      "candidate": {
+        "value": 2
+      },
+      "reference_display": "5",
+      "candidate_display": "2",
+      "match": false
+    },
+    {
+      "arg": 36,
+      "origin": "private",
+      "seed": 5,
+      "rule": "Private example 6",
+      "reference": {
+        "value": 7
+      },
+      "candidate": {
+        "value": 3
+      },
+      "reference_display": "7",
+      "candidate_display": "3",
+      "match": false
+    },
+    {
+      "arg": 37,
+      "origin": "private",
+      "seed": 6,
+      "rule": "Private example 7",
+      "reference": {
+        "value": 9
+      },
+      "candidate": {
+        "value": 4
+      },
+      "reference_display": "9",
+      "candidate_display": "4",
+      "match": false
+    },
+    {
+      "arg": 10000,
+      "origin": "private",
+      "seed": 7,
+      "rule": "Private example 8",
+      "reference": {
+        "value": 2222
+      },
+      "candidate": {
+        "value": 834
+      },
+      "reference_display": "2222",
+      "candidate_display": "834",
+      "match": false
+    }
+  ],
+  "overlap": 3,
+  "diagnostics": {
+    "before": [],
+    "final": []
+  }
+}

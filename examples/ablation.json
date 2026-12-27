@@ -1,0 +1,241 @@
+{
+  "kind": "ablation",
+  "rows": [
+    {
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "validation_count": 3,
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 3,
+        "calls": 0,
+        "unique": 3,
+        "tokens": null,
+        "draft": 0,
+        "final": 0,
+        "elapsed_ms": 280,
+        "error": "",
+        "sha256": "b143dee169fa086f25e53d591695965678ce6105b7ecb8567028bcbd56312afc"
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 6,
+        "calls": 0,
+        "unique": 6,
+        "tokens": null,
+        "draft": 0,
+        "final": 3,
+        "elapsed_ms": 328,
+        "error": "",
+        "sha256": "dc294d85ce6fd5774aa1ce71e6392a95a66fc89877fabea2ffc3abea0a514742"
+      }
+    },
+    {
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "validation_count": 3,
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 6,
+        "calls": 0,
+        "unique": 6,
+        "tokens": null,
+        "draft": 1,
+        "final": 3,
+        "elapsed_ms": 304,
+        "error": "",
+        "sha256": "c61025f47eda691233c462df54c37cdb932a384ed6c2ef324080d34e910b6d45"
+      },
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 4,
+        "calls": 0,
+        "unique": 4,
+        "tokens": null,
+        "draft": 1,
+        "final": 1,
+        "elapsed_ms": 270,
+        "error": "",
+        "sha256": "ceae3621f9d9a6e0c8938e0f5b51d1ee96ff9329a95a85c70cb13b3f4e919915"
+      }
+    },
+    {
+      "key": "fizzbuzz",
+      "title": "FizzBuzz sequence",
+      "validation_count": 3,
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 1,
+        "calls": 0,
+        "unique": 1,
+        "tokens": null,
+        "draft": 2,
+        "final": 2,
+        "elapsed_ms": 251,
+        "error": "",
+        "sha256": "4e3838f247c15c48720d30803fb7e943b75f6668550be47f7a725ecba5844238"
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 3,
+        "calls": 0,
+        "unique": 3,
+        "tokens": null,
+        "draft": 2,
+        "final": 3,
+        "elapsed_ms": 421,
+        "error": "",
+        "sha256": "a1c66ed48ecfa33058d6b7846a84f37b1b5b0477a4ba549fbb21c7204a12b99e"
+      }
+    },
+    {
+      "key": "is_palindrome",
+      "title": "Palindrome checker",
+      "validation_count": 3,
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 4,
+        "calls": 0,
+        "unique": 4,
+        "tokens": null,
+        "draft": 1,
+        "final": 3,
+        "elapsed_ms": 334,
+        "error": "",
+        "sha256": "54b1145a5a43452a396b37e484ac5a1ae289bd567dcba94b1dfe3c711962927a"
+      },
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 2,
+        "calls": 0,
+        "unique": 2,
+        "tokens": null,
+        "draft": 1,
+        "final": 1,
+        "elapsed_ms": 237,
+        "error": "",
+        "sha256": "55cdbbaa8c1a5cca7d2a8cc8704c1ac5a5cb5936ddbf64d9b1b4ba6009ec4014"
+      }
+    },
+    {
+      "key": "is_prime",
+      "title": "Primality test",
+      "validation_count": 3,
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 4,
+        "calls": 0,
+        "unique": 4,
+        "tokens": null,
+        "draft": 2,
+        "final": 2,
+        "elapsed_ms": 254,
+        "error": "",
+        "sha256": "312dd51c07fd59de9bfa892ad04e5d6be058beb8f6520edfe955627cc815b04b"
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 6,
+        "calls": 0,
+        "unique": 6,
+        "tokens": null,
+        "draft": 2,
+        "final": 3,
+        "elapsed_ms": 369,
+        "error": "",
+        "sha256": "b0d536833d9bb4da4109637b9ffe1c15aa0f08ddf7d95e665d1c6e801c9ca872"
+      }
+    },
+    {
+      "key": "factorial",
+      "title": "Factorial function",
+      "validation_count": 3,
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 4,
+        "calls": 0,
+        "unique": 4,
+        "tokens": null,
+        "draft": 2,
+        "final": 3,
+        "elapsed_ms": 311,
+        "error": "",
+        "sha256": "497148ae42c65c1be6cc9e8dcd407d2260a295adf5bc5b139428232a9031b54e"
+      },
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 2,
+        "calls": 0,
+        "unique": 2,
+        "tokens": null,
+        "draft": 2,
+        "final": 2,
+        "elapsed_ms": 237,
+        "error": "",
+        "sha256": "0f01ec0b77bb7b5aeea3995e5060b47cdc043a775e871d784acec9863cfdba3c"
+      }
+    },
+    {
+      "key": "word_count",
+      "title": "Word counter",
+      "validation_count": 3,
+      "without_b": {
+        "status": "missed",
+        "mode": "demo",
+        "repairs": 0,
+        "checks": 2,
+        "calls": 0,
+        "unique": 2,
+        "tokens": null,
+        "draft": 1,
+        "final": 1,
+        "elapsed_ms": 230,
+        "error": "",
+        "sha256": "c63b6c9b20898a23a8078331f570c55c00e4b61954e6775f07e53fff65ab61fd"
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "demo",
+        "repairs": 1,
+        "checks": 4,
+        "calls": 0,
+        "unique": 4,
+        "tokens": null,
+        "draft": 1,
+        "final": 3,
+        "elapsed_ms": 334,
+        "error": "",
+        "sha256": "f1c3572bbe96f3e1250ff7578b9bbe2faa302c09454363600adc892d5d9d2ba5"
+      }
+    }
+  ],
+  "model": "",
+  "max_calls_each": 0,
+  "max_tokens_per_response": 0,
+  "budget_s_each": 240,
+  "created_utc": "2026-12-26T12:22:15Z"
+}

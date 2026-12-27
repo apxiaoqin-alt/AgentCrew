@@ -1,0 +1,29 @@
+{
+  "name": "recent_items",
+  "kind": "strings",
+  "brief": "An activity feed gets item IDs in chronological order. Return up to three distinct IDs, most recent first. Trim whitespace and skip blanks. Treat IDs as equal using casefold(). Keep the trimmed spelling from the most recent visit.",
+  "reference": "def recent_items(history):\n    seen = set()\n    result = []\n    for raw in reversed(history):\n        label = raw.strip()\n        if label and label.casefold() not in seen:\n            seen.add(label.casefold())\n            result.append(label)\n        if len(result) == 3:\n            break\n    return result\n",
+  "examples": [
+    [
+      "note",
+      "Cup",
+      "NOTE"
+    ],
+    [
+      "Pen",
+      "Book",
+      "File",
+      "Card"
+    ],
+    [
+      " A ",
+      "",
+      "  a  "
+    ],
+    [
+      "Straße",
+      "STRASSE",
+      ""
+    ]
+  ]
+}

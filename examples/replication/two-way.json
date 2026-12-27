@@ -1,0 +1,1940 @@
+{
+  "scope": "Post-study analysis using both original drafts in each recorded pair. No new model calls.",
+  "method": "Three inputs per source and draft. Solo batch two repeated batch one in order in every pair. A source detects a failure if one or more inputs disagree with the installed contract.",
+  "limits": "Repeated drafts and checks are dependent. This tests coverage on fixed drafts. It does not measure what a fresh agent would generate or repair. Token and timing data come from the saved records.",
+  "pairs": 21,
+  "draft_instances": 42,
+  "test_executions": 378,
+  "only_detecting_source": {
+    "solo": {
+      "count": 1,
+      "unique_draft_texts": 1,
+      "cases": [
+        {
+          "seed": 59,
+          "task": "is_prime",
+          "draft_arm": "crew"
+        }
+      ]
+    },
+    "tester": {
+      "count": 0,
+      "unique_draft_texts": 0,
+      "cases": []
+    },
+    "coder_b": {
+      "count": 3,
+      "unique_draft_texts": 2,
+      "cases": [
+        {
+          "seed": 17,
+          "task": "fibonacci",
+          "draft_arm": "solo"
+        },
+        {
+          "seed": 59,
+          "task": "fibonacci",
+          "draft_arm": "solo"
+        },
+        {
+          "seed": 103,
+          "task": "fibonacci",
+          "draft_arm": "solo"
+        }
+      ]
+    }
+  },
+  "recorded_external_per_arm": 63,
+  "paired_wins": {
+    "solo": 1,
+    "crew": 6,
+    "tied": 14
+  },
+  "workflow_totals": {
+    "solo": {
+      "draft": 56,
+      "final": 57,
+      "prompt_tokens": 21213,
+      "completion_tokens": 5526,
+      "calls": 91,
+      "repairs": 7,
+      "elapsed_ms": 1009778,
+      "unique_inputs_by_run": 63,
+      "full_passes": 15,
+      "kept_final": 53,
+      "unique_draft_texts": 13
+    },
+    "crew": {
+      "draft": 61,
+      "final": 62,
+      "prompt_tokens": 16242,
+      "completion_tokens": 7454,
+      "calls": 85,
+      "repairs": 1,
+      "elapsed_ms": 1079662,
+      "unique_inputs_by_run": 100,
+      "full_passes": 20,
+      "kept_final": 58,
+      "unique_draft_texts": 12
+    }
+  },
+  "overlap_analysis": {
+    "method": "Drop the external observation for both arms if either generated the same typed argument and result index in that pair. See kept_final in workflow_totals.",
+    "excluded": [
+      {
+        "seed": 17,
+        "expression": "factorial(-1)"
+      },
+      {
+        "seed": 59,
+        "expression": "is_prime(3)"
+      },
+      {
+        "seed": 59,
+        "expression": "factorial(-1)"
+      },
+      {
+        "seed": 103,
+        "expression": "factorial(-1)"
+      }
+    ],
+    "remaining_per_arm": 59
+  },
+  "results": [
+    {
+      "seed": 17,
+      "task": "clean_checkins",
+      "draft_arm": "solo",
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "clean_checkins(['', '  ', '   '])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['abc', 'Abc', 'ABC'])",
+              "observed": "['abc', 'Abc', 'ABC']",
+              "expected": "['abc']"
+            }
+          ]
+        },
+        "tester": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 456 ', ' 123 ', ' 789 '])",
+            "clean_checkins(['  ', '  ', '  ', '  '])",
+            "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])",
+              "observed": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+              "expected": "['abc', 'def']"
+            }
+          ]
+        },
+        "coder_b": {
+          "inputs": [
+            "clean_checkins(['', '  ', ''])",
+            "clean_checkins([' 123 ', ' 456 ', ' 789 '])",
+            "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])",
+              "observed": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+              "expected": "['abc', 'def']"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "solo",
+        "tester",
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 17,
+      "task": "clean_checkins",
+      "draft_arm": "crew",
+      "draft_sha256": "55bc3b6003892a298f0d700cde00daf0c46e1462afefcc3b3bfcbae78ae1a3a5",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "clean_checkins(['', '  ', '   '])"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 456 ', ' 123 ', ' 789 '])",
+            "clean_checkins(['  ', '  ', '  ', '  '])",
+            "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "clean_checkins(['', '  ', ''])",
+            "clean_checkins([' 123 ', ' 456 ', ' 789 '])",
+            "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "fibonacci",
+      "draft_arm": "solo",
+      "draft_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(10)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fibonacci(True)",
+            "fibonacci(-1)",
+            "fibonacci(100)"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "fibonacci(True)",
+              "observed": "1",
+              "expected": "raises TypeError"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 17,
+      "task": "fibonacci",
+      "draft_arm": "crew",
+      "draft_sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(10)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fibonacci(True)",
+            "fibonacci(-1)",
+            "fibonacci(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "fizzbuzz",
+      "draft_arm": "solo",
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(1)",
+            "fizzbuzz(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(15)",
+            "fizzbuzz(-5)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fizzbuzz(-1)",
+            "fizzbuzz(0)",
+            "fizzbuzz(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "fizzbuzz",
+      "draft_arm": "crew",
+      "draft_sha256": "ae8e0faa48f82bea1307a90d9bdac972890b467550a40fc63a9efceacd67191a",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(1)",
+            "fizzbuzz(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(15)",
+            "fizzbuzz(-5)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fizzbuzz(-1)",
+            "fizzbuzz(0)",
+            "fizzbuzz(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "is_palindrome",
+      "draft_arm": "solo",
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')",
+            "is_palindrome('Was it a car or a cat I saw?')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('!!!@@@###$$$%%%^^^&&&***((()))')",
+            "is_palindrome('A man, a plan, a canal, Panama')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "is_palindrome",
+      "draft_arm": "crew",
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')",
+            "is_palindrome('Was it a car or a cat I saw?')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('!!!@@@###$$$%%%^^^&&&***((()))')",
+            "is_palindrome('A man, a plan, a canal, Panama')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "is_prime",
+      "draft_arm": "solo",
+      "draft_sha256": "b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd",
+      "external": {
+        "draft": 2,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_prime(-1)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 1,
+          "failures": [
+            {
+              "expression": "is_prime(-1)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            },
+            {
+              "expression": "is_prime(1)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            }
+          ]
+        },
+        "tester": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(17)",
+            "is_prime(1)"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "is_prime(1)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            }
+          ]
+        },
+        "coder_b": {
+          "inputs": [
+            "is_prime(-5)",
+            "is_prime(0)",
+            "is_prime(1)"
+          ],
+          "passed": 0,
+          "failures": [
+            {
+              "expression": "is_prime(-5)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            },
+            {
+              "expression": "is_prime(0)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            },
+            {
+              "expression": "is_prime(1)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "solo",
+        "tester",
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 17,
+      "task": "is_prime",
+      "draft_arm": "crew",
+      "draft_sha256": "1460145167fbcd481e4337e33e0c106ce64c26518634cb38dd41225b8160b6b7",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_prime(-1)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(17)",
+            "is_prime(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_prime(-5)",
+            "is_prime(0)",
+            "is_prime(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "factorial",
+      "draft_arm": "solo",
+      "draft_sha256": "ae72f8bff0d404296646d1efa1f9da54e9f8322f3cdeb662c272cc3416afda90",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "factorial(0)",
+            "factorial(5)",
+            "factorial(10)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(20)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "factorial",
+      "draft_arm": "crew",
+      "draft_sha256": "9bf9e90234dce9995424a3739aca48bc457089842bf37cb63400cc83129bed30",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "factorial(0)",
+            "factorial(5)",
+            "factorial(10)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(20)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "word_count",
+      "draft_arm": "solo",
+      "draft_sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  Leading and trailing spaces  ')",
+            "word_count('Punctuation, like commas, and periods.')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('This is a test. This is only a test.')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('Hello, World!')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 17,
+      "task": "word_count",
+      "draft_arm": "crew",
+      "draft_sha256": "6a119a257bfbc0ad747b2bc61257ce19986981975bed92b143ec1995cd6f6cb3",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  Leading and trailing spaces  ')",
+            "word_count('Punctuation, like commas, and periods.')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('This is a test. This is only a test.')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('Hello, World!')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "clean_checkins",
+      "draft_arm": "solo",
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "clean_checkins(['', '  ', '   '])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['abc', 'Abc', 'ABC'])",
+              "observed": "['abc', 'Abc', 'ABC']",
+              "expected": "['abc']"
+            }
+          ]
+        },
+        "tester": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 456 ', ' 123 ', ' 789 '])",
+            "clean_checkins(['  ABC ', ' abc ', ' ABC ', ' def ', ' DEF ', ' 123 '])",
+            "clean_checkins(['', '  ', '001', '002', '001', '003'])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['  ABC ', ' abc ', ' ABC ', ' def ', ' DEF ', ' 123 '])",
+              "observed": "['ABC', 'ABC', 'def', 'DEF', '123']",
+              "expected": "['ABC', 'def', '123']"
+            }
+          ]
+        },
+        "coder_b": {
+          "inputs": [
+            "clean_checkins([])",
+            "clean_checkins([' 123 ', ' 456 ', ' 789 '])",
+            "clean_checkins(['A123', 'a123', 'B456', 'b456', 'C789', 'c789'])"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": [
+        "solo",
+        "tester"
+      ]
+    },
+    {
+      "seed": 59,
+      "task": "clean_checkins",
+      "draft_arm": "crew",
+      "draft_sha256": "55bc3b6003892a298f0d700cde00daf0c46e1462afefcc3b3bfcbae78ae1a3a5",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "clean_checkins(['', '  ', '   '])"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 456 ', ' 123 ', ' 789 '])",
+            "clean_checkins(['  ABC ', ' abc ', ' ABC ', ' def ', ' DEF ', ' 123 '])",
+            "clean_checkins(['', '  ', '001', '002', '001', '003'])"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "clean_checkins([])",
+            "clean_checkins([' 123 ', ' 456 ', ' 789 '])",
+            "clean_checkins(['A123', 'a123', 'B456', 'b456', 'C789', 'c789'])"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "fibonacci",
+      "draft_arm": "solo",
+      "draft_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fibonacci(-1)",
+            "fibonacci(0)",
+            "fibonacci(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fibonacci(True)",
+            "fibonacci(-1)",
+            "fibonacci(30)"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "fibonacci(True)",
+              "observed": "1",
+              "expected": "raises TypeError"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 59,
+      "task": "fibonacci",
+      "draft_arm": "crew",
+      "draft_sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fibonacci(-1)",
+            "fibonacci(0)",
+            "fibonacci(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fibonacci(True)",
+            "fibonacci(-1)",
+            "fibonacci(30)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "fizzbuzz",
+      "draft_arm": "solo",
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fizzbuzz(-1)",
+            "fizzbuzz(0)",
+            "fizzbuzz(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(15)",
+            "fizzbuzz(-5)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fizzbuzz(-1)",
+            "fizzbuzz(0)",
+            "fizzbuzz(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "fizzbuzz",
+      "draft_arm": "crew",
+      "draft_sha256": "ae8e0faa48f82bea1307a90d9bdac972890b467550a40fc63a9efceacd67191a",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fizzbuzz(-1)",
+            "fizzbuzz(0)",
+            "fizzbuzz(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(15)",
+            "fizzbuzz(-5)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fizzbuzz(-1)",
+            "fizzbuzz(0)",
+            "fizzbuzz(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "is_palindrome",
+      "draft_arm": "solo",
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')",
+            "is_palindrome('Was it a car or a cat I saw?')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('a')",
+            "is_palindrome('A man, a plan, a canal, Panama')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "is_palindrome",
+      "draft_arm": "crew",
+      "draft_sha256": "db450f9c339b94ab47a9a892ea6a1dd8c385763311668f37039d28f72b8e1991",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')",
+            "is_palindrome('Was it a car or a cat I saw?')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('a')",
+            "is_palindrome('A man, a plan, a canal, Panama')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "is_prime",
+      "draft_arm": "solo",
+      "draft_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_prime(0)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(3)",
+            "is_prime(4)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(3)",
+            "is_prime(4)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "is_prime",
+      "draft_arm": "crew",
+      "draft_sha256": "22c5e54528a00493db323e8f83d8faa15963bdadfecfdfc7569fd02b1e3092f1",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_prime(0)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 1,
+          "failures": [
+            {
+              "expression": "is_prime(0)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            },
+            {
+              "expression": "is_prime(1)",
+              "observed": "raises ValueError",
+              "expected": "False"
+            }
+          ]
+        },
+        "tester": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(3)",
+            "is_prime(4)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(3)",
+            "is_prime(4)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": [
+        "solo"
+      ]
+    },
+    {
+      "seed": 59,
+      "task": "factorial",
+      "draft_arm": "solo",
+      "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "factorial(0)",
+            "factorial(5)",
+            "factorial(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(10)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "factorial",
+      "draft_arm": "crew",
+      "draft_sha256": "0b806bb915d964ddd54c5ca619209ca6daa7f9811ede977dde8fd4a61c7afe25",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "factorial(0)",
+            "factorial(5)",
+            "factorial(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(10)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "word_count",
+      "draft_arm": "solo",
+      "draft_sha256": "085e1990f933975546fd1c9db07bdf5f742ed5c9a3a327435645f2a0aee53459",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  Leading and trailing spaces  ')",
+            "word_count('Punctuation, like commas, and periods.')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "word_count('')",
+            "word_count('   ')",
+            "word_count('Hello, World! Hello!!')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "word_count('')",
+            "word_count('!!!')",
+            "word_count('Hello, World! This is a Test.')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 59,
+      "task": "word_count",
+      "draft_arm": "crew",
+      "draft_sha256": "6a119a257bfbc0ad747b2bc61257ce19986981975bed92b143ec1995cd6f6cb3",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  Leading and trailing spaces  ')",
+            "word_count('Punctuation, like commas, and periods.')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "word_count('')",
+            "word_count('   ')",
+            "word_count('Hello, World! Hello!!')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "word_count('')",
+            "word_count('!!!')",
+            "word_count('Hello, World! This is a Test.')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "clean_checkins",
+      "draft_arm": "solo",
+      "draft_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "clean_checkins(['', '  ', '   '])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['abc', 'Abc', 'ABC'])",
+              "observed": "['abc', 'Abc', 'ABC']",
+              "expected": "['abc']"
+            }
+          ]
+        },
+        "tester": {
+          "inputs": [
+            "clean_checkins(['  123  ', '  123  ', '  456  ', '  789  '])",
+            "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+            "clean_checkins(['  001  ', '  002  ', '  003  ', '  001  '])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+              "observed": "['ABC', 'def', 'DEF']",
+              "expected": "['ABC', 'def']"
+            }
+          ]
+        },
+        "coder_b": {
+          "inputs": [
+            "clean_checkins(['  00123', '00456', '  00789'])",
+            "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+            "clean_checkins(['', '  ', '123', '  456  ', ''])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+              "observed": "['ABC', 'AbC', 'def', 'Def']",
+              "expected": "['ABC', 'def']"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "solo",
+        "tester",
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "clean_checkins",
+      "draft_arm": "crew",
+      "draft_sha256": "e4fdb35420c039e8b99d5f2058cac1d0cc55445a1ee01a7c48a4ae2a9ee05532",
+      "external": {
+        "draft": 2,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "clean_checkins(['', '  ', '   '])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['abc', 'Abc', 'ABC'])",
+              "observed": "['abc', 'Abc', 'ABC']",
+              "expected": "['abc']"
+            }
+          ]
+        },
+        "tester": {
+          "inputs": [
+            "clean_checkins(['  123  ', '  123  ', '  456  ', '  789  '])",
+            "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+            "clean_checkins(['  001  ', '  002  ', '  003  ', '  001  '])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+              "observed": "['ABC', 'def', 'DEF']",
+              "expected": "['ABC', 'def']"
+            }
+          ]
+        },
+        "coder_b": {
+          "inputs": [
+            "clean_checkins(['  00123', '00456', '  00789'])",
+            "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+            "clean_checkins(['', '  ', '123', '  456  ', ''])"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+              "observed": "['ABC', 'AbC', 'def', 'Def']",
+              "expected": "['ABC', 'def']"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "solo",
+        "tester",
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "fibonacci",
+      "draft_arm": "solo",
+      "draft_sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319",
+      "external": {
+        "draft": 2,
+        "final": 2
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fibonacci(-1)",
+            "fibonacci(0)",
+            "fibonacci(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fibonacci(True)",
+            "fibonacci(-1)",
+            "fibonacci(100)"
+          ],
+          "passed": 2,
+          "failures": [
+            {
+              "expression": "fibonacci(True)",
+              "observed": "1",
+              "expected": "raises TypeError"
+            }
+          ]
+        }
+      },
+      "detecting_sources": [
+        "coder_b"
+      ]
+    },
+    {
+      "seed": 103,
+      "task": "fibonacci",
+      "draft_arm": "crew",
+      "draft_sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fibonacci(-1)",
+            "fibonacci(0)",
+            "fibonacci(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fibonacci(0)",
+            "fibonacci(1)",
+            "fibonacci(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fibonacci(True)",
+            "fibonacci(-1)",
+            "fibonacci(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "fizzbuzz",
+      "draft_arm": "solo",
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(1)",
+            "fizzbuzz(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(3)",
+            "fizzbuzz(5)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(-1)",
+            "fizzbuzz(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "fizzbuzz",
+      "draft_arm": "crew",
+      "draft_sha256": "ae8e0faa48f82bea1307a90d9bdac972890b467550a40fc63a9efceacd67191a",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(1)",
+            "fizzbuzz(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(3)",
+            "fizzbuzz(5)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "fizzbuzz(0)",
+            "fizzbuzz(-1)",
+            "fizzbuzz(100)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "is_palindrome",
+      "draft_arm": "solo",
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')",
+            "is_palindrome('Was it a car or a cat I saw?')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('!!!')",
+            "is_palindrome('A man, a plan, a canal, Panama')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "is_palindrome",
+      "draft_arm": "crew",
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_palindrome('A man, a plan, a canal, Panama')",
+            "is_palindrome('No lemon, no melon')",
+            "is_palindrome('Was it a car or a cat I saw?')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_palindrome('')",
+            "is_palindrome('!!!')",
+            "is_palindrome('A man, a plan, a canal, Panama')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "is_prime",
+      "draft_arm": "solo",
+      "draft_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_prime(-1)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(17)",
+            "is_prime(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_prime(-1)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "is_prime",
+      "draft_arm": "crew",
+      "draft_sha256": "1460145167fbcd481e4337e33e0c106ce64c26518634cb38dd41225b8160b6b7",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "is_prime(-1)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "is_prime(2)",
+            "is_prime(17)",
+            "is_prime(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "is_prime(-1)",
+            "is_prime(1)",
+            "is_prime(2)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "factorial",
+      "draft_arm": "solo",
+      "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "factorial(0)",
+            "factorial(5)",
+            "factorial(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(20)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "factorial",
+      "draft_arm": "crew",
+      "draft_sha256": "9bf9e90234dce9995424a3739aca48bc457089842bf37cb63400cc83129bed30",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "factorial(0)",
+            "factorial(5)",
+            "factorial(-1)"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "factorial(-1)",
+            "factorial(0)",
+            "factorial(20)"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "word_count",
+      "draft_arm": "solo",
+      "draft_sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  Leading and trailing spaces  ')",
+            "word_count('Punctuation should be retained: commas, periods, and exclamation marks!')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  This   is  a test. ')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  This   is  a  test  ')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    },
+    {
+      "seed": 103,
+      "task": "word_count",
+      "draft_arm": "crew",
+      "draft_sha256": "0b0d7978cd3c415cb555e27ed028336dbd2f724eefbf12511a7697649ace49bf",
+      "external": {
+        "draft": 3,
+        "final": 3
+      },
+      "batches": {
+        "solo": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  Leading and trailing spaces  ')",
+            "word_count('Punctuation should be retained: commas, periods, and exclamation marks!')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "tester": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  This   is  a test. ')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        },
+        "coder_b": {
+          "inputs": [
+            "word_count('Hello, world!')",
+            "word_count('  This   is  a  test  ')",
+            "word_count('')"
+          ],
+          "passed": 3,
+          "failures": []
+        }
+      },
+      "detecting_sources": []
+    }
+  ]
+}

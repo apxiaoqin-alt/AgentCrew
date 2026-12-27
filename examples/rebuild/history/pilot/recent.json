@@ -1,0 +1,36 @@
+{
+  "failed": "Unsupported attribute title.",
+  "request": {
+    "name": "recent_items",
+    "kind": "strings",
+    "brief": "An activity feed gets item IDs in chronological order. Return up to three distinct IDs, most recent first. Trim whitespace and skip blanks. Treat IDs as equal using casefold(). Keep the trimmed spelling from the most recent visit.",
+    "reference": "def recent_items(history):\n    seen = set()\n    result = []\n    for raw in reversed(history):\n        label = raw.strip()\n        if label and label.casefold() not in seen:\n            seen.add(label.casefold())\n            result.append(label)\n        if len(result) == 3:\n            break\n    return result\n",
+    "examples": [
+      [
+        "note",
+        "Cup",
+        "NOTE"
+      ],
+      [
+        "Pen",
+        "Book",
+        "File",
+        "Card"
+      ],
+      [
+        " A ",
+        "",
+        "  a  "
+      ],
+      [
+        "Straße",
+        "STRASSE",
+        ""
+      ]
+    ]
+  },
+  "initial_replies": [
+    "{\n  \"cases\": [\n    {\n      \"id\": \"empty_list\",\n      \"finding\": \"Incorrect handling of empty input\",\n      \"input\": []\n    },\n    {\n      \"id\": \"all_blanks\",\n      \"finding\": \"Incorrect handling of all blank strings\",\n      \"input\": [\"   \", \"  \", \"\"]\n    },\n    {\n      \"id\": \"mixed_case\",\n      \"finding\": \"Incorrect casefolding or duplicate handling\",\n      \"input\": [\"Item1\", \"item2\", \"ITEM3\", \"Item1\"]\n    }\n  ]\n}",
+    "```python\ndef recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    \n    recent = set()\n    result = []\n    \n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    \n    return [item.title() for item in reversed(result)]\n```"
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "task": "factorial",
+  "key": "factorial",
+  "spec_title": "Factorial function",
+  "signature": "factorial(n)",
+  "contract": "Return n! for integer n >= 0, including 0! = 1. Raise ValueError for negatives.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "solo",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 40647,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "self_tests": "model",
+    "second_look": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Solo",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 16063,
+      "response": true,
+      "completion_tokens": 108,
+      "prompt_tokens": 62
+    },
+    {
+      "agent": "Solo",
+      "stage": "draft",
+      "start_ms": 16063,
+      "end_ms": 28211,
+      "response": true,
+      "completion_tokens": 68,
+      "prompt_tokens": 235
+    },
+    {
+      "agent": "Solo",
+      "stage": "self_tests",
+      "start_ms": 28212,
+      "end_ms": 35884,
+      "response": true,
+      "completion_tokens": 35,
+      "prompt_tokens": 286
+    },
+    {
+      "agent": "Solo",
+      "stage": "second_look",
+      "start_ms": 35884,
+      "end_ms": 40324,
+      "response": true,
+      "completion_tokens": 27,
+      "prompt_tokens": 304
+    }
+  ],
+  "coder_b_enabled": false,
+  "coder_b_findings": [],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": -1,
+      "index": null,
+      "expr": "factorial(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 0,
+      "index": null,
+      "expr": "factorial(0)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": 1,
+      "index": null,
+      "expr": "factorial(1)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": -1,
+      "index": null,
+      "expr": "factorial(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": 0,
+      "index": null,
+      "expr": "factorial(0)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": 1,
+      "index": null,
+      "expr": "factorial(1)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "plan",
+      "message": "Solo programmer · self-review allowed",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "code",
+      "message": "Draft ready for self-review",
+      "detail": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 1\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n",
+      "elapsed_ms": 28212,
+      "state": "running",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "test",
+      "message": "Selected 6 self-checks",
+      "detail": "",
+      "elapsed_ms": 40324,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 5,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] ",
+      "elapsed_ms": 40324,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 40444,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 7,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 40444,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 8,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 40647,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 1\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n",
+      "sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": -1,
+            "index": null,
+            "expr": "factorial(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 0,
+            "index": null,
+            "expr": "factorial(0)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "1"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": 1,
+            "index": null,
+            "expr": "factorial(1)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "1"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": -1,
+            "index": null,
+            "expr": "factorial(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": 0,
+            "index": null,
+            "expr": "factorial(0)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "1"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": 1,
+            "index": null,
+            "expr": "factorial(1)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "1"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "factorial has no docstring",
+        "factorial has no return type annotation",
+        "factorial parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -1,
+          "index": null,
+          "expr": "factorial(-1)",
+          "expected_repr": "",
+          "raises": "ValueError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 2,
+          "index": null,
+          "expr": "factorial(2)",
+          "expected_repr": "2",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "2"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 6,
+          "index": null,
+          "expr": "factorial(6)",
+          "expected_repr": "720",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "720"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -1,
+          "index": null,
+          "expr": "factorial(-1)",
+          "expected_repr": "",
+          "raises": "ValueError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 2,
+          "index": null,
+          "expr": "factorial(2)",
+          "expected_repr": "2",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "2"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 6,
+          "index": null,
+          "expr": "factorial(6)",
+          "expected_repr": "720",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "720"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 6,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+    "extra_failures": 0
+  },
+  "final_code": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 1\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Factorial function\n\n**LIVE MODE** · PASSED\nRequested live · solo · 0 repair(s) · 40647 ms\n\nReturn n! for integer n >= 0, including 0! = 1. Raise ValueError for negatives.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nself_tests → model\nsecond_look → model\nexecution → local\nvalidation → local\n```\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nfactorial(-1) → raises ValueError\n```\n```text\ntest_baseline_1 [solo]\nfactorial(0) → 1\n```\n```text\ntest_baseline_2 [solo]\nfactorial(1) → 1\n```\n```text\ntest_baseline_3 [solo]\nfactorial(-1) → raises ValueError\n```\n```text\ntest_baseline_4 [solo]\nfactorial(0) → 1\n```\n```text\ntest_baseline_5 [solo]\nfactorial(1) → 1\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer.\")\n    if n == 0:\n        return 1\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n```\n```text\nfactorial has no docstring\nfactorial has no return type annotation\nfactorial parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  factorial(-1)  expected raises ValueError  observed raises ValueError\npass  factorial(2)  expected 2  observed 2\npass  factorial(6)  expected 720  observed 720\n```\n\nFinal · 3/3\n```text\npass  factorial(-1)  expected raises ValueError  observed raises ValueError\npass  factorial(2)  expected 2  observed 2\npass  factorial(6)  expected 720  observed 720\n```\n\n## Crew timeline\n```text\n01. 0 ms  Solo [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Solo [plan] Solo programmer · self-review allowed\n03. 28212 ms  Solo [code] Draft ready for self-review\n04. 40324 ms  Solo [test] Selected 6 self-checks\n05. 40324 ms  Tester [test] 6 checks ready\n06. 40444 ms  Tester [test] v1 · 6/6 passed\n07. 40444 ms  Merger [merge] Freeze both versions for independent checks\n08. 40647 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 40
+}

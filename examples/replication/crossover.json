@@ -1,0 +1,592 @@
+{
+  "kind": "post-study crossover",
+  "rows": [
+    {
+      "seed": 17,
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "solo": {
+        "passed": 4,
+        "count": 6,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "origin": "solo",
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']"
+          },
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "origin": "solo",
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']"
+          }
+        ]
+      },
+      "tester": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])",
+            "origin": "tester-baseline",
+            "actual": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+            "expected": "['abc', 'def']"
+          }
+        ]
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])",
+            "origin": "coder-b:case-insensitive-dedup",
+            "actual": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+            "expected": "['abc', 'def']"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 17,
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "fibonacci(True)",
+            "origin": "coder-b:bool-input",
+            "actual": "1",
+            "expected": "raises TypeError"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 17,
+      "key": "fizzbuzz",
+      "title": "FizzBuzz sequence",
+      "sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 17,
+      "key": "is_palindrome",
+      "title": "Palindrome checker",
+      "sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 17,
+      "key": "is_prime",
+      "title": "Primality test",
+      "sha256": "b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd",
+      "solo": {
+        "passed": 2,
+        "count": 6,
+        "failures": [
+          {
+            "expr": "is_prime(-1)",
+            "origin": "solo",
+            "actual": "raises ValueError",
+            "expected": "False"
+          },
+          {
+            "expr": "is_prime(1)",
+            "origin": "solo",
+            "actual": "raises ValueError",
+            "expected": "False"
+          },
+          {
+            "expr": "is_prime(-1)",
+            "origin": "solo",
+            "actual": "raises ValueError",
+            "expected": "False"
+          },
+          {
+            "expr": "is_prime(1)",
+            "origin": "solo",
+            "actual": "raises ValueError",
+            "expected": "False"
+          }
+        ]
+      },
+      "tester": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "is_prime(1)",
+            "origin": "tester-baseline",
+            "actual": "raises ValueError",
+            "expected": "False"
+          }
+        ]
+      },
+      "edges": {
+        "passed": 0,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "is_prime(-5)",
+            "origin": "coder-b:negative",
+            "actual": "raises ValueError",
+            "expected": "False"
+          },
+          {
+            "expr": "is_prime(0)",
+            "origin": "coder-b:zero",
+            "actual": "raises ValueError",
+            "expected": "False"
+          },
+          {
+            "expr": "is_prime(1)",
+            "origin": "coder-b:one",
+            "actual": "raises ValueError",
+            "expected": "False"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 17,
+      "key": "factorial",
+      "title": "Factorial function",
+      "sha256": "ae72f8bff0d404296646d1efa1f9da54e9f8322f3cdeb662c272cc3416afda90",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 17,
+      "key": "word_count",
+      "title": "Word counter",
+      "sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 59,
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "solo": {
+        "passed": 4,
+        "count": 6,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "origin": "solo",
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']"
+          },
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "origin": "solo",
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']"
+          }
+        ]
+      },
+      "tester": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['  ABC ', ' abc ', ' ABC ', ' def ', ' DEF ', ' 123 '])",
+            "origin": "tester-baseline",
+            "actual": "['ABC', 'ABC', 'def', 'DEF', '123']",
+            "expected": "['ABC', 'def', '123']"
+          }
+        ]
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 59,
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "fibonacci(True)",
+            "origin": "coder-b:bool-input",
+            "actual": "1",
+            "expected": "raises TypeError"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 59,
+      "key": "fizzbuzz",
+      "title": "FizzBuzz sequence",
+      "sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 59,
+      "key": "is_palindrome",
+      "title": "Palindrome checker",
+      "sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 59,
+      "key": "is_prime",
+      "title": "Primality test",
+      "sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 59,
+      "key": "factorial",
+      "title": "Factorial function",
+      "sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 59,
+      "key": "word_count",
+      "title": "Word counter",
+      "sha256": "085e1990f933975546fd1c9db07bdf5f742ed5c9a3a327435645f2a0aee53459",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 103,
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "solo": {
+        "passed": 4,
+        "count": 6,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "origin": "solo",
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']"
+          },
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "origin": "solo",
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']"
+          }
+        ]
+      },
+      "tester": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+            "origin": "tester-baseline",
+            "actual": "['ABC', 'def', 'DEF']",
+            "expected": "['ABC', 'def']"
+          }
+        ]
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+            "origin": "coder-b:mixed_case",
+            "actual": "['ABC', 'AbC', 'def', 'Def']",
+            "expected": "['ABC', 'def']"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 103,
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "fibonacci(True)",
+            "origin": "coder-b:bool-input",
+            "actual": "1",
+            "expected": "raises TypeError"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 103,
+      "key": "fizzbuzz",
+      "title": "FizzBuzz sequence",
+      "sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 103,
+      "key": "is_palindrome",
+      "title": "Palindrome checker",
+      "sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 103,
+      "key": "is_prime",
+      "title": "Primality test",
+      "sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 103,
+      "key": "factorial",
+      "title": "Factorial function",
+      "sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    },
+    {
+      "seed": 103,
+      "key": "word_count",
+      "title": "Word counter",
+      "sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "seeds": [
+    17,
+    59,
+    103
+  ],
+  "totals": {
+    "solo": {
+      "runs": 21,
+      "full_passes": 15,
+      "stopped": 0,
+      "external": 57,
+      "available": 63,
+      "calls": 91,
+      "reported_output_tokens": 5526,
+      "elapsed_ms": 1009778,
+      "repairs": 7
+    },
+    "crew": {
+      "runs": 21,
+      "full_passes": 20,
+      "stopped": 0,
+      "external": 62,
+      "available": 63,
+      "calls": 85,
+      "reported_output_tokens": 7454,
+      "elapsed_ms": 1079662,
+      "repairs": 1
+    }
+  },
+  "paired_wins": {
+    "crew": 6,
+    "solo": 1,
+    "tied": 14
+  },
+  "pairs": [
+    {
+      "seed": 17,
+      "key": "clean_checkins",
+      "solo": {
+        "status": "failed",
+        "points": 2
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 17,
+      "key": "fibonacci",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "missed",
+        "points": 2
+      }
+    },
+    {
+      "seed": 17,
+      "key": "fizzbuzz",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 17,
+      "key": "is_palindrome",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 17,
+      "key": "is_prime",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 17,
+      "key": "factorial",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 17,
+      "key": "word_count",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 59,
+      "key": "clean_checkins",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "failed",
+        "points": 2
+      }
+    },
+    {
+      "seed": 59,
+      "key": "fibonacci",
+      "solo": {
+        "status": "missed",
+        "points": 2
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 59,
+      "key": "fizzbuzz",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 59,
+      "key": "is_palindrome",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 59,
+      "key": "is_prime",
+      "crew": {
+        "status": "missed",
+        "points": 2
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 59,
+      "key": "factorial",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 59,
+      "key": "word_count",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 103,
+      "key": "clean_checkins",
+      "solo": {
+        "status": "failed",
+        "points": 2
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 103,
+      "key": "fibonacci",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "missed",
+        "points": 2
+      }
+    },
+    {
+      "seed": 103,
+      "key": "fizzbuzz",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 103,
+      "key": "is_palindrome",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 103,
+      "key": "is_prime",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 103,
+      "key": "factorial",
+      "crew": {
+        "status": "passed",
+        "points": 3
+      },
+      "solo": {
+        "status": "passed",
+        "points": 3
+      }
+    },
+    {
+      "seed": 103,
+      "key": "word_count",
+      "solo": {
+        "status": "passed",
+        "points": 3
+      },
+      "crew": {
+        "status": "passed",
+        "points": 3
+      }
+    }
+  ]
+}

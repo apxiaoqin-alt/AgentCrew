@@ -1,0 +1,86 @@
+{
+  "kind": "crossover",
+  "rows": [
+    {
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF'])",
+            "origin": "tester-baseline",
+            "actual": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+            "expected": "['abc', 'def']"
+          }
+        ]
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi'])",
+            "origin": "coder-b:mixed-case-duplicates",
+            "actual": "['abc', 'ABC', 'def', 'Def', 'ghi']",
+            "expected": "['abc', 'def', 'ghi']"
+          }
+        ]
+      }
+    },
+    {
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 2,
+        "count": 3,
+        "failures": [
+          {
+            "expr": "fibonacci(True)",
+            "origin": "coder-b:bool-input",
+            "actual": "1",
+            "expected": "raises TypeError"
+          }
+        ]
+      }
+    },
+    {
+      "key": "word_count",
+      "title": "Word counter",
+      "sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+      "solo": {
+        "passed": 6,
+        "count": 6,
+        "failures": []
+      },
+      "tester": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      },
+      "edges": {
+        "passed": 3,
+        "count": 3,
+        "failures": []
+      }
+    }
+  ]
+}

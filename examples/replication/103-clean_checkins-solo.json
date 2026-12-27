@@ -1,0 +1,870 @@
+{
+  "task": "clean_checkins",
+  "key": "clean_checkins",
+  "spec_title": "Event check-ins",
+  "signature": "clean_checkins(rows)",
+  "contract": "Clean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "solo",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "failed",
+  "error": "",
+  "elapsed_ms": 74501,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "self_tests": "model",
+    "second_look": "model",
+    "execution": "local",
+    "repair_1": "model",
+    "repair_2": "model",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Solo",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 18110,
+      "response": true,
+      "completion_tokens": 117,
+      "prompt_tokens": 79
+    },
+    {
+      "agent": "Solo",
+      "stage": "draft",
+      "start_ms": 18110,
+      "end_ms": 29493,
+      "response": true,
+      "completion_tokens": 59,
+      "prompt_tokens": 264
+    },
+    {
+      "agent": "Solo",
+      "stage": "self_tests",
+      "start_ms": 29495,
+      "end_ms": 43001,
+      "response": true,
+      "completion_tokens": 65,
+      "prompt_tokens": 307
+    },
+    {
+      "agent": "Solo",
+      "stage": "second_look",
+      "start_ms": 43001,
+      "end_ms": 53495,
+      "response": true,
+      "completion_tokens": 65,
+      "prompt_tokens": 357
+    },
+    {
+      "agent": "Solo",
+      "stage": "repair_1",
+      "start_ms": 53638,
+      "end_ms": 65229,
+      "response": true,
+      "completion_tokens": 54,
+      "prompt_tokens": 316
+    },
+    {
+      "agent": "Solo",
+      "stage": "repair_2",
+      "start_ms": 65367,
+      "end_ms": 74191,
+      "response": true,
+      "completion_tokens": 54,
+      "prompt_tokens": 328
+    }
+  ],
+  "coder_b_enabled": false,
+  "coder_b_findings": [],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": [
+        " 123 ",
+        " 123 ",
+        " 123 "
+      ],
+      "index": null,
+      "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+      "expected_repr": "['123']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": [
+        "abc",
+        "Abc",
+        "ABC"
+      ],
+      "index": null,
+      "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+      "expected_repr": "['abc']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": [
+        "",
+        "  ",
+        "   "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['', '  ', '   '])",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": [
+        " 123 ",
+        " 123 ",
+        " 123 "
+      ],
+      "index": null,
+      "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+      "expected_repr": "['123']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": [
+        "abc",
+        "Abc",
+        "ABC"
+      ],
+      "index": null,
+      "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+      "expected_repr": "['abc']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": [
+        "",
+        "  ",
+        "   "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['', '  ', '   '])",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "plan",
+      "message": "Solo programmer · self-review allowed",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "code",
+      "message": "Draft ready for self-review",
+      "detail": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+      "elapsed_ms": 29495,
+      "state": "running",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "test",
+      "message": "Selected 6 self-checks",
+      "detail": "",
+      "elapsed_ms": 53495,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 5,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] ",
+      "elapsed_ms": 53495,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 4/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)",
+      "elapsed_ms": 53637,
+      "state": "failed",
+      "source": "local"
+    },
+    {
+      "seq": 7,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Return only failing probes to the author",
+      "detail": "test_baseline_1 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\ntest_baseline_4 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']",
+      "elapsed_ms": 53637,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 8,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "fix",
+      "message": "Revise the implementation",
+      "detail": "",
+      "elapsed_ms": 53637,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "fix",
+      "message": "Candidate v2",
+      "detail": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+      "elapsed_ms": 65229,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Rerun every frozen check",
+      "detail": "",
+      "elapsed_ms": 65230,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v2 · 4/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)",
+      "elapsed_ms": 65367,
+      "state": "failed",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Return only failing probes to the author",
+      "detail": "test_baseline_1 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\ntest_baseline_4 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']",
+      "elapsed_ms": 65367,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 13,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "fix",
+      "message": "Revise the implementation",
+      "detail": "",
+      "elapsed_ms": 65367,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "fix",
+      "message": "Candidate v3",
+      "detail": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+      "elapsed_ms": 74191,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 15,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Rerun every frozen check",
+      "detail": "",
+      "elapsed_ms": 74192,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 16,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v3 · 4/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)",
+      "elapsed_ms": 74320,
+      "state": "failed",
+      "source": "local"
+    },
+    {
+      "seq": 17,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Fix-loop retry limit reached",
+      "detail": "",
+      "elapsed_ms": 74320,
+      "state": "failed",
+      "source": ""
+    },
+    {
+      "seq": 18,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 74320,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 19,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Unresolved checks",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... FAIL\n\nRan 3 tests\nFAILED (failures=1)",
+      "elapsed_ms": 74501,
+      "state": "failed",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+      "sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 4,
+        "ok": false,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 123 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "expected_repr": "['123']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "abc",
+              "Abc",
+              "ABC"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "expected_repr": "['abc']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['abc', 'Abc', 'ABC']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              "",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 123 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "expected_repr": "['123']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123']"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": [
+              "abc",
+              "Abc",
+              "ABC"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "expected_repr": "['abc']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['abc', 'Abc', 'ABC']"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": [
+              "",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations",
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "diff": ""
+    },
+    {
+      "code": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+      "sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 4,
+        "ok": false,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 123 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "expected_repr": "['123']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "abc",
+              "Abc",
+              "ABC"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "expected_repr": "['abc']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['abc', 'Abc', 'ABC']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              "",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 123 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "expected_repr": "['123']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123']"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": [
+              "abc",
+              "Abc",
+              "ABC"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "expected_repr": "['abc']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['abc', 'Abc', 'ABC']"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": [
+              "",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations",
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "diff": ""
+    },
+    {
+      "code": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+      "sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 4,
+        "ok": false,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 123 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "expected_repr": "['123']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "abc",
+              "Abc",
+              "ABC"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "expected_repr": "['abc']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['abc', 'Abc', 'ABC']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              "",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 123 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "expected_repr": "['123']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123']"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": [
+              "abc",
+              "Abc",
+              "ABC"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "expected_repr": "['abc']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['abc', 'Abc', 'ABC']"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": [
+              "",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations",
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 2,
+      "ok": false,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": [
+            " X2",
+            "x2 ",
+            "X3"
+          ],
+          "index": null,
+          "expr": "clean_checkins([' X2', 'x2 ', 'X3'])",
+          "expected_repr": "['X2', 'X3']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['X2', 'X3']"
+        },
+        {
+          "name": "test_external_1",
+          "arg": [
+            "\t",
+            "001",
+            "1",
+            "  "
+          ],
+          "index": null,
+          "expr": "clean_checkins(['\\t', '001', '1', '  '])",
+          "expected_repr": "['001', '1']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['001', '1']"
+        },
+        {
+          "name": "test_external_2",
+          "arg": [
+            "Groß",
+            "GROSS",
+            "Lee"
+          ],
+          "index": null,
+          "expr": "clean_checkins(['Groß', 'GROSS', 'Lee'])",
+          "expected_repr": "['Groß', 'Lee']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "fail",
+          "actual": "['Groß', 'GROSS', 'Lee']"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... FAIL\n\nRan 3 tests\nFAILED (failures=1)"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 2,
+      "ok": false,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": [
+            " X2",
+            "x2 ",
+            "X3"
+          ],
+          "index": null,
+          "expr": "clean_checkins([' X2', 'x2 ', 'X3'])",
+          "expected_repr": "['X2', 'X3']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['X2', 'X3']"
+        },
+        {
+          "name": "test_external_1",
+          "arg": [
+            "\t",
+            "001",
+            "1",
+            "  "
+          ],
+          "index": null,
+          "expr": "clean_checkins(['\\t', '001', '1', '  '])",
+          "expected_repr": "['001', '1']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['001', '1']"
+        },
+        {
+          "name": "test_external_2",
+          "arg": [
+            "Groß",
+            "GROSS",
+            "Lee"
+          ],
+          "index": null,
+          "expr": "clean_checkins(['Groß', 'GROSS', 'Lee'])",
+          "expected_repr": "['Groß', 'Lee']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "fail",
+          "actual": "['Groß', 'GROSS', 'Lee']"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... FAIL\n\nRan 3 tests\nFAILED (failures=1)"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 4,
+    "total": 6,
+    "passed": 4,
+    "draft_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+    "extra_failures": 0
+  },
+  "final_code": "def clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)",
+  "tests_passed": false,
+  "fix_rounds": 2,
+  "report_markdown": "# AgentCrew Report — Event check-ins\n\n**LIVE MODE** · FAILED\nRequested live · solo · 2 repair(s) · 74501 ms\n\nClean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nself_tests → model\nsecond_look → model\nexecution → local\nrepair_1 → model\nrepair_2 → model\nvalidation → local\n```\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nclean_checkins([' 123 ', ' 123 ', ' 123 ']) → ['123']\n```\n```text\ntest_baseline_1 [solo]\nclean_checkins(['abc', 'Abc', 'ABC']) → ['abc']\n```\n```text\ntest_baseline_2 [solo]\nclean_checkins(['', '  ', '   ']) → []\n```\n```text\ntest_baseline_3 [solo]\nclean_checkins([' 123 ', ' 123 ', ' 123 ']) → ['123']\n```\n```text\ntest_baseline_4 [solo]\nclean_checkins(['abc', 'Abc', 'ABC']) → ['abc']\n```\n```text\ntest_baseline_5 [solo]\nclean_checkins(['', '  ', '   ']) → []\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05\n```python\ndef clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)\n```\n```text\ntest_baseline_1 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\ntest_baseline_4 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\n```\n\n## Revision 2 · model · Bounded AST\nSHA-256 3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05\n```python\ndef clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)\n```\n```text\ntest_baseline_1 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\ntest_baseline_4 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\n```\n\n## Revision 3 · model · Bounded AST\nSHA-256 3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05\n```python\ndef clean_checkins(rows):\n    seen = set()\n    cleaned = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            cleaned.append(trimmed)\n    return cleaned\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=2)\n```\n```text\ntest_baseline_1 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\ntest_baseline_4 [solo] clean_checkins(['abc', 'Abc', 'ABC']) expected ['abc'], observed ['abc', 'Abc', 'ABC']\n```\n\n## Draft to final\n```diff\n\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 2/3\n```text\npass  clean_checkins([' X2', 'x2 ', 'X3'])  expected ['X2', 'X3']  observed ['X2', 'X3']\npass  clean_checkins(['\\t', '001', '1', '  '])  expected ['001', '1']  observed ['001', '1']\nfail  clean_checkins(['Groß', 'GROSS', 'Lee'])  expected ['Groß', 'Lee']  observed ['Groß', 'GROSS', 'Lee']\n```\n\nFinal · 2/3\n```text\npass  clean_checkins([' X2', 'x2 ', 'X3'])  expected ['X2', 'X3']  observed ['X2', 'X3']\npass  clean_checkins(['\\t', '001', '1', '  '])  expected ['001', '1']  observed ['001', '1']\nfail  clean_checkins(['Groß', 'GROSS', 'Lee'])  expected ['Groß', 'Lee']  observed ['Groß', 'GROSS', 'Lee']\n```\n\n## Crew timeline\n```text\n01. 0 ms  Solo [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Solo [plan] Solo programmer · self-review allowed\n03. 29495 ms  Solo [code] Draft ready for self-review\n04. 53495 ms  Solo [test] Selected 6 self-checks\n05. 53495 ms  Tester [test] 6 checks ready\n06. 53637 ms  Tester [test] v1 · 4/6 passed\n07. 53637 ms  Tester [test] Return only failing probes to the author\n08. 53637 ms  Solo [fix] Revise the implementation\n09. 65229 ms  Solo [fix] Candidate v2\n10. 65230 ms  Tester [test] Rerun every frozen check\n11. 65367 ms  Tester [test] v2 · 4/6 passed\n12. 65367 ms  Tester [test] Return only failing probes to the author\n13. 65367 ms  Solo [fix] Revise the implementation\n14. 74191 ms  Solo [fix] Candidate v3\n15. 74192 ms  Tester [test] Rerun every frozen check\n16. 74320 ms  Tester [test] v3 · 4/6 passed\n17. 74320 ms  Tester [test] Fix-loop retry limit reached\n18. 74320 ms  Merger [merge] Freeze both versions for independent checks\n19. 74501 ms  Merger [merge] Unresolved checks\n```\n",
+  "study_seed": 103,
+  "sequence": 29
+}

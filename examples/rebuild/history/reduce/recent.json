@@ -1,0 +1,480 @@
+{
+  "format": "agentcrew-rebuild-3",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "request": {
+    "name": "recent_items",
+    "kind": "strings",
+    "brief": "An activity feed gets item IDs in chronological order. Return up to three distinct IDs, most recent first. Trim whitespace and skip blanks. Treat IDs as equal using casefold(). Keep the trimmed spelling from the most recent visit.",
+    "reference": "def recent_items(history):\n    seen = set()\n    result = []\n    for raw in reversed(history):\n        label = raw.strip()\n        if label and label.casefold() not in seen:\n            seen.add(label.casefold())\n            result.append(label)\n        if len(result) == 3:\n            break\n    return result\n",
+    "examples": [
+      [
+        "note",
+        "Cup",
+        "NOTE"
+      ],
+      [
+        "Pen",
+        "Book",
+        "File",
+        "Card"
+      ],
+      [
+        " A ",
+        "",
+        "  a  "
+      ],
+      [
+        "Straße",
+        "STRASSE",
+        ""
+      ]
+    ]
+  },
+  "calls": [
+    {
+      "role": "Coder-A",
+      "start_ms": 4,
+      "end_ms": 25029,
+      "reply": "```python\ndef recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    \n    recent = set()\n    result = []\n    \n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    \n    return [item.title() for item in reversed(result)]\n```",
+      "prompt_sha256": "821b87bf975ec10885fb83e2c70c398afa4a12c813267f79e8ad8ce200f79e38"
+    },
+    {
+      "role": "Coder-B",
+      "start_ms": 3,
+      "end_ms": 24471,
+      "reply": "{\n  \"cases\": [\n    {\n      \"id\": \"empty_list\",\n      \"finding\": \"Incorrect handling of empty input\",\n      \"input\": []\n    },\n    {\n      \"id\": \"all_blanks\",\n      \"finding\": \"Incorrect handling of all blank strings\",\n      \"input\": [\"   \", \"  \", \"\"]\n    },\n    {\n      \"id\": \"mixed_case\",\n      \"finding\": \"Incorrect casefolding or duplicate handling\",\n      \"input\": [\"Item1\", \"item2\", \"ITEM3\", \"Item1\"]\n    }\n  ]\n}",
+      "prompt_sha256": "ef3b9c1c6446c8c9aaa00f3a95ff4a853537dd3cd7355af2c65c4256bfc049f2"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 25256,
+      "end_ms": 47270,
+      "reply": "def recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    \n    recent = set()\n    result = []\n    \n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    \n    return [item.title() for item in reversed(result)]",
+      "prompt_sha256": "3a3e40b46257572580ddf65dcd1d231dd4c26a11af11ad265981eb88eb7125ca"
+    },
+    {
+      "role": "Coder-B review",
+      "start_ms": 47563,
+      "end_ms": 98942,
+      "reply": "**Errors:**\n1. **Casefolding and Duplicate Handling:** The function incorrectly casefolds and handles duplicates, leading to incorrect results.\n2. **Output Formatting:** The function converts the result to title case, which is not required by the specification.\n3. **Input Handling:** The function does not handle the case where the input list is shorter than three items correctly.\n\n**Plan for Correct Implementation:**\n1. **Input Validation:** Ensure the input is a list and contains up to 12 items.\n2. **Trim and Casefold:** Strip whitespace and casefold each item.\n3. **Unique Items:** Use a set to track unique items.\n4. **Reverse Order:** Iterate over the list in reverse to get the most recent items first.\n5. **Limit Results:** Collect up to three unique items.\n6. **Return Result:** Return the items in their original case, not title case.\n\n**Implementation:**\n```python\ndef recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    \n    recent = set()\n    result = []\n    \n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    \n    return result\n```",
+      "prompt_sha256": "7352bb22d608b4777c4609c712458316de9fe8459f47241dbe39e5e4f1242eac"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 98943,
+      "end_ms": 123205,
+      "reply": "```python\ndef recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    recent = set()\n    result = []\n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    return result\n```",
+      "prompt_sha256": "859bfd34e72f297bc1784f0d7c4238a6d173ae176526e7db5409c9bd5c117263"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    \n    recent = set()\n    result = []\n    \n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    \n    return [item.title() for item in reversed(result)]\n",
+      "sha256": "95be800fbff6b3058e4d9784c64ae8c16c4b9ea9edef522ed3e9bf7dc39cf035",
+      "rows": [
+        {
+          "arg": [],
+          "origin": "coder-b:empty_list",
+          "rule": "Incorrect handling of empty input",
+          "seed": 0,
+          "reference": {
+            "value": []
+          },
+          "candidate": {
+            "value": []
+          },
+          "reference_display": "[]",
+          "candidate_display": "[]",
+          "match": true
+        },
+        {
+          "arg": [
+            "   ",
+            "  ",
+            ""
+          ],
+          "origin": "coder-b:all_blanks",
+          "rule": "Incorrect handling of all blank strings",
+          "seed": 1,
+          "reference": {
+            "value": []
+          },
+          "candidate": {
+            "value": []
+          },
+          "reference_display": "[]",
+          "candidate_display": "[]",
+          "match": true
+        },
+        {
+          "arg": [
+            "Item1",
+            "item2",
+            "ITEM3",
+            "Item1"
+          ],
+          "origin": "coder-b:mixed_case",
+          "rule": "Incorrect casefolding or duplicate handling",
+          "seed": 2,
+          "reference": {
+            "value": [
+              "Item1",
+              "ITEM3",
+              "item2"
+            ]
+          },
+          "candidate": {
+            "value": [
+              "Item2",
+              "Item3",
+              "Item1"
+            ]
+          },
+          "reference_display": "['Item1', 'ITEM3', 'item2']",
+          "candidate_display": "['Item2', 'Item3', 'Item1']",
+          "match": false
+        }
+      ],
+      "passed": 2
+    },
+    {
+      "code": "def recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    \n    recent = set()\n    result = []\n    \n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    \n    return [item.title() for item in reversed(result)]\n",
+      "sha256": "95be800fbff6b3058e4d9784c64ae8c16c4b9ea9edef522ed3e9bf7dc39cf035",
+      "rows": [
+        {
+          "arg": [],
+          "origin": "coder-b:empty_list",
+          "rule": "Incorrect handling of empty input",
+          "seed": 0,
+          "reference": {
+            "value": []
+          },
+          "candidate": {
+            "value": []
+          },
+          "reference_display": "[]",
+          "candidate_display": "[]",
+          "match": true
+        },
+        {
+          "arg": [
+            "   ",
+            "  ",
+            ""
+          ],
+          "origin": "coder-b:all_blanks",
+          "rule": "Incorrect handling of all blank strings",
+          "seed": 1,
+          "reference": {
+            "value": []
+          },
+          "candidate": {
+            "value": []
+          },
+          "reference_display": "[]",
+          "candidate_display": "[]",
+          "match": true
+        },
+        {
+          "arg": [
+            "Item1",
+            "item2",
+            "ITEM3",
+            "Item1"
+          ],
+          "origin": "coder-b:mixed_case",
+          "rule": "Incorrect casefolding or duplicate handling",
+          "seed": 2,
+          "reference": {
+            "value": [
+              "Item1",
+              "ITEM3",
+              "item2"
+            ]
+          },
+          "candidate": {
+            "value": [
+              "Item2",
+              "Item3",
+              "Item1"
+            ]
+          },
+          "reference_display": "['Item1', 'ITEM3', 'item2']",
+          "candidate_display": "['Item2', 'Item3', 'Item1']",
+          "match": false
+        }
+      ],
+      "passed": 2
+    },
+    {
+      "code": "def recent_items(value):\n    if not isinstance(value, list):\n        raise TypeError(\"Input must be a list\")\n    if len(value) > 12:\n        raise ValueError(\"List can contain up to 12 items\")\n    recent = set()\n    result = []\n    for item in reversed(value):\n        item = item.strip()\n        if item:\n            item = item.casefold()\n            if item not in recent:\n                recent.add(item)\n                result.append(item)\n                if len(result) == 3:\n                    break\n    return result\n",
+      "sha256": "31dd922fd65bedc081cf905426214064f5a4c4bb2c33cd0c452c468bb0ce9b6f",
+      "rows": [
+        {
+          "arg": [],
+          "origin": "coder-b:empty_list",
+          "rule": "Incorrect handling of empty input",
+          "seed": 0,
+          "reference": {
+            "value": []
+          },
+          "candidate": {
+            "value": []
+          },
+          "reference_display": "[]",
+          "candidate_display": "[]",
+          "match": true
+        },
+        {
+          "arg": [
+            "   ",
+            "  ",
+            ""
+          ],
+          "origin": "coder-b:all_blanks",
+          "rule": "Incorrect handling of all blank strings",
+          "seed": 1,
+          "reference": {
+            "value": []
+          },
+          "candidate": {
+            "value": []
+          },
+          "reference_display": "[]",
+          "candidate_display": "[]",
+          "match": true
+        },
+        {
+          "arg": [
+            "Item1",
+            "item2",
+            "ITEM3",
+            "Item1"
+          ],
+          "origin": "coder-b:mixed_case",
+          "rule": "Incorrect casefolding or duplicate handling",
+          "seed": 2,
+          "reference": {
+            "value": [
+              "Item1",
+              "ITEM3",
+              "item2"
+            ]
+          },
+          "candidate": {
+            "value": [
+              "item1",
+              "item3",
+              "item2"
+            ]
+          },
+          "reference_display": "['Item1', 'ITEM3', 'item2']",
+          "candidate_display": "['item1', 'item3', 'item2']",
+          "match": false
+        }
+      ],
+      "passed": 2
+    }
+  ],
+  "status": "failed",
+  "reference_sha256": "1bdede3808c590a983214e5b8869ae63a662c066a01027236e3d291ccf3d64f6",
+  "diff": "--- draft.py\n+++ candidate.py\n@@ -1,20 +1,17 @@\n def recent_items(value):\n     if not isinstance(value, list):\n         raise TypeError(\"Input must be a list\")\n     if len(value) > 12:\n         raise ValueError(\"List can contain up to 12 items\")\n-    \n     recent = set()\n     result = []\n-    \n     for item in reversed(value):\n         item = item.strip()\n         if item:\n             item = item.casefold()\n             if item not in recent:\n                 recent.add(item)\n                 result.append(item)\n                 if len(result) == 3:\n                     break\n-    \n-    return [item.title() for item in reversed(result)]\n+    return result",
+  "private": [
+    {
+      "arg": [
+        "note",
+        "Cup",
+        "NOTE"
+      ],
+      "origin": "private",
+      "seed": 0,
+      "rule": "Private example 1",
+      "reference": {
+        "value": [
+          "NOTE",
+          "Cup"
+        ]
+      },
+      "candidate": {
+        "value": [
+          "note",
+          "cup"
+        ]
+      },
+      "reference_display": "['NOTE', 'Cup']",
+      "candidate_display": "['note', 'cup']",
+      "match": false
+    },
+    {
+      "arg": [
+        "Pen",
+        "Book",
+        "File",
+        "Card"
+      ],
+      "origin": "private",
+      "seed": 1,
+      "rule": "Private example 2",
+      "reference": {
+        "value": [
+          "Card",
+          "File",
+          "Book"
+        ]
+      },
+      "candidate": {
+        "value": [
+          "card",
+          "file",
+          "book"
+        ]
+      },
+      "reference_display": "['Card', 'File', 'Book']",
+      "candidate_display": "['card', 'file', 'book']",
+      "match": false
+    },
+    {
+      "arg": [
+        " A ",
+        "",
+        "  a  "
+      ],
+      "origin": "private",
+      "seed": 2,
+      "rule": "Private example 3",
+      "reference": {
+        "value": [
+          "a"
+        ]
+      },
+      "candidate": {
+        "value": [
+          "a"
+        ]
+      },
+      "reference_display": "['a']",
+      "candidate_display": "['a']",
+      "match": true
+    },
+    {
+      "arg": [
+        "Straße",
+        "STRASSE",
+        ""
+      ],
+      "origin": "private",
+      "seed": 3,
+      "rule": "Private example 4",
+      "reference": {
+        "value": [
+          "STRASSE"
+        ]
+      },
+      "candidate": {
+        "value": [
+          "strasse"
+        ]
+      },
+      "reference_display": "['STRASSE']",
+      "candidate_display": "['strasse']",
+      "match": false
+    }
+  ],
+  "overlap": 0,
+  "diagnostics": {
+    "before": [
+      {
+        "arg": [
+          "item2"
+        ],
+        "origin": "slice",
+        "seed": 2,
+        "rule": "Shorter input from coder-b:mixed_case",
+        "reference": {
+          "value": [
+            "item2"
+          ]
+        },
+        "candidate": {
+          "value": [
+            "Item2"
+          ]
+        },
+        "reference_display": "['item2']",
+        "candidate_display": "['Item2']",
+        "match": false
+      },
+      {
+        "arg": [
+          "Item1",
+          "item2"
+        ],
+        "origin": "slice",
+        "seed": 2,
+        "rule": "Shorter input from coder-b:mixed_case",
+        "reference": {
+          "value": [
+            "item2",
+            "Item1"
+          ]
+        },
+        "candidate": {
+          "value": [
+            "Item1",
+            "Item2"
+          ]
+        },
+        "reference_display": "['item2', 'Item1']",
+        "candidate_display": "['Item1', 'Item2']",
+        "match": false
+      }
+    ],
+    "final": [
+      {
+        "seed": 2,
+        "rule": "Shorter input from coder-b:mixed_case",
+        "origin": "slice",
+        "arg": [
+          "item2"
+        ],
+        "reference": {
+          "value": [
+            "item2"
+          ]
+        },
+        "candidate": {
+          "value": [
+            "item2"
+          ]
+        },
+        "reference_display": "['item2']",
+        "candidate_display": "['item2']",
+        "match": true
+      },
+      {
+        "seed": 2,
+        "rule": "Shorter input from coder-b:mixed_case",
+        "origin": "slice",
+        "arg": [
+          "Item1",
+          "item2"
+        ],
+        "reference": {
+          "value": [
+            "item2",
+            "Item1"
+          ]
+        },
+        "candidate": {
+          "value": [
+            "item2",
+            "item1"
+          ]
+        },
+        "reference_display": "['item2', 'Item1']",
+        "candidate_display": "['item2', 'item1']",
+        "match": false
+      }
+    ]
+  }
+}

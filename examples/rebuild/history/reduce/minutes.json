@@ -1,0 +1,307 @@
+{
+  "format": "agentcrew-rebuild-3",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "request": {
+    "name": "booked_minutes",
+    "kind": "numbers",
+    "brief": "A room calendar uses a flat list of minute marks from 0 to 60, as consecutive start and end pairs, in any order. Count the number of distinct whole minutes booked. Include start and exclude end. Count overlapping time only once. Ignore an unmatched final mark, reversed pairs and empty intervals.",
+    "reference": "def booked_minutes(times):\n    booked = set()\n    for i in range(0, len(times) - 1, 2):\n        for minute in range(times[i], times[i + 1]):\n            booked.add(minute)\n    return len(booked)\n",
+    "examples": [
+      [
+        8,
+        10,
+        9,
+        12
+      ],
+      [
+        15,
+        20,
+        0,
+        5,
+        5
+      ],
+      [
+        50,
+        10,
+        12,
+        12
+      ],
+      [
+        0,
+        60,
+        2,
+        4
+      ]
+    ],
+    "bounds": [
+      0,
+      60
+    ]
+  },
+  "calls": [
+    {
+      "role": "Coder-A",
+      "start_ms": 1,
+      "end_ms": 27140,
+      "reply": "```python\ndef booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and 0 <= x <= 60 for x in value):\n        raise ValueError(\"All elements must be integers between 0 and 60\")\n    booked = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end:\n            raise ValueError(\"Start must be less than end\")\n        for minute in range(start, end):\n            booked.add(minute)\n    return len(booked)\n```",
+      "prompt_sha256": "ed7439385c005b9be186aa9703cb3cc823b09ac2966be832303a180e43e9d6c7"
+    },
+    {
+      "role": "Coder-B",
+      "start_ms": 1,
+      "end_ms": 28545,
+      "reply": "{\n  \"cases\": [\n    {\n      \"id\": \"single_minute\",\n      \"finding\": \"Overlapping intervals\",\n      \"input\": [10, 11, 11, 12]\n    },\n    {\n      \"id\": \"unmatched_final_mark\",\n      \"finding\": \"Unmatched final mark\",\n      \"input\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]\n    },\n    {\n      \"id\": \"reversed_pairs\",\n      \"finding\": \"Reversed pairs\",\n      \"input\": [30, 29, 45, 44]\n    }\n  ]\n}",
+      "prompt_sha256": "979ef5518a8a022b68e564d0502c293865e267ece21497458064070edd577f68"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 28742,
+      "end_ms": 54177,
+      "reply": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and 0 <= x <= 60 for x in value):\n        raise ValueError(\"All elements must be integers between 0 and 60\")\n    booked = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end:\n            continue  # Ignore reversed pairs and empty intervals\n        for minute in range(start, end):\n            booked.add(minute)\n    return len(booked)",
+      "prompt_sha256": "6dc6eb724ba7ed7fea9cc7a18954066192e1817109b081bf281559aec47b54e9"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and 0 <= x <= 60 for x in value):\n        raise ValueError(\"All elements must be integers between 0 and 60\")\n    booked = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end:\n            raise ValueError(\"Start must be less than end\")\n        for minute in range(start, end):\n            booked.add(minute)\n    return len(booked)\n",
+      "sha256": "11444890b3c0a3971d49c177e3609afb9269d806fdf54b28edd0569358574a5c",
+      "rows": [
+        {
+          "arg": [
+            10,
+            11,
+            11,
+            12
+          ],
+          "origin": "coder-b:single_minute",
+          "rule": "Overlapping intervals",
+          "seed": 0,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 2
+          },
+          "reference_display": "2",
+          "candidate_display": "2",
+          "match": true
+        },
+        {
+          "arg": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "origin": "coder-b:unmatched_final_mark",
+          "rule": "Unmatched final mark",
+          "seed": 1,
+          "reference": {
+            "value": 6
+          },
+          "candidate": {
+            "value": 6
+          },
+          "reference_display": "6",
+          "candidate_display": "6",
+          "match": true
+        },
+        {
+          "arg": [
+            30,
+            29,
+            45,
+            44
+          ],
+          "origin": "coder-b:reversed_pairs",
+          "rule": "Reversed pairs",
+          "seed": 2,
+          "reference": {
+            "value": 0
+          },
+          "candidate": {
+            "raises": "ValueError"
+          },
+          "reference_display": "0",
+          "candidate_display": "raises ValueError",
+          "match": false
+        }
+      ],
+      "passed": 2
+    },
+    {
+      "code": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and 0 <= x <= 60 for x in value):\n        raise ValueError(\"All elements must be integers between 0 and 60\")\n    booked = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end:\n            continue  # Ignore reversed pairs and empty intervals\n        for minute in range(start, end):\n            booked.add(minute)\n    return len(booked)\n",
+      "sha256": "8223db20b5750d110c7007878c3e517200bcd1da1dc4876453db96c4a0bea7ad",
+      "rows": [
+        {
+          "arg": [
+            10,
+            11,
+            11,
+            12
+          ],
+          "origin": "coder-b:single_minute",
+          "rule": "Overlapping intervals",
+          "seed": 0,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 2
+          },
+          "reference_display": "2",
+          "candidate_display": "2",
+          "match": true
+        },
+        {
+          "arg": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "origin": "coder-b:unmatched_final_mark",
+          "rule": "Unmatched final mark",
+          "seed": 1,
+          "reference": {
+            "value": 6
+          },
+          "candidate": {
+            "value": 6
+          },
+          "reference_display": "6",
+          "candidate_display": "6",
+          "match": true
+        },
+        {
+          "arg": [
+            30,
+            29,
+            45,
+            44
+          ],
+          "origin": "coder-b:reversed_pairs",
+          "rule": "Reversed pairs",
+          "seed": 2,
+          "reference": {
+            "value": 0
+          },
+          "candidate": {
+            "value": 0
+          },
+          "reference_display": "0",
+          "candidate_display": "0",
+          "match": true
+        }
+      ],
+      "passed": 3
+    }
+  ],
+  "status": "missed",
+  "reference_sha256": "d4258ba873e2a4f0182c9160ae695f184b033522eba6138cb553a8eedad8d8e2",
+  "diff": "--- draft.py\n+++ candidate.py\n@@ -1,13 +1,13 @@\n def booked_minutes(value):\n     if not isinstance(value, list) or len(value) % 2 != 0:\n         raise ValueError(\"Input must be a list of even length\")\n     if not all(isinstance(x, int) and 0 <= x <= 60 for x in value):\n         raise ValueError(\"All elements must be integers between 0 and 60\")\n     booked = set()\n     for i in range(0, len(value), 2):\n         start, end = value[i], value[i + 1]\n         if start >= end:\n-            raise ValueError(\"Start must be less than end\")\n+            continue  # Ignore reversed pairs and empty intervals\n         for minute in range(start, end):\n             booked.add(minute)\n     return len(booked)",
+  "private": [
+    {
+      "arg": [
+        8,
+        10,
+        9,
+        12
+      ],
+      "origin": "private",
+      "seed": 0,
+      "rule": "Private example 1",
+      "reference": {
+        "value": 4
+      },
+      "candidate": {
+        "value": 4
+      },
+      "reference_display": "4",
+      "candidate_display": "4",
+      "match": true
+    },
+    {
+      "arg": [
+        15,
+        20,
+        0,
+        5,
+        5
+      ],
+      "origin": "private",
+      "seed": 1,
+      "rule": "Private example 2",
+      "reference": {
+        "value": 10
+      },
+      "candidate": {
+        "raises": "ValueError"
+      },
+      "reference_display": "10",
+      "candidate_display": "raises ValueError",
+      "match": false
+    },
+    {
+      "arg": [
+        50,
+        10,
+        12,
+        12
+      ],
+      "origin": "private",
+      "seed": 2,
+      "rule": "Private example 3",
+      "reference": {
+        "value": 0
+      },
+      "candidate": {
+        "value": 0
+      },
+      "reference_display": "0",
+      "candidate_display": "0",
+      "match": true
+    },
+    {
+      "arg": [
+        0,
+        60,
+        2,
+        4
+      ],
+      "origin": "private",
+      "seed": 3,
+      "rule": "Private example 4",
+      "reference": {
+        "value": 60
+      },
+      "candidate": {
+        "value": 60
+      },
+      "reference_display": "60",
+      "candidate_display": "60",
+      "match": true
+    }
+  ],
+  "overlap": 0,
+  "diagnostics": {
+    "before": [],
+    "final": []
+  }
+}

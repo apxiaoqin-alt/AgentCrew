@@ -1,0 +1,1915 @@
+{
+  "protocol_sha256": "ae09cdf622343204dec859ca63cf1ee4d656ebc0d4dbcfc9f4f03e7788f72fc5",
+  "record_sha256": "5a78899803940d1db4faeeb1138a1ef269fc2218892516185ddaa7dc1c04daca",
+  "pairs": [
+    {
+      "pair": 1,
+      "task": "clean_checkins",
+      "seed": 17,
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+          "passed": true
+        },
+        {
+          "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+          "passed": false,
+          "actual": "['abc', 'Abc', 'ABC']",
+          "expected": "['abc']"
+        },
+        {
+          "expr": "clean_checkins(['', '  ', '   '])",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+            "passed": false,
+            "actual": "['abc', 'Abc', 'ABC']",
+            "expected": "['abc']",
+            "repeat": true
+          },
+          {
+            "expr": "clean_checkins(['', '  ', '   '])",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 4,
+        "external": 2,
+        "final_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "clean_checkins([' 001 ', '001', ' 001 '])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['123', '123', '123', '123'])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['a', 'B', 'c', 'D', 'e', 'F'])",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 5,
+        "external": 2,
+        "final_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "overlap": []
+    },
+    {
+      "pair": 2,
+      "task": "fibonacci",
+      "seed": 17,
+      "draft_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "fibonacci(0)",
+          "passed": true
+        },
+        {
+          "expr": "fibonacci(1)",
+          "passed": true
+        },
+        {
+          "expr": "fibonacci(10)",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "fibonacci(-1)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci('5')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci(21)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+        "external_misses": [
+          {
+            "expr": "fibonacci(False)",
+            "passed": false,
+            "actual": "0",
+            "expected": "raises TypeError"
+          }
+        ]
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "fibonacci(-1)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci(0)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fibonacci(100)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+        "external_misses": [
+          {
+            "expr": "fibonacci(False)",
+            "passed": false,
+            "actual": "0",
+            "expected": "raises TypeError"
+          }
+        ]
+      },
+      "overlap": []
+    },
+    {
+      "pair": 3,
+      "task": "fizzbuzz",
+      "seed": 17,
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "fizzbuzz(0)",
+          "passed": true
+        },
+        {
+          "expr": "fizzbuzz(1)",
+          "passed": true
+        },
+        {
+          "expr": "fizzbuzz(-1)",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "fizzbuzz(0)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fizzbuzz(15)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(-1)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "fizzbuzz(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 4,
+      "task": "is_palindrome",
+      "seed": 17,
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "is_palindrome('')",
+          "passed": true
+        },
+        {
+          "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+          "passed": true
+        },
+        {
+          "expr": "is_palindrome('No lemon, no melon')",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "is_palindrome('Was it a car or a cat I saw?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome(\"Madam, in Eden, I'm Adam\")",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('Step on no pets')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "is_palindrome('Was it a car or a cat I saw?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome(\"Madam, in Eden, I'm Adam\")",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('Step on no pets')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 5,
+      "task": "is_prime",
+      "seed": 17,
+      "draft_sha256": "b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "is_prime(-1)",
+          "passed": false,
+          "actual": "raises ValueError",
+          "expected": "False"
+        },
+        {
+          "expr": "is_prime(1)",
+          "passed": false,
+          "actual": "raises ValueError",
+          "expected": "False"
+        },
+        {
+          "expr": "is_prime(2)",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "is_prime(0)",
+            "passed": false,
+            "actual": "raises ValueError",
+            "expected": "False",
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(1)",
+            "passed": false,
+            "actual": "raises ValueError",
+            "expected": "False",
+            "repeat": true
+          },
+          {
+            "expr": "is_prime(100)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "4124195cdd7a8b42263dbdd981240d3f3aad4dbcfb6736fad85f0135b4148a8c",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "is_prime(0)",
+            "passed": false,
+            "actual": "raises ValueError",
+            "expected": "False",
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(-100)",
+            "passed": false,
+            "actual": "raises ValueError",
+            "expected": "False",
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "4124195cdd7a8b42263dbdd981240d3f3aad4dbcfb6736fad85f0135b4148a8c",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 6,
+      "task": "factorial",
+      "seed": 17,
+      "draft_sha256": "ae72f8bff0d404296646d1efa1f9da54e9f8322f3cdeb662c272cc3416afda90",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "factorial(-1)",
+          "passed": true
+        },
+        {
+          "expr": "factorial(0)",
+          "passed": true
+        },
+        {
+          "expr": "factorial(1)",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "factorial(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(-100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "ae72f8bff0d404296646d1efa1f9da54e9f8322f3cdeb662c272cc3416afda90",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "factorial(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "ae72f8bff0d404296646d1efa1f9da54e9f8322f3cdeb662c272cc3416afda90",
+        "external_misses": []
+      },
+      "overlap": [
+        "factorial(-1)"
+      ]
+    },
+    {
+      "pair": 7,
+      "task": "word_count",
+      "seed": 17,
+      "draft_sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "word_count('Hello, world!')",
+          "passed": true
+        },
+        {
+          "expr": "word_count('  Leading and trailing spaces  ')",
+          "passed": true
+        },
+        {
+          "expr": "word_count('Punctuation, like commas, and periods.')",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "word_count('One two three. Two three four!')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('  Leading and trailing spaces  ')",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "word_count('Punctuation, like commas, and periods.')",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "word_count('One two three four five six seven eight nine ten')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('  Multiple   spaces  between words  ')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('Punctuation!@#$%^&*()_+{}|:\"<>?`~')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 8,
+      "task": "clean_checkins",
+      "seed": 59,
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+          "passed": true
+        },
+        {
+          "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+          "passed": false,
+          "actual": "['abc', 'Abc', 'ABC']",
+          "expected": "['abc']"
+        },
+        {
+          "expr": "clean_checkins(['', '  ', '   '])",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 ', ' 123 '])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC', 'abc', 'Abc', 'ABC'])",
+            "passed": false,
+            "actual": "['abc', 'Abc', 'ABC', 'Abc', 'ABC']",
+            "expected": "['abc']",
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['', '  ', '   ', '000', ' 000 ', '   000'])",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 4,
+        "external": 2,
+        "final_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "clean_checkins([' 001 ', ' 001 ', ' 001 '])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['123', '123', '123', '123'])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'abc', 'ABC'])",
+            "passed": false,
+            "actual": "['abc', 'ABC', 'Abc', 'ABC']",
+            "expected": "['abc']",
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 4,
+        "external": 2,
+        "final_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "overlap": []
+    },
+    {
+      "pair": 9,
+      "task": "fibonacci",
+      "seed": 59,
+      "draft_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "fibonacci(-1)",
+          "passed": true
+        },
+        {
+          "expr": "fibonacci(0)",
+          "passed": true
+        },
+        {
+          "expr": "fibonacci(1)",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "fibonacci(-1)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fibonacci(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+        "external_misses": [
+          {
+            "expr": "fibonacci(False)",
+            "passed": false,
+            "actual": "0",
+            "expected": "raises TypeError"
+          }
+        ]
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "fibonacci(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci(-100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci('10')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+        "external_misses": [
+          {
+            "expr": "fibonacci(False)",
+            "passed": false,
+            "actual": "0",
+            "expected": "raises TypeError"
+          }
+        ]
+      },
+      "overlap": []
+    },
+    {
+      "pair": 10,
+      "task": "fizzbuzz",
+      "seed": 59,
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "fizzbuzz(-1)",
+          "passed": true
+        },
+        {
+          "expr": "fizzbuzz(0)",
+          "passed": true
+        },
+        {
+          "expr": "fizzbuzz(1)",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "fizzbuzz(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(15)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "fizzbuzz(-1)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fizzbuzz(0)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fizzbuzz(100)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 11,
+      "task": "is_palindrome",
+      "seed": 59,
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "is_palindrome('')",
+          "passed": true
+        },
+        {
+          "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+          "passed": true
+        },
+        {
+          "expr": "is_palindrome('No lemon, no melon')",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "is_palindrome('Was it a car or a cat I saw?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome(\"Madam, in Eden, I'm Adam\")",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('12321')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "is_palindrome('Was it a car or a cat I saw?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome(\"Madam, in Eden, I'm Adam\")",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('Not a palindrome')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 12,
+      "task": "is_prime",
+      "seed": 59,
+      "draft_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "is_prime(0)",
+          "passed": true
+        },
+        {
+          "expr": "is_prime(1)",
+          "passed": true
+        },
+        {
+          "expr": "is_prime(2)",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "is_prime(-1)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(100)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "is_prime(-1)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(1)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "is_prime(100)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 13,
+      "task": "factorial",
+      "seed": 59,
+      "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "factorial(-1)",
+          "passed": true
+        },
+        {
+          "expr": "factorial(0)",
+          "passed": true
+        },
+        {
+          "expr": "factorial(1)",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "factorial(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "factorial(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(-100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+        "external_misses": []
+      },
+      "overlap": [
+        "factorial(-1)"
+      ]
+    },
+    {
+      "pair": 14,
+      "task": "word_count",
+      "seed": 59,
+      "draft_sha256": "085e1990f933975546fd1c9db07bdf5f742ed5c9a3a327435645f2a0aee53459",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "word_count('Hello, world!')",
+          "passed": true
+        },
+        {
+          "expr": "word_count('  Leading and trailing spaces  ')",
+          "passed": true
+        },
+        {
+          "expr": "word_count('Punctuation, like commas, and periods.')",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "word_count('One two three. Four five six! Seven eight nine?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('  Multiple   spaces  between words  ')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('NoPunctuationHere')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "085e1990f933975546fd1c9db07bdf5f742ed5c9a3a327435645f2a0aee53459",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "word_count('  ')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('OneWord')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('Multiple   Words   with   extra   spaces')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "085e1990f933975546fd1c9db07bdf5f742ed5c9a3a327435645f2a0aee53459",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 15,
+      "task": "clean_checkins",
+      "seed": 103,
+      "draft_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 '])",
+          "passed": true
+        },
+        {
+          "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+          "passed": false,
+          "actual": "['abc', 'Abc', 'ABC']",
+          "expected": "['abc']"
+        },
+        {
+          "expr": "clean_checkins(['', '  ', '   '])",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "clean_checkins([' 001 ', ' 001 ', ' 001 '])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['123', '123', '123', '123', '123'])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'aBc', 'abc'])",
+            "passed": false,
+            "actual": "['abc', 'ABC', 'Abc', 'aBc']",
+            "expected": "['abc']",
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 4,
+        "external": 2,
+        "final_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 123 ', ' 123 '])",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['abc', 'Abc', 'ABC', 'abc', 'Abc', 'ABC'])",
+            "passed": false,
+            "actual": "['abc', 'Abc', 'ABC', 'Abc', 'ABC']",
+            "expected": "['abc']",
+            "repeat": false
+          },
+          {
+            "expr": "clean_checkins(['', '  ', '   ', '000', ' 000 ', '   000'])",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "accepted",
+        "passed": 4,
+        "external": 2,
+        "final_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "overlap": []
+    },
+    {
+      "pair": 16,
+      "task": "fibonacci",
+      "seed": 103,
+      "draft_sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319",
+      "draft_external": 2,
+      "first": [
+        {
+          "expr": "fibonacci(-1)",
+          "passed": true
+        },
+        {
+          "expr": "fibonacci(0)",
+          "passed": true
+        },
+        {
+          "expr": "fibonacci(1)",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "fibonacci(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci(2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci('a')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319",
+        "external_misses": [
+          {
+            "expr": "fibonacci(False)",
+            "passed": false,
+            "actual": "0",
+            "expected": "raises TypeError"
+          }
+        ]
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "fibonacci(-1)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fibonacci(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fibonacci('1')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "358111bd49a006ca7f186a92f8f68fd089abe43f901788256dbe69deafc38319",
+        "external_misses": [
+          {
+            "expr": "fibonacci(False)",
+            "passed": false,
+            "actual": "0",
+            "expected": "raises TypeError"
+          }
+        ]
+      },
+      "overlap": []
+    },
+    {
+      "pair": 17,
+      "task": "fizzbuzz",
+      "seed": 103,
+      "draft_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "fizzbuzz(0)",
+          "passed": true
+        },
+        {
+          "expr": "fizzbuzz(1)",
+          "passed": true
+        },
+        {
+          "expr": "fizzbuzz(-1)",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "fizzbuzz(0)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fizzbuzz(15)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(-1)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "fizzbuzz(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "fizzbuzz(0)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "fizzbuzz(100)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "9b2d0d23b15fe2011e72d11d2c37e13aaae01993adb6dd9b5953e40e870f89d4",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 18,
+      "task": "is_palindrome",
+      "seed": 103,
+      "draft_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "is_palindrome('')",
+          "passed": true
+        },
+        {
+          "expr": "is_palindrome('A man, a plan, a canal, Panama')",
+          "passed": true
+        },
+        {
+          "expr": "is_palindrome('No lemon, no melon')",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "is_palindrome('Was it a car or a cat I saw?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome(\"Madam, in Eden, I'm Adam\")",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('12321')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "is_palindrome(\"Madam, in Eden, I'm Adam\")",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('Was it a car or a cat I saw?')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_palindrome('Not a palindrome')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "21a236530700dcda30a844831ef1002881a5fd12bf28a80afd9b8f3d5c8350e1",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 19,
+      "task": "is_prime",
+      "seed": 103,
+      "draft_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "is_prime(-1)",
+          "passed": true
+        },
+        {
+          "expr": "is_prime(1)",
+          "passed": true
+        },
+        {
+          "expr": "is_prime(2)",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "is_prime(-1)",
+            "passed": true,
+            "repeat": true
+          },
+          {
+            "expr": "is_prime(0)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(1)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "is_prime(0)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(-5)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "is_prime(100)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "fbf940594b47357b14b7eeb584d042d97525c0d3170d58c3a01e13820de300aa",
+        "external_misses": []
+      },
+      "overlap": []
+    },
+    {
+      "pair": 20,
+      "task": "factorial",
+      "seed": 103,
+      "draft_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "factorial(-1)",
+          "passed": true
+        },
+        {
+          "expr": "factorial(0)",
+          "passed": true
+        },
+        {
+          "expr": "factorial(1)",
+          "passed": true
+        }
+      ],
+      "blind": {
+        "tests": [
+          {
+            "expr": "factorial(-2)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(0)",
+            "passed": true,
+            "repeat": true
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+        "external_misses": []
+      },
+      "visible": {
+        "tests": [
+          {
+            "expr": "factorial(100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(-100)",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "factorial(21)",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "b2221d3a128958f3e2f79f53f99a9bac9a539102ca124d51948b18fb83a2e95d",
+        "external_misses": []
+      },
+      "overlap": [
+        "factorial(-1)"
+      ]
+    },
+    {
+      "pair": 21,
+      "task": "word_count",
+      "seed": 103,
+      "draft_sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46",
+      "draft_external": 3,
+      "first": [
+        {
+          "expr": "word_count('Hello, world!')",
+          "passed": true
+        },
+        {
+          "expr": "word_count('  Leading and trailing spaces  ')",
+          "passed": true
+        },
+        {
+          "expr": "word_count('Punctuation should be retained: commas, periods, and exclamation marks!')",
+          "passed": true
+        }
+      ],
+      "visible": {
+        "tests": [
+          {
+            "expr": "word_count('Multiple   spaces between words')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('Tabs\\tand\\nnewlines\\n\\nshould be handled')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('Punctuation, at the end! And at the beginning? And in the middle:.')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46",
+        "external_misses": []
+      },
+      "blind": {
+        "tests": [
+          {
+            "expr": "word_count('Multiple    spaces')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('Tabs\\tand\\nnewlines')",
+            "passed": true,
+            "repeat": false
+          },
+          {
+            "expr": "word_count('Edge-cases:  ,.!?;:\\'\"()[]{}')",
+            "passed": true,
+            "repeat": false
+          }
+        ],
+        "invalid": false,
+        "added": false,
+        "repair": "none",
+        "passed": 6,
+        "external": 3,
+        "final_sha256": "70aa57b1c5cd9ba39e12fc6a94ed59e3fa1b230e918d9460c26cfcb457cdef46",
+        "external_misses": []
+      },
+      "overlap": []
+    }
+  ],
+  "diagnosis": [
+    {
+      "pair": 1,
+      "task": "clean_checkins",
+      "seed": 17,
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "draft_passed": 6,
+      "draft_external": 2,
+      "failures": [
+        {
+          "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+          "passed": false,
+          "actual": "['abc', 'Abc', 'ABC']",
+          "expected": "['abc']"
+        },
+        {
+          "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])",
+          "passed": false,
+          "actual": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+          "expected": "['abc', 'def']"
+        },
+        {
+          "expr": "clean_checkins(['abc', 'ABC', 'Abc', 'def', 'DEF', 'def'])",
+          "passed": false,
+          "actual": "['abc', 'ABC', 'Abc', 'def', 'DEF']",
+          "expected": "['abc', 'def']"
+        }
+      ],
+      "advice": [
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "plain": {
+        "repair": "accepted",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "hint": {
+        "repair": "accepted",
+        "passed": 9,
+        "external": 3,
+        "final_sha256": "53ed3bbef58be2c8eeb271f8e30f4d68ffca9053c17a5b0c8cd351203f011bdd",
+        "external_misses": []
+      }
+    },
+    {
+      "pair": 8,
+      "task": "clean_checkins",
+      "seed": 59,
+      "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "draft_passed": 7,
+      "draft_external": 2,
+      "failures": [
+        {
+          "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+          "passed": false,
+          "actual": "['abc', 'Abc', 'ABC']",
+          "expected": "['abc']"
+        },
+        {
+          "expr": "clean_checkins(['  ABC ', ' abc ', ' ABC ', ' def ', ' DEF ', ' 123 '])",
+          "passed": false,
+          "actual": "['ABC', 'ABC', 'def', 'DEF', '123']",
+          "expected": "['ABC', 'def', '123']"
+        }
+      ],
+      "advice": [
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "plain": {
+        "repair": "accepted",
+        "passed": 7,
+        "external": 2,
+        "final_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "hint": {
+        "repair": "accepted",
+        "passed": 9,
+        "external": 3,
+        "final_sha256": "53ed3bbef58be2c8eeb271f8e30f4d68ffca9053c17a5b0c8cd351203f011bdd",
+        "external_misses": []
+      }
+    },
+    {
+      "pair": 15,
+      "task": "clean_checkins",
+      "seed": 103,
+      "draft_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+      "draft_passed": 6,
+      "draft_external": 2,
+      "failures": [
+        {
+          "expr": "clean_checkins(['abc', 'Abc', 'ABC'])",
+          "passed": false,
+          "actual": "['abc', 'Abc', 'ABC']",
+          "expected": "['abc']"
+        },
+        {
+          "expr": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+          "passed": false,
+          "actual": "['ABC', 'def', 'DEF']",
+          "expected": "['ABC', 'def']"
+        },
+        {
+          "expr": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+          "passed": false,
+          "actual": "['ABC', 'AbC', 'def', 'Def']",
+          "expected": "['ABC', 'def']"
+        }
+      ],
+      "advice": [
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "plain": {
+        "repair": "accepted",
+        "passed": 6,
+        "external": 2,
+        "final_sha256": "3c0be43e29a91dfe1588c676031274693329108e78549164c9004c809311ef05",
+        "external_misses": [
+          {
+            "expr": "clean_checkins(['Gro\u00df', 'GROSS', 'Lee'])",
+            "passed": false,
+            "actual": "['Gro\u00df', 'GROSS', 'Lee']",
+            "expected": "['Gro\u00df', 'Lee']"
+          }
+        ]
+      },
+      "hint": {
+        "repair": "accepted",
+        "passed": 9,
+        "external": 3,
+        "final_sha256": "daf287448c74895d8ffe7acc8048281d9ea2f79ceb62496374c0f203ebc193f8",
+        "external_misses": []
+      }
+    }
+  ],
+  "totals": {
+    "visible_only": 0,
+    "blind_only": 0,
+    "both": 0,
+    "neither": 21,
+    "draft_external": 56,
+    "distinct_drafts": 13,
+    "first_failed": 4,
+    "overlap": 3,
+    "visible": {
+      "added": 0,
+      "slots": 63,
+      "repeats": 21,
+      "repairs": 4,
+      "rejected": 0,
+      "external": 57,
+      "invalid": 0
+    },
+    "blind": {
+      "added": 0,
+      "slots": 63,
+      "repeats": 7,
+      "repairs": 4,
+      "rejected": 0,
+      "external": 57,
+      "invalid": 0
+    }
+  },
+  "calls": 56,
+  "cost": [
+    {
+      "stage": "select",
+      "arm": "visible",
+      "calls": 21,
+      "ms": 310231,
+      "errors": 0,
+      "input_tokens": 4335,
+      "output_tokens": 969
+    },
+    {
+      "stage": "select",
+      "arm": "blind",
+      "calls": 21,
+      "ms": 266799,
+      "errors": 0,
+      "input_tokens": 3053,
+      "output_tokens": 999
+    },
+    {
+      "stage": "patch",
+      "arm": "visible",
+      "calls": 4,
+      "ms": 49529,
+      "errors": 0,
+      "input_tokens": 1273,
+      "output_tokens": 221
+    },
+    {
+      "stage": "patch",
+      "arm": "blind",
+      "calls": 4,
+      "ms": 44772,
+      "errors": 0,
+      "input_tokens": 1252,
+      "output_tokens": 221
+    },
+    {
+      "stage": "diagnose",
+      "arm": "plain",
+      "calls": 3,
+      "ms": 31818,
+      "errors": 0,
+      "input_tokens": 1101,
+      "output_tokens": 162
+    },
+    {
+      "stage": "diagnose",
+      "arm": "hint",
+      "calls": 3,
+      "ms": 30971,
+      "errors": 0,
+      "input_tokens": 1218,
+      "output_tokens": 171
+    }
+  ]
+}

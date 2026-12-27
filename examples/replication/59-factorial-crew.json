@@ -1,0 +1,537 @@
+{
+  "task": "factorial",
+  "key": "factorial",
+  "spec_title": "Factorial function",
+  "signature": "factorial(n)",
+  "contract": "Return n! for integer n >= 0, including 0! = 1. Raise ValueError for negatives.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "crew",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 37252,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "edges": "model",
+    "review": "static",
+    "baseline": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Planner",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 10065,
+      "response": true,
+      "completion_tokens": 73,
+      "prompt_tokens": 84
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "draft",
+      "start_ms": 10066,
+      "end_ms": 24497,
+      "response": true,
+      "completion_tokens": 74,
+      "prompt_tokens": 217
+    },
+    {
+      "agent": "Coder-B",
+      "stage": "edges",
+      "start_ms": 10065,
+      "end_ms": 30620,
+      "response": true,
+      "completion_tokens": 121,
+      "prompt_tokens": 218
+    },
+    {
+      "agent": "Tester",
+      "stage": "baseline",
+      "start_ms": 30621,
+      "end_ms": 36873,
+      "response": true,
+      "completion_tokens": 35,
+      "prompt_tokens": 188
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "negative-input",
+      "text": "The function should raise a ValueError for negative inputs.",
+      "expr": "factorial(-1)",
+      "expected_repr": "",
+      "raises": "ValueError"
+    },
+    {
+      "id": "zero-input",
+      "text": "The function should return 1 for 0!.",
+      "expr": "factorial(0)",
+      "expected_repr": "1",
+      "raises": ""
+    },
+    {
+      "id": "large-positive-input",
+      "text": "The function should correctly compute the factorial for large positive integers.",
+      "expr": "factorial(10)",
+      "expected_repr": "3628800",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": 0,
+      "index": null,
+      "expr": "factorial(0)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 5,
+      "index": null,
+      "expr": "factorial(5)",
+      "expected_repr": "120",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": -1,
+      "index": null,
+      "expr": "factorial(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_negative_input",
+      "arg": -1,
+      "index": null,
+      "expr": "factorial(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "coder-b:negative-input",
+      "source_finding": "The function should raise a ValueError for negative inputs."
+    },
+    {
+      "name": "test_coder_b_zero_input",
+      "arg": 0,
+      "index": null,
+      "expr": "factorial(0)",
+      "expected_repr": "1",
+      "raises": "",
+      "origin": "coder-b:zero-input",
+      "source_finding": "The function should return 1 for 0!."
+    },
+    {
+      "name": "test_coder_b_large_positive_input",
+      "arg": 10,
+      "index": null,
+      "expr": "factorial(10)",
+      "expected_repr": "3628800",
+      "raises": "",
+      "origin": "coder-b:large-positive-input",
+      "source_finding": "The function should correctly compute the factorial for large positive integers."
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Freeze factorial(n)",
+      "detail": "Return n! for integer n >= 0, including 0! = 1. Raise ValueError for negatives.",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Contract shared with both coders",
+      "detail": "**Coder-A:** Implement the factorial function using recursion or iteration. Ensure to handle the base case for 0! and raise a ValueError for negative inputs. **Coder-B:** Independently verify the correctness of the factorial function by testing various cases, including edge cases like 0! and large positive integers. Confirm that the function raises a ValueError for negative inputs.",
+      "elapsed_ms": 10065,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Prepare the first revision",
+      "detail": "",
+      "elapsed_ms": 10065,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 5,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Find independent edge cases",
+      "detail": "",
+      "elapsed_ms": 10065,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 6,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Draft ready · factorial",
+      "detail": "def factorial(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n",
+      "elapsed_ms": 24497,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 7,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "3 proposed edge cases",
+      "detail": "negative-input · The function should raise a ValueError for negative inputs.  factorial(-1)\nzero-input · The function should return 1 for 0!.  factorial(0)\nlarge-positive-input · The function should correctly compute the factorial for large positive integers.  factorial(10)",
+      "elapsed_ms": 30620,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 8,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Check the signature and each probe",
+      "detail": "",
+      "elapsed_ms": 30621,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Signature checked · 3 verified probes",
+      "detail": "factorial has no docstring\nfactorial has no return type annotation\nfactorial parameters lack type annotations\nnegative-input → factorial(-1) checked against factorial\nzero-input → factorial(0) checked against factorial\nlarge-positive-input → factorial(10) checked against factorial",
+      "elapsed_ms": 30621,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Build the baseline and freeze the suite",
+      "detail": "",
+      "elapsed_ms": 30621,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [tester-baseline] \ntest_baseline_1 [tester-baseline] \ntest_baseline_2 [tester-baseline] \ntest_coder_b_negative_input [coder-b:negative-input] The function should raise a ValueError for negative inputs.\ntest_coder_b_zero_input [coder-b:zero-input] The function should return 1 for 0!.\ntest_coder_b_large_positive_input [coder-b:large-positive-input] The function should correctly compute the factorial for large positive integers.",
+      "elapsed_ms": 36873,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative_input ... ok\ntest_coder_b_zero_input ... ok\ntest_coder_b_large_positive_input ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 37009,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 13,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 37009,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 37252,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def factorial(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n",
+      "sha256": "0b806bb915d964ddd54c5ca619209ca6daa7f9811ede977dde8fd4a61c7afe25",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": 0,
+            "index": null,
+            "expr": "factorial(0)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "1"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 5,
+            "index": null,
+            "expr": "factorial(5)",
+            "expected_repr": "120",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "120"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": -1,
+            "index": null,
+            "expr": "factorial(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_coder_b_negative_input",
+            "arg": -1,
+            "index": null,
+            "expr": "factorial(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "coder-b:negative-input",
+            "source_finding": "The function should raise a ValueError for negative inputs.",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_coder_b_zero_input",
+            "arg": 0,
+            "index": null,
+            "expr": "factorial(0)",
+            "expected_repr": "1",
+            "raises": "",
+            "origin": "coder-b:zero-input",
+            "source_finding": "The function should return 1 for 0!.",
+            "status": "pass",
+            "actual": "1"
+          },
+          {
+            "name": "test_coder_b_large_positive_input",
+            "arg": 10,
+            "index": null,
+            "expr": "factorial(10)",
+            "expected_repr": "3628800",
+            "raises": "",
+            "origin": "coder-b:large-positive-input",
+            "source_finding": "The function should correctly compute the factorial for large positive integers.",
+            "status": "pass",
+            "actual": "3628800"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative_input ... ok\ntest_coder_b_zero_input ... ok\ntest_coder_b_large_positive_input ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "factorial has no docstring",
+        "factorial has no return type annotation",
+        "factorial parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_negative_input",
+      "origin": "coder-b:negative-input",
+      "finding": "The function should raise a ValueError for negative inputs.",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_zero_input",
+      "origin": "coder-b:zero-input",
+      "finding": "The function should return 1 for 0!.",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_large_positive_input",
+      "origin": "coder-b:large-positive-input",
+      "finding": "The function should correctly compute the factorial for large positive integers.",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -1,
+          "index": null,
+          "expr": "factorial(-1)",
+          "expected_repr": "",
+          "raises": "ValueError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 2,
+          "index": null,
+          "expr": "factorial(2)",
+          "expected_repr": "2",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "2"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 6,
+          "index": null,
+          "expr": "factorial(6)",
+          "expected_repr": "720",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "720"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -1,
+          "index": null,
+          "expr": "factorial(-1)",
+          "expected_repr": "",
+          "raises": "ValueError",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 2,
+          "index": null,
+          "expr": "factorial(2)",
+          "expected_repr": "2",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "2"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 6,
+          "index": null,
+          "expr": "factorial(6)",
+          "expected_repr": "720",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "720"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 3,
+    "baseline_passed": 3,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "0b806bb915d964ddd54c5ca619209ca6daa7f9811ede977dde8fd4a61c7afe25",
+    "extra_failures": 0
+  },
+  "final_code": "def factorial(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative_input ... ok\ntest_coder_b_zero_input ... ok\ntest_coder_b_large_positive_input ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Factorial function\n\n**LIVE MODE** · PASSED\nRequested live · crew · 0 repair(s) · 37252 ms\n\nReturn n! for integer n >= 0, including 0! = 1. Raise ValueError for negatives.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nedges → model\nreview → static\nbaseline → model\nexecution → local\nvalidation → local\n```\n\n## Same draft, different tests\nBaseline passed 3/3. With Coder-B, 6/6 passed. 0 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [tester-baseline]\nfactorial(0) → 1\n```\n```text\ntest_baseline_1 [tester-baseline]\nfactorial(5) → 120\n```\n```text\ntest_baseline_2 [tester-baseline]\nfactorial(-1) → raises ValueError\n```\n```text\ntest_coder_b_negative_input [coder-b:negative-input]\nfactorial(-1) → raises ValueError\nThe function should raise a ValueError for negative inputs.\n```\n```text\ntest_coder_b_zero_input [coder-b:zero-input]\nfactorial(0) → 1\nThe function should return 1 for 0!.\n```\n```text\ntest_coder_b_large_positive_input [coder-b:large-positive-input]\nfactorial(10) → 3628800\nThe function should correctly compute the factorial for large positive integers.\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 0b806bb915d964ddd54c5ca619209ca6daa7f9811ede977dde8fd4a61c7afe25\n```python\ndef factorial(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer\")\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n```\n```text\nfactorial has no docstring\nfactorial has no return type annotation\nfactorial parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative_input ... ok\ntest_coder_b_zero_input ... ok\ntest_coder_b_large_positive_input ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  factorial(-1)  expected raises ValueError  observed raises ValueError\npass  factorial(2)  expected 2  observed 2\npass  factorial(6)  expected 720  observed 720\n```\n\nFinal · 3/3\n```text\npass  factorial(-1)  expected raises ValueError  observed raises ValueError\npass  factorial(2)  expected 2  observed 2\npass  factorial(6)  expected 720  observed 720\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Planner [plan] Freeze factorial(n)\n03. 10065 ms  Planner [plan] Contract shared with both coders\n04. 10065 ms  Coder-A [code] Prepare the first revision\n05. 10065 ms  Coder-B [code] Find independent edge cases\n06. 24497 ms  Coder-A [code] Draft ready · factorial\n07. 30620 ms  Coder-B [code] 3 proposed edge cases\n08. 30621 ms  Reviewer [review] Check the signature and each probe\n09. 30621 ms  Reviewer [review] Signature checked · 3 verified probes\n10. 30621 ms  Tester [test] Build the baseline and freeze the suite\n11. 36873 ms  Tester [test] 6 checks ready\n12. 37009 ms  Tester [test] v1 · 6/6 passed\n13. 37009 ms  Merger [merge] Freeze both versions for independent checks\n14. 37252 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 59,
+  "sequence": 26
+}

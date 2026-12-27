@@ -1,0 +1,420 @@
+{
+  "task": "word_count",
+  "key": "word_count",
+  "spec_title": "Word counter",
+  "signature": "word_count(text)",
+  "contract": "Map lowercased words to counts. Split on whitespace, ignore empty fields and retain punctuation. Return a plain dict.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "solo",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 47968,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "self_tests": "model",
+    "second_look": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Solo",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 17475,
+      "response": true,
+      "completion_tokens": 115,
+      "prompt_tokens": 63
+    },
+    {
+      "agent": "Solo",
+      "stage": "draft",
+      "start_ms": 17475,
+      "end_ms": 28772,
+      "response": true,
+      "completion_tokens": 62,
+      "prompt_tokens": 245
+    },
+    {
+      "agent": "Solo",
+      "stage": "self_tests",
+      "start_ms": 28774,
+      "end_ms": 39315,
+      "response": true,
+      "completion_tokens": 52,
+      "prompt_tokens": 280
+    },
+    {
+      "agent": "Solo",
+      "stage": "second_look",
+      "start_ms": 39315,
+      "end_ms": 47621,
+      "response": true,
+      "completion_tokens": 48,
+      "prompt_tokens": 312
+    }
+  ],
+  "coder_b_enabled": false,
+  "coder_b_findings": [],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": "Hello, world!",
+      "index": null,
+      "expr": "word_count('Hello, world!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": "  Leading and trailing spaces  ",
+      "index": null,
+      "expr": "word_count('  Leading and trailing spaces  ')",
+      "expected_repr": "{'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": "Punctuation, like commas, and periods.",
+      "index": null,
+      "expr": "word_count('Punctuation, like commas, and periods.')",
+      "expected_repr": "{'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": "Hello, world!",
+      "index": null,
+      "expr": "word_count('Hello, world!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": "  Leading and trailing spaces  ",
+      "index": null,
+      "expr": "word_count('  Leading and trailing spaces  ')",
+      "expected_repr": "{'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": "Punctuation, like commas, and periods.",
+      "index": null,
+      "expr": "word_count('Punctuation, like commas, and periods.')",
+      "expected_repr": "{'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "plan",
+      "message": "Solo programmer · self-review allowed",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "code",
+      "message": "Draft ready for self-review",
+      "detail": "def word_count(text):\n    words = text.lower().split()\n    word_counts = {}\n    for word in words:\n        if word:  # Ignore empty fields\n            word_counts[word] = word_counts.get(word, 0) + 1\n    return word_counts\n",
+      "elapsed_ms": 28774,
+      "state": "running",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "test",
+      "message": "Selected 6 self-checks",
+      "detail": "",
+      "elapsed_ms": 47621,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 5,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] ",
+      "elapsed_ms": 47621,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 47757,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 7,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 47757,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 8,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 47968,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def word_count(text):\n    words = text.lower().split()\n    word_counts = {}\n    for word in words:\n        if word:  # Ignore empty fields\n            word_counts[word] = word_counts.get(word, 0) + 1\n    return word_counts\n",
+      "sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": "Hello, world!",
+            "index": null,
+            "expr": "word_count('Hello, world!')",
+            "expected_repr": "{'hello,': 1, 'world!': 1}",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'hello,': 1, 'world!': 1}"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": "  Leading and trailing spaces  ",
+            "index": null,
+            "expr": "word_count('  Leading and trailing spaces  ')",
+            "expected_repr": "{'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": "Punctuation, like commas, and periods.",
+            "index": null,
+            "expr": "word_count('Punctuation, like commas, and periods.')",
+            "expected_repr": "{'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": "Hello, world!",
+            "index": null,
+            "expr": "word_count('Hello, world!')",
+            "expected_repr": "{'hello,': 1, 'world!': 1}",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'hello,': 1, 'world!': 1}"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": "  Leading and trailing spaces  ",
+            "index": null,
+            "expr": "word_count('  Leading and trailing spaces  ')",
+            "expected_repr": "{'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": "Punctuation, like commas, and periods.",
+            "index": null,
+            "expr": "word_count('Punctuation, like commas, and periods.')",
+            "expected_repr": "{'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "word_count has no docstring",
+        "word_count has no return type annotation",
+        "word_count parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": "  Lab  lab   ",
+          "index": null,
+          "expr": "word_count('  Lab  lab   ')",
+          "expected_repr": "{'lab': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'lab': 2}"
+        },
+        {
+          "name": "test_external_1",
+          "arg": "x\ty",
+          "index": null,
+          "expr": "word_count('x\\ty')",
+          "expected_repr": "{'x': 1, 'y': 1}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 1}"
+        },
+        {
+          "name": "test_external_2",
+          "arg": "X y Y",
+          "index": null,
+          "expr": "word_count('X y Y')",
+          "expected_repr": "{'x': 1, 'y': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 2}"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": "  Lab  lab   ",
+          "index": null,
+          "expr": "word_count('  Lab  lab   ')",
+          "expected_repr": "{'lab': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'lab': 2}"
+        },
+        {
+          "name": "test_external_1",
+          "arg": "x\ty",
+          "index": null,
+          "expr": "word_count('x\\ty')",
+          "expected_repr": "{'x': 1, 'y': 1}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 1}"
+        },
+        {
+          "name": "test_external_2",
+          "arg": "X y Y",
+          "index": null,
+          "expr": "word_count('X y Y')",
+          "expected_repr": "{'x': 1, 'y': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 2}"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 6,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+    "extra_failures": 0
+  },
+  "final_code": "def word_count(text):\n    words = text.lower().split()\n    word_counts = {}\n    for word in words:\n        if word:  # Ignore empty fields\n            word_counts[word] = word_counts.get(word, 0) + 1\n    return word_counts\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Word counter\n\n**LIVE MODE** · PASSED\nRequested live · solo · 0 repair(s) · 47968 ms\n\nMap lowercased words to counts. Split on whitespace, ignore empty fields and retain punctuation. Return a plain dict.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nself_tests → model\nsecond_look → model\nexecution → local\nvalidation → local\n```\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nword_count('Hello, world!') → {'hello,': 1, 'world!': 1}\n```\n```text\ntest_baseline_1 [solo]\nword_count('  Leading and trailing spaces  ') → {'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}\n```\n```text\ntest_baseline_2 [solo]\nword_count('Punctuation, like commas, and periods.') → {'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}\n```\n```text\ntest_baseline_3 [solo]\nword_count('Hello, world!') → {'hello,': 1, 'world!': 1}\n```\n```text\ntest_baseline_4 [solo]\nword_count('  Leading and trailing spaces  ') → {'leading': 1, 'and': 1, 'trailing': 1, 'spaces': 1}\n```\n```text\ntest_baseline_5 [solo]\nword_count('Punctuation, like commas, and periods.') → {'punctuation,': 1, 'like': 1, 'commas,': 1, 'and': 1, 'periods.': 1}\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3\n```python\ndef word_count(text):\n    words = text.lower().split()\n    word_counts = {}\n    for word in words:\n        if word:  # Ignore empty fields\n            word_counts[word] = word_counts.get(word, 0) + 1\n    return word_counts\n```\n```text\nword_count has no docstring\nword_count has no return type annotation\nword_count parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  word_count('  Lab  lab   ')  expected {'lab': 2}  observed {'lab': 2}\npass  word_count('x\\ty')  expected {'x': 1, 'y': 1}  observed {'x': 1, 'y': 1}\npass  word_count('X y Y')  expected {'x': 1, 'y': 2}  observed {'x': 1, 'y': 2}\n```\n\nFinal · 3/3\n```text\npass  word_count('  Lab  lab   ')  expected {'lab': 2}  observed {'lab': 2}\npass  word_count('x\\ty')  expected {'x': 1, 'y': 1}  observed {'x': 1, 'y': 1}\npass  word_count('X y Y')  expected {'x': 1, 'y': 2}  observed {'x': 1, 'y': 2}\n```\n\n## Crew timeline\n```text\n01. 0 ms  Solo [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Solo [plan] Solo programmer · self-review allowed\n03. 28774 ms  Solo [code] Draft ready for self-review\n04. 47621 ms  Solo [test] Selected 6 self-checks\n05. 47621 ms  Tester [test] 6 checks ready\n06. 47757 ms  Tester [test] v1 · 6/6 passed\n07. 47757 ms  Merger [merge] Freeze both versions for independent checks\n08. 47968 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 17,
+  "sequence": 13
+}

@@ -1,0 +1,354 @@
+{
+  "format": "agentcrew-rebuild-1",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "request": {
+    "name": "booked_minutes",
+    "kind": "numbers",
+    "brief": "A room calendar uses a flat list of minute marks from 0 to 60, as consecutive start and end pairs, in any order. Count the number of distinct whole minutes booked. Include start and exclude end. Count overlapping time only once. Ignore an unmatched final mark, reversed pairs and empty intervals.",
+    "reference": "def booked_minutes(times):\n    booked = set()\n    for i in range(0, len(times) - 1, 2):\n        for minute in range(times[i], times[i + 1]):\n            booked.add(minute)\n    return len(booked)\n",
+    "examples": [
+      [
+        8,
+        10,
+        9,
+        12
+      ],
+      [
+        15,
+        20,
+        0,
+        5,
+        5
+      ],
+      [
+        50,
+        10,
+        12,
+        12
+      ],
+      [
+        0,
+        60,
+        2,
+        4
+      ]
+    ]
+  },
+  "calls": [
+    {
+      "role": "Coder-A",
+      "start_ms": 1,
+      "end_ms": 29852,
+      "reply": "```python\ndef booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)\n```",
+      "prompt_sha256": "6d6be382dc52a39467b3821689e3b2a87e5cdcb906673208b95e25d3c2ccf5cb"
+    },
+    {
+      "role": "Coder-B",
+      "start_ms": 1,
+      "end_ms": 24938,
+      "reply": "{\n  \"cases\": [\n    {\n      \"id\": \"negatives\",\n      \"finding\": \"Incorrect handling of negative values\",\n      \"input\": [-1, 0, 1, 2]\n    },\n    {\n      \"id\": \"overlapping\",\n      \"finding\": \"Overlapping intervals not counted correctly\",\n      \"input\": [0, 30, 20, 50]\n    },\n    {\n      \"id\": \"unmatched\",\n      \"finding\": \"Unmatched final mark not ignored\",\n      \"input\": [0, 60, 61]\n    }\n  ]\n}",
+      "prompt_sha256": "39ac86db0e0dde30712ad3a7289bb1bead246a0a45f38e9bf922a6bcba43ed15"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 30054,
+      "end_ms": 59730,
+      "reply": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)",
+      "prompt_sha256": "d55edd366158d72b6916eab454c21f3a6a58d5d5c09bba59867c80cd8b2cba5d"
+    },
+    {
+      "role": "Coder-A",
+      "start_ms": 59939,
+      "end_ms": 83848,
+      "reply": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)",
+      "prompt_sha256": "d55edd366158d72b6916eab454c21f3a6a58d5d5c09bba59867c80cd8b2cba5d"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)\n",
+      "sha256": "50d7679782ab734b7f866fc4860e331cab066cd11732de19d546e7be08cbb678",
+      "rows": [
+        {
+          "arg": [
+            -1,
+            0,
+            1,
+            2
+          ],
+          "origin": "coder-b:negatives",
+          "rule": "Incorrect handling of negative values",
+          "seed": 0,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        },
+        {
+          "arg": [
+            0,
+            30,
+            20,
+            50
+          ],
+          "origin": "coder-b:overlapping",
+          "rule": "Overlapping intervals not counted correctly",
+          "seed": 1,
+          "reference": {
+            "value": 50
+          },
+          "candidate": {
+            "value": 50
+          },
+          "reference_display": "50",
+          "candidate_display": "50",
+          "match": true
+        },
+        {
+          "arg": [
+            0,
+            60,
+            61
+          ],
+          "origin": "coder-b:unmatched",
+          "rule": "Unmatched final mark not ignored",
+          "seed": 2,
+          "reference": {
+            "value": 60
+          },
+          "candidate": {
+            "raises": "ValueError"
+          },
+          "reference_display": "60",
+          "candidate_display": "raises ValueError",
+          "match": false
+        }
+      ],
+      "passed": 1
+    },
+    {
+      "code": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)\n",
+      "sha256": "50d7679782ab734b7f866fc4860e331cab066cd11732de19d546e7be08cbb678",
+      "rows": [
+        {
+          "arg": [
+            -1,
+            0,
+            1,
+            2
+          ],
+          "origin": "coder-b:negatives",
+          "rule": "Incorrect handling of negative values",
+          "seed": 0,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        },
+        {
+          "arg": [
+            0,
+            30,
+            20,
+            50
+          ],
+          "origin": "coder-b:overlapping",
+          "rule": "Overlapping intervals not counted correctly",
+          "seed": 1,
+          "reference": {
+            "value": 50
+          },
+          "candidate": {
+            "value": 50
+          },
+          "reference_display": "50",
+          "candidate_display": "50",
+          "match": true
+        },
+        {
+          "arg": [
+            0,
+            60,
+            61
+          ],
+          "origin": "coder-b:unmatched",
+          "rule": "Unmatched final mark not ignored",
+          "seed": 2,
+          "reference": {
+            "value": 60
+          },
+          "candidate": {
+            "raises": "ValueError"
+          },
+          "reference_display": "60",
+          "candidate_display": "raises ValueError",
+          "match": false
+        }
+      ],
+      "passed": 1
+    },
+    {
+      "code": "def booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)\n",
+      "sha256": "50d7679782ab734b7f866fc4860e331cab066cd11732de19d546e7be08cbb678",
+      "rows": [
+        {
+          "arg": [
+            -1,
+            0,
+            1,
+            2
+          ],
+          "origin": "coder-b:negatives",
+          "rule": "Incorrect handling of negative values",
+          "seed": 0,
+          "reference": {
+            "value": 2
+          },
+          "candidate": {
+            "value": 1
+          },
+          "reference_display": "2",
+          "candidate_display": "1",
+          "match": false
+        },
+        {
+          "arg": [
+            0,
+            30,
+            20,
+            50
+          ],
+          "origin": "coder-b:overlapping",
+          "rule": "Overlapping intervals not counted correctly",
+          "seed": 1,
+          "reference": {
+            "value": 50
+          },
+          "candidate": {
+            "value": 50
+          },
+          "reference_display": "50",
+          "candidate_display": "50",
+          "match": true
+        },
+        {
+          "arg": [
+            0,
+            60,
+            61
+          ],
+          "origin": "coder-b:unmatched",
+          "rule": "Unmatched final mark not ignored",
+          "seed": 2,
+          "reference": {
+            "value": 60
+          },
+          "candidate": {
+            "raises": "ValueError"
+          },
+          "reference_display": "60",
+          "candidate_display": "raises ValueError",
+          "match": false
+        }
+      ],
+      "passed": 1
+    }
+  ],
+  "status": "failed",
+  "reference_sha256": "d4258ba873e2a4f0182c9160ae695f184b033522eba6138cb553a8eedad8d8e2",
+  "diff": "",
+  "private": [
+    {
+      "arg": [
+        8,
+        10,
+        9,
+        12
+      ],
+      "origin": "private",
+      "seed": 0,
+      "rule": "Private example 1",
+      "reference": {
+        "value": 4
+      },
+      "candidate": {
+        "value": 4
+      },
+      "reference_display": "4",
+      "candidate_display": "4",
+      "match": true
+    },
+    {
+      "arg": [
+        15,
+        20,
+        0,
+        5,
+        5
+      ],
+      "origin": "private",
+      "seed": 1,
+      "rule": "Private example 2",
+      "reference": {
+        "value": 10
+      },
+      "candidate": {
+        "raises": "ValueError"
+      },
+      "reference_display": "10",
+      "candidate_display": "raises ValueError",
+      "match": false
+    },
+    {
+      "arg": [
+        50,
+        10,
+        12,
+        12
+      ],
+      "origin": "private",
+      "seed": 2,
+      "rule": "Private example 3",
+      "reference": {
+        "value": 0
+      },
+      "candidate": {
+        "value": 0
+      },
+      "reference_display": "0",
+      "candidate_display": "0",
+      "match": true
+    },
+    {
+      "arg": [
+        0,
+        60,
+        2,
+        4
+      ],
+      "origin": "private",
+      "seed": 3,
+      "rule": "Private example 4",
+      "reference": {
+        "value": 60
+      },
+      "candidate": {
+        "value": 60
+      },
+      "reference_display": "60",
+      "candidate_display": "60",
+      "match": true
+    }
+  ],
+  "overlap": 0
+}

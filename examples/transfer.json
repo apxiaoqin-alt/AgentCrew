@@ -1,0 +1,877 @@
+{
+  "task": "clean_checkins",
+  "key": "clean_checkins",
+  "spec_title": "Event check-ins",
+  "signature": "clean_checkins(rows)",
+  "contract": "Clean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.",
+  "mode": "transfer",
+  "requested_mode": "live",
+  "backend": "recorded+llm",
+  "track": "transfer",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 14233,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "local",
+    "draft": "saved-solo",
+    "edges": "saved-crew",
+    "baseline": "saved-solo",
+    "review": "static",
+    "execution": "local",
+    "repair_1": "model",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Coder-A",
+      "stage": "repair_1",
+      "start_ms": 774,
+      "end_ms": 13860,
+      "response": true,
+      "completion_tokens": 57,
+      "prompt_tokens": 360
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "empty-list",
+      "text": "Empty input list should return an empty list",
+      "expr": "clean_checkins([])",
+      "expected_repr": "[]",
+      "raises": ""
+    },
+    {
+      "id": "whitespace-only",
+      "text": "Input with only whitespace should return an empty list",
+      "expr": "clean_checkins(['   ', '  ', '   '])",
+      "expected_repr": "[]",
+      "raises": ""
+    },
+    {
+      "id": "mixed-case-duplicates",
+      "text": "Mixed case duplicates should be deduplicated, preserving the first occurrence",
+      "expr": "clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi'])",
+      "expected_repr": "['abc', 'def', 'ghi']",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": [
+        " 123 ",
+        " 123 ",
+        " 456 "
+      ],
+      "index": null,
+      "expr": "clean_checkins([' 123 ', ' 123 ', ' 456 '])",
+      "expected_repr": "['123', '456']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": [
+        "  A ",
+        "  a ",
+        "  B ",
+        "  b "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['  A ', '  a ', '  B ', '  b '])",
+      "expected_repr": "['A', 'B']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": [
+        " 001 ",
+        " 002 ",
+        " 001 ",
+        " 002 "
+      ],
+      "index": null,
+      "expr": "clean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 '])",
+      "expected_repr": "['001', '002']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": [
+        " 123 ",
+        " 123 ",
+        " 456 "
+      ],
+      "index": null,
+      "expr": "clean_checkins([' 123 ', ' 123 ', ' 456 '])",
+      "expected_repr": "['123', '456']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": [
+        "  A ",
+        "  a ",
+        "  B ",
+        "  b "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['  A ', '  a ', '  B ', '  b '])",
+      "expected_repr": "['A', 'B']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": [
+        " 001 ",
+        " 002 ",
+        " 001 ",
+        " 002 "
+      ],
+      "index": null,
+      "expr": "clean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 '])",
+      "expected_repr": "['001', '002']",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_empty_list",
+      "arg": [],
+      "index": null,
+      "expr": "clean_checkins([])",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "coder-b:empty-list",
+      "source_finding": "Empty input list should return an empty list"
+    },
+    {
+      "name": "test_coder_b_whitespace_only",
+      "arg": [
+        "   ",
+        "  ",
+        "   "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['   ', '  ', '   '])",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "coder-b:whitespace-only",
+      "source_finding": "Input with only whitespace should return an empty list"
+    },
+    {
+      "name": "test_coder_b_mixed_case_duplicates",
+      "arg": [
+        "abc",
+        "ABC",
+        "def",
+        "Def",
+        "ghi"
+      ],
+      "index": null,
+      "expr": "clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi'])",
+      "expected_repr": "['abc', 'def', 'ghi']",
+      "raises": "",
+      "origin": "coder-b:mixed-case-duplicates",
+      "source_finding": "Mixed case duplicates should be deduplicated, preserving the first occurrence"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Pair two saved runs on one contract",
+      "detail": "Clean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.",
+      "elapsed_ms": 693,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 3,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Reuse the exact solo draft",
+      "detail": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "elapsed_ms": 693,
+      "state": "done",
+      "source": "saved-solo"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Import every independent probe from the paired run",
+      "detail": "clean_checkins([])\nclean_checkins(['   ', '  ', '   '])\nclean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi'])",
+      "elapsed_ms": 693,
+      "state": "done",
+      "source": "saved-crew"
+    },
+    {
+      "seq": 5,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Original results reproduced before transfer",
+      "detail": "clean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.",
+      "elapsed_ms": 693,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Keep every original self-check and add only B's probes",
+      "detail": "",
+      "elapsed_ms": 693,
+      "state": "running",
+      "source": "saved-solo"
+    },
+    {
+      "seq": 7,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "9 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] \ntest_coder_b_empty_list [coder-b:empty-list] Empty input list should return an empty list\ntest_coder_b_whitespace_only [coder-b:whitespace-only] Input with only whitespace should return an empty list\ntest_coder_b_mixed_case_duplicates [coder-b:mixed-case-duplicates] Mixed case duplicates should be deduplicated, preserving the first occurrence",
+      "elapsed_ms": 694,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 8,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 8/9 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... FAIL\n\nRan 9 tests\nFAILED (failures=1)",
+      "elapsed_ms": 773,
+      "state": "failed",
+      "source": "local"
+    },
+    {
+      "seq": 9,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Return only failing probes to the author",
+      "detail": "test_coder_b_mixed_case_duplicates [coder-b:mixed-case-duplicates] clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi']) expected ['abc', 'def', 'ghi'], observed ['abc', 'ABC', 'def', 'Def', 'ghi'] | Mixed case duplicates should be deduplicated, preserving the first occurrence",
+      "elapsed_ms": 773,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 10,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Send a static diagnosis to Coder-A",
+      "detail": "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.",
+      "elapsed_ms": 773,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 11,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "fix",
+      "message": "Revise the implementation",
+      "detail": "",
+      "elapsed_ms": 773,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 12,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "fix",
+      "message": "Candidate v2",
+      "detail": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "elapsed_ms": 13860,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 13,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Review candidate against the same signature",
+      "detail": "clean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations",
+      "elapsed_ms": 13861,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 14,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Rerun every frozen check",
+      "detail": "",
+      "elapsed_ms": 13861,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 15,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v2 · 9/9 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... ok\n\nRan 9 tests\nOK",
+      "elapsed_ms": 14004,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 16,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 14004,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 17,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 14233,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+      "source": "saved-solo",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 9,
+        "passed": 8,
+        "ok": false,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 456 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 456 '])",
+            "expected_repr": "['123', '456']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123', '456']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "  A ",
+              "  a ",
+              "  B ",
+              "  b "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  A ', '  a ', '  B ', '  b '])",
+            "expected_repr": "['A', 'B']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['A', 'B']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              " 001 ",
+              " 002 ",
+              " 001 ",
+              " 002 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 '])",
+            "expected_repr": "['001', '002']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['001', '002']"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 456 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 456 '])",
+            "expected_repr": "['123', '456']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123', '456']"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": [
+              "  A ",
+              "  a ",
+              "  B ",
+              "  b "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  A ', '  a ', '  B ', '  b '])",
+            "expected_repr": "['A', 'B']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['A', 'B']"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": [
+              " 001 ",
+              " 002 ",
+              " 001 ",
+              " 002 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 '])",
+            "expected_repr": "['001', '002']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['001', '002']"
+          },
+          {
+            "name": "test_coder_b_empty_list",
+            "arg": [],
+            "index": null,
+            "expr": "clean_checkins([])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "coder-b:empty-list",
+            "source_finding": "Empty input list should return an empty list",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_coder_b_whitespace_only",
+            "arg": [
+              "   ",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['   ', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "coder-b:whitespace-only",
+            "source_finding": "Input with only whitespace should return an empty list",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_coder_b_mixed_case_duplicates",
+            "arg": [
+              "abc",
+              "ABC",
+              "def",
+              "Def",
+              "ghi"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi'])",
+            "expected_repr": "['abc', 'def', 'ghi']",
+            "raises": "",
+            "origin": "coder-b:mixed-case-duplicates",
+            "source_finding": "Mixed case duplicates should be deduplicated, preserving the first occurrence",
+            "status": "fail",
+            "actual": "['abc', 'ABC', 'def', 'Def', 'ghi']"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... FAIL\n\nRan 9 tests\nFAILED (failures=1)"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations",
+        "Line 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "diff": ""
+    },
+    {
+      "code": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "sha256": "53ed3bbef58be2c8eeb271f8e30f4d68ffca9053c17a5b0c8cd351203f011bdd",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 9,
+        "passed": 9,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 456 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 456 '])",
+            "expected_repr": "['123', '456']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123', '456']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "  A ",
+              "  a ",
+              "  B ",
+              "  b "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  A ', '  a ', '  B ', '  b '])",
+            "expected_repr": "['A', 'B']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['A', 'B']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              " 001 ",
+              " 002 ",
+              " 001 ",
+              " 002 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 '])",
+            "expected_repr": "['001', '002']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['001', '002']"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": [
+              " 123 ",
+              " 123 ",
+              " 456 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 123 ', ' 123 ', ' 456 '])",
+            "expected_repr": "['123', '456']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123', '456']"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": [
+              "  A ",
+              "  a ",
+              "  B ",
+              "  b "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  A ', '  a ', '  B ', '  b '])",
+            "expected_repr": "['A', 'B']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['A', 'B']"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": [
+              " 001 ",
+              " 002 ",
+              " 001 ",
+              " 002 "
+            ],
+            "index": null,
+            "expr": "clean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 '])",
+            "expected_repr": "['001', '002']",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['001', '002']"
+          },
+          {
+            "name": "test_coder_b_empty_list",
+            "arg": [],
+            "index": null,
+            "expr": "clean_checkins([])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "coder-b:empty-list",
+            "source_finding": "Empty input list should return an empty list",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_coder_b_whitespace_only",
+            "arg": [
+              "   ",
+              "  ",
+              "   "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['   ', '  ', '   '])",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "coder-b:whitespace-only",
+            "source_finding": "Input with only whitespace should return an empty list",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_coder_b_mixed_case_duplicates",
+            "arg": [
+              "abc",
+              "ABC",
+              "def",
+              "Def",
+              "ghi"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi'])",
+            "expected_repr": "['abc', 'def', 'ghi']",
+            "raises": "",
+            "origin": "coder-b:mixed-case-duplicates",
+            "source_finding": "Mixed case duplicates should be deduplicated, preserving the first occurrence",
+            "status": "pass",
+            "actual": "['abc', 'def', 'ghi']"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... ok\n\nRan 9 tests\nOK"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations"
+      ],
+      "diff": "--- draft.py\n+++ candidate.py\n@@ -1,9 +1,9 @@\n def clean_checkins(rows):\n     seen = set()\n     result = []\n     for row in rows:\n         trimmed = row.strip()\n-        if trimmed and trimmed not in seen:\n+        if trimmed and trimmed.casefold() not in seen:\n             seen.add(trimmed.casefold())\n             result.append(trimmed)\n     return result"
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_empty_list",
+      "origin": "coder-b:empty-list",
+      "finding": "Empty input list should return an empty list",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_whitespace_only",
+      "origin": "coder-b:whitespace-only",
+      "finding": "Input with only whitespace should return an empty list",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_mixed_case_duplicates",
+      "origin": "coder-b:mixed-case-duplicates",
+      "finding": "Mixed case duplicates should be deduplicated, preserving the first occurrence",
+      "unique": true,
+      "before": "fail",
+      "after": "pass",
+      "resolved": true
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 2,
+      "ok": false,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": [
+            " X2",
+            "x2 ",
+            "X3"
+          ],
+          "index": null,
+          "expr": "clean_checkins([' X2', 'x2 ', 'X3'])",
+          "expected_repr": "['X2', 'X3']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['X2', 'X3']"
+        },
+        {
+          "name": "test_external_1",
+          "arg": [
+            "\t",
+            "001",
+            "1",
+            "  "
+          ],
+          "index": null,
+          "expr": "clean_checkins(['\\t', '001', '1', '  '])",
+          "expected_repr": "['001', '1']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['001', '1']"
+        },
+        {
+          "name": "test_external_2",
+          "arg": [
+            "Groß",
+            "GROSS",
+            "Lee"
+          ],
+          "index": null,
+          "expr": "clean_checkins(['Groß', 'GROSS', 'Lee'])",
+          "expected_repr": "['Groß', 'Lee']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "fail",
+          "actual": "['Groß', 'GROSS', 'Lee']"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... FAIL\n\nRan 3 tests\nFAILED (failures=1)"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": [
+            " X2",
+            "x2 ",
+            "X3"
+          ],
+          "index": null,
+          "expr": "clean_checkins([' X2', 'x2 ', 'X3'])",
+          "expected_repr": "['X2', 'X3']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['X2', 'X3']"
+        },
+        {
+          "name": "test_external_1",
+          "arg": [
+            "\t",
+            "001",
+            "1",
+            "  "
+          ],
+          "index": null,
+          "expr": "clean_checkins(['\\t', '001', '1', '  '])",
+          "expected_repr": "['001', '1']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['001', '1']"
+        },
+        {
+          "name": "test_external_2",
+          "arg": [
+            "Groß",
+            "GROSS",
+            "Lee"
+          ],
+          "index": null,
+          "expr": "clean_checkins(['Groß', 'GROSS', 'Lee'])",
+          "expected_repr": "['Groß', 'Lee']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['Groß', 'Lee']"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 6,
+    "total": 9,
+    "passed": 8,
+    "draft_sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+    "extra_failures": 1
+  },
+  "final_code": "def clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... ok\n\nRan 9 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 1,
+  "report_markdown": "# AgentCrew Report — Event check-ins\n\n**CROSS-CHECK · saved inputs and live repair** · PASSED\nRequested live · transfer · 1 repair(s) · 14233 ms\n\nClean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → local\ndraft → saved-solo\nedges → saved-crew\nbaseline → saved-solo\nreview → static\nexecution → local\nrepair_1 → model\nvalidation → local\n```\n\nThe draft and self-checks come from the saved solo run. Coder-B's probes come from the paired crew run. Only repairs call a model here. This follow-up is excluded from the comparison scores.\n\n## Same draft, different tests\nBaseline passed 6/6. With Coder-B, 8/9 passed. 1 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nclean_checkins([' 123 ', ' 123 ', ' 456 ']) → ['123', '456']\n```\n```text\ntest_baseline_1 [solo]\nclean_checkins(['  A ', '  a ', '  B ', '  b ']) → ['A', 'B']\n```\n```text\ntest_baseline_2 [solo]\nclean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 ']) → ['001', '002']\n```\n```text\ntest_baseline_3 [solo]\nclean_checkins([' 123 ', ' 123 ', ' 456 ']) → ['123', '456']\n```\n```text\ntest_baseline_4 [solo]\nclean_checkins(['  A ', '  a ', '  B ', '  b ']) → ['A', 'B']\n```\n```text\ntest_baseline_5 [solo]\nclean_checkins([' 001 ', ' 002 ', ' 001 ', ' 002 ']) → ['001', '002']\n```\n```text\ntest_coder_b_empty_list [coder-b:empty-list]\nclean_checkins([]) → []\nEmpty input list should return an empty list\n```\n```text\ntest_coder_b_whitespace_only [coder-b:whitespace-only]\nclean_checkins(['   ', '  ', '   ']) → []\nInput with only whitespace should return an empty list\n```\n```text\ntest_coder_b_mixed_case_duplicates [coder-b:mixed-case-duplicates]\nclean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi']) → ['abc', 'def', 'ghi']\nMixed case duplicates should be deduplicated, preserving the first occurrence\n```\n\n## Revision 1 · saved-solo · Bounded AST\nSHA-256 fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba\n```python\ndef clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in seen, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... FAIL\n\nRan 9 tests\nFAILED (failures=1)\n```\n```text\ntest_coder_b_mixed_case_duplicates [coder-b:mixed-case-duplicates] clean_checkins(['abc', 'ABC', 'def', 'Def', 'ghi']) expected ['abc', 'def', 'ghi'], observed ['abc', 'ABC', 'def', 'Def', 'ghi'] | Mixed case duplicates should be deduplicated, preserving the first occurrence\n```\n\n## Revision 2 · model · Bounded AST\nSHA-256 53ed3bbef58be2c8eeb271f8e30f4d68ffca9053c17a5b0c8cd351203f011bdd\n```python\ndef clean_checkins(rows):\n    seen = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in seen:\n            seen.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\ntest_coder_b_empty_list ... ok\ntest_coder_b_whitespace_only ... ok\ntest_coder_b_mixed_case_duplicates ... ok\n\nRan 9 tests\nOK\n```\n\n## Draft to final\n```diff\n--- draft.py\n+++ candidate.py\n@@ -1,9 +1,9 @@\n def clean_checkins(rows):\n     seen = set()\n     result = []\n     for row in rows:\n         trimmed = row.strip()\n-        if trimmed and trimmed not in seen:\n+        if trimmed and trimmed.casefold() not in seen:\n             seen.add(trimmed.casefold())\n             result.append(trimmed)\n     return result\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 2/3\n```text\npass  clean_checkins([' X2', 'x2 ', 'X3'])  expected ['X2', 'X3']  observed ['X2', 'X3']\npass  clean_checkins(['\\t', '001', '1', '  '])  expected ['001', '1']  observed ['001', '1']\nfail  clean_checkins(['Groß', 'GROSS', 'Lee'])  expected ['Groß', 'Lee']  observed ['Groß', 'GROSS', 'Lee']\n```\n\nFinal · 3/3\n```text\npass  clean_checkins([' X2', 'x2 ', 'X3'])  expected ['X2', 'X3']  observed ['X2', 'X3']\npass  clean_checkins(['\\t', '001', '1', '  '])  expected ['001', '1']  observed ['001', '1']\npass  clean_checkins(['Groß', 'GROSS', 'Lee'])  expected ['Groß', 'Lee']  observed ['Groß', 'Lee']\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 693 ms  Planner [plan] Pair two saved runs on one contract\n03. 693 ms  Coder-A [code] Reuse the exact solo draft\n04. 693 ms  Coder-B [code] Import every independent probe from the paired run\n05. 693 ms  Reviewer [review] Original results reproduced before transfer\n06. 693 ms  Tester [test] Keep every original self-check and add only B's probes\n07. 694 ms  Tester [test] 9 checks ready\n08. 773 ms  Tester [test] v1 · 8/9 passed\n09. 773 ms  Tester [test] Return only failing probes to the author\n10. 773 ms  Reviewer [review] Send a static diagnosis to Coder-A\n11. 773 ms  Coder-A [fix] Revise the implementation\n12. 13860 ms  Coder-A [fix] Candidate v2\n13. 13861 ms  Reviewer [review] Review candidate against the same signature\n14. 13861 ms  Tester [test] Rerun every frozen check\n15. 14004 ms  Tester [test] v2 · 9/9 passed\n16. 14004 ms  Merger [merge] Freeze both versions for independent checks\n17. 14233 ms  Merger [merge] All suites passed\n```\n"
+}

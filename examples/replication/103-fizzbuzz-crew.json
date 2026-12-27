@@ -1,0 +1,537 @@
+{
+  "task": "fizzbuzz",
+  "key": "fizzbuzz",
+  "spec_title": "FizzBuzz sequence",
+  "signature": "fizzbuzz(n)",
+  "contract": "Return a list of strings for 1 through n. Multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz. Zero gives []. Raise ValueError for negatives.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "crew",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 53352,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "edges": "model",
+    "review": "static",
+    "baseline": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Planner",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 15333,
+      "response": true,
+      "completion_tokens": 80,
+      "prompt_tokens": 101
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "draft",
+      "start_ms": 15336,
+      "end_ms": 43533,
+      "response": true,
+      "completion_tokens": 116,
+      "prompt_tokens": 241
+    },
+    {
+      "agent": "Coder-B",
+      "stage": "edges",
+      "start_ms": 15334,
+      "end_ms": 44092,
+      "response": true,
+      "completion_tokens": 119,
+      "prompt_tokens": 242
+    },
+    {
+      "agent": "Tester",
+      "stage": "baseline",
+      "start_ms": 44097,
+      "end_ms": 52932,
+      "response": true,
+      "completion_tokens": 35,
+      "prompt_tokens": 212
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "zero",
+      "text": "Checks if the function returns an empty list for input 0",
+      "expr": "fizzbuzz(0)",
+      "expected_repr": "[]",
+      "raises": ""
+    },
+    {
+      "id": "negative",
+      "text": "Checks if the function raises a ValueError for negative input",
+      "expr": "fizzbuzz(-1)",
+      "expected_repr": "",
+      "raises": "ValueError"
+    },
+    {
+      "id": "large_number",
+      "text": "Checks if the function handles large numbers correctly",
+      "expr": "fizzbuzz(100)",
+      "expected_repr": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz', '16', '17', 'Fizz', '19', 'Buzz', 'Fizz', '22', '23', 'Fizz', 'Buzz', '26', 'Fizz', '28', '29', 'FizzBuzz', '31', '32', 'Fizz', '34', 'Buzz', 'Fizz', '37', '38', 'Fizz', 'Buzz', '41', 'Fizz', '43', '44', 'FizzBuzz', '46', '47', 'Fizz', '49', 'Buzz', 'Fizz', '52', '53', 'Fizz', 'Buzz', '56', 'Fizz', '58', '59', 'FizzBuzz', '61', '62', 'Fizz', '64', 'Buzz', 'Fizz', '67', '68', 'Fizz', 'Buzz', '71', 'Fizz', '73', '74', 'FizzBuzz', '76', '77', 'Fizz', '79', 'Buzz', 'Fizz', '82', '83', 'Fizz', 'Buzz', '86', 'Fizz', '88', '89', 'FizzBuzz', '91', '92', 'Fizz', '94', 'Buzz', 'Fizz', '97', '98', 'Fizz', 'Buzz']",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": 0,
+      "index": null,
+      "expr": "fizzbuzz(0)",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 3,
+      "index": null,
+      "expr": "fizzbuzz(3)",
+      "expected_repr": "['1', '2', 'Fizz']",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": 5,
+      "index": null,
+      "expr": "fizzbuzz(5)",
+      "expected_repr": "['1', '2', 'Fizz', '4', 'Buzz']",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_zero",
+      "arg": 0,
+      "index": null,
+      "expr": "fizzbuzz(0)",
+      "expected_repr": "[]",
+      "raises": "",
+      "origin": "coder-b:zero",
+      "source_finding": "Checks if the function returns an empty list for input 0"
+    },
+    {
+      "name": "test_coder_b_negative",
+      "arg": -1,
+      "index": null,
+      "expr": "fizzbuzz(-1)",
+      "expected_repr": "",
+      "raises": "ValueError",
+      "origin": "coder-b:negative",
+      "source_finding": "Checks if the function raises a ValueError for negative input"
+    },
+    {
+      "name": "test_coder_b_large_number",
+      "arg": 100,
+      "index": null,
+      "expr": "fizzbuzz(100)",
+      "expected_repr": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz', '16', '17', 'Fizz', '19', 'Buzz', 'Fizz', '22', '23', 'Fizz', 'Buzz', '26', 'Fizz', '28', '29', 'FizzBuzz', '31', '32', 'Fizz', '34', 'Buzz', 'Fizz', '37', '38', 'Fizz', 'Buzz', '41', 'Fizz', '43', '44', 'FizzBuzz', '46', '47', 'Fizz', '49', 'Buzz', 'Fizz', '52', '53', 'Fizz', 'Buzz', '56', 'Fizz', '58', '59', 'FizzBuzz', '61', '62', 'Fizz', '64', 'Buzz', 'Fizz', '67', '68', 'Fizz', 'Buzz', '71', 'Fizz', '73', '74', 'FizzBuzz', '76', '77', 'Fizz', '79', 'Buzz', 'Fizz', '82', '83', 'Fizz', 'Buzz', '86', 'Fizz', '88', '89', 'FizzBuzz', '91', '92', 'Fizz', '94', 'Buzz', 'Fizz', '97', '98', 'Fizz', 'Buzz']",
+      "raises": "",
+      "origin": "coder-b:large_number",
+      "source_finding": "Checks if the function handles large numbers correctly"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Freeze fizzbuzz(n)",
+      "detail": "Return a list of strings for 1 through n. Multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz. Zero gives []. Raise ValueError for negatives.",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Contract shared with both coders",
+      "detail": "**Coder-A:** Implement the `fizzbuzz(n)` function according to the specifications. Ensure it handles multiples of 3 and 5 correctly and raises a `ValueError` for negative inputs. **Coder-B:** Independently verify the correctness of Coder-A's implementation by testing various cases, including edge cases like 0, multiples of 3 and 5, and negative numbers.",
+      "elapsed_ms": 15333,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Prepare the first revision",
+      "detail": "",
+      "elapsed_ms": 15334,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 5,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Find independent edge cases",
+      "detail": "",
+      "elapsed_ms": 15334,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 6,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Draft ready · fizzbuzz",
+      "detail": "def fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n",
+      "elapsed_ms": 43533,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 7,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "3 proposed edge cases",
+      "detail": "zero · Checks if the function returns an empty list for input 0  fizzbuzz(0)\nnegative · Checks if the function raises a ValueError for negative input  fizzbuzz(-1)\nlarge_number · Checks if the function handles large numbers correctly  fizzbuzz(100)",
+      "elapsed_ms": 44093,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 8,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Check the signature and each probe",
+      "detail": "",
+      "elapsed_ms": 44094,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Signature checked · 3 verified probes",
+      "detail": "fizzbuzz has no docstring\nfizzbuzz has no return type annotation\nfizzbuzz parameters lack type annotations\nzero → fizzbuzz(0) checked against fizzbuzz\nnegative → fizzbuzz(-1) checked against fizzbuzz\nlarge_number → fizzbuzz(100) checked against fizzbuzz",
+      "elapsed_ms": 44097,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Build the baseline and freeze the suite",
+      "detail": "",
+      "elapsed_ms": 44097,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [tester-baseline] \ntest_baseline_1 [tester-baseline] \ntest_baseline_2 [tester-baseline] \ntest_coder_b_zero [coder-b:zero] Checks if the function returns an empty list for input 0\ntest_coder_b_negative [coder-b:negative] Checks if the function raises a ValueError for negative input\ntest_coder_b_large_number [coder-b:large_number] Checks if the function handles large numbers correctly",
+      "elapsed_ms": 52933,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_zero ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_large_number ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 53107,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 13,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 53107,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 53352,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n",
+      "sha256": "ae8e0faa48f82bea1307a90d9bdac972890b467550a40fc63a9efceacd67191a",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": 0,
+            "index": null,
+            "expr": "fizzbuzz(0)",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 3,
+            "index": null,
+            "expr": "fizzbuzz(3)",
+            "expected_repr": "['1', '2', 'Fizz']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['1', '2', 'Fizz']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": 5,
+            "index": null,
+            "expr": "fizzbuzz(5)",
+            "expected_repr": "['1', '2', 'Fizz', '4', 'Buzz']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['1', '2', 'Fizz', '4', 'Buzz']"
+          },
+          {
+            "name": "test_coder_b_zero",
+            "arg": 0,
+            "index": null,
+            "expr": "fizzbuzz(0)",
+            "expected_repr": "[]",
+            "raises": "",
+            "origin": "coder-b:zero",
+            "source_finding": "Checks if the function returns an empty list for input 0",
+            "status": "pass",
+            "actual": "[]"
+          },
+          {
+            "name": "test_coder_b_negative",
+            "arg": -1,
+            "index": null,
+            "expr": "fizzbuzz(-1)",
+            "expected_repr": "",
+            "raises": "ValueError",
+            "origin": "coder-b:negative",
+            "source_finding": "Checks if the function raises a ValueError for negative input",
+            "status": "pass",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_coder_b_large_number",
+            "arg": 100,
+            "index": null,
+            "expr": "fizzbuzz(100)",
+            "expected_repr": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz', '16', '17', 'Fizz', '19', 'Buzz', 'Fizz', '22', '23', 'Fizz', 'Buzz', '26', 'Fizz', '28', '29', 'FizzBuzz', '31', '32', 'Fizz', '34', 'Buzz', 'Fizz', '37', '38', 'Fizz', 'Buzz', '41', 'Fizz', '43', '44', 'FizzBuzz', '46', '47', 'Fizz', '49', 'Buzz', 'Fizz', '52', '53', 'Fizz', 'Buzz', '56', 'Fizz', '58', '59', 'FizzBuzz', '61', '62', 'Fizz', '64', 'Buzz', 'Fizz', '67', '68', 'Fizz', 'Buzz', '71', 'Fizz', '73', '74', 'FizzBuzz', '76', '77', 'Fizz', '79', 'Buzz', 'Fizz', '82', '83', 'Fizz', 'Buzz', '86', 'Fizz', '88', '89', 'FizzBuzz', '91', '92', 'Fizz', '94', 'Buzz', 'Fizz', '97', '98', 'Fizz', 'Buzz']",
+            "raises": "",
+            "origin": "coder-b:large_number",
+            "source_finding": "Checks if the function handles large numbers correctly",
+            "status": "pass",
+            "actual": "['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz', '16', '17', 'Fizz', '19', 'Buzz', 'Fizz', '22', '23', 'Fizz', 'Buzz', '26', 'Fizz', '28', '29', 'FizzBuzz', '31', '32', 'Fizz', '34', 'Buzz', 'Fizz', '37', '38', 'Fizz', 'Buzz', '41', 'Fizz', '43', '44', 'FizzBuzz', "
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_zero ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_large_number ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "fizzbuzz has no docstring",
+        "fizzbuzz has no return type annotation",
+        "fizzbuzz parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_zero",
+      "origin": "coder-b:zero",
+      "finding": "Checks if the function returns an empty list for input 0",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_negative",
+      "origin": "coder-b:negative",
+      "finding": "Checks if the function raises a ValueError for negative input",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_large_number",
+      "origin": "coder-b:large_number",
+      "finding": "Checks if the function handles large numbers correctly",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": 30,
+          "index": 29,
+          "expr": "fizzbuzz(30)[29]",
+          "expected_repr": "'FizzBuzz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'FizzBuzz'"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 16,
+          "index": 15,
+          "expr": "fizzbuzz(16)[15]",
+          "expected_repr": "'16'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'16'"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 9,
+          "index": 8,
+          "expr": "fizzbuzz(9)[8]",
+          "expected_repr": "'Fizz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'Fizz'"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": 30,
+          "index": 29,
+          "expr": "fizzbuzz(30)[29]",
+          "expected_repr": "'FizzBuzz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'FizzBuzz'"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 16,
+          "index": 15,
+          "expr": "fizzbuzz(16)[15]",
+          "expected_repr": "'16'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'16'"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 9,
+          "index": 8,
+          "expr": "fizzbuzz(9)[8]",
+          "expected_repr": "'Fizz'",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "'Fizz'"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 3,
+    "baseline_passed": 3,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "ae8e0faa48f82bea1307a90d9bdac972890b467550a40fc63a9efceacd67191a",
+    "extra_failures": 0
+  },
+  "final_code": "def fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_zero ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_large_number ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — FizzBuzz sequence\n\n**LIVE MODE** · PASSED\nRequested live · crew · 0 repair(s) · 53352 ms\n\nReturn a list of strings for 1 through n. Multiples of 3 are Fizz, of 5 Buzz, of both FizzBuzz. Zero gives []. Raise ValueError for negatives.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nedges → model\nreview → static\nbaseline → model\nexecution → local\nvalidation → local\n```\n\n## Same draft, different tests\nBaseline passed 3/3. With Coder-B, 6/6 passed. 0 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [tester-baseline]\nfizzbuzz(0) → []\n```\n```text\ntest_baseline_1 [tester-baseline]\nfizzbuzz(3) → ['1', '2', 'Fizz']\n```\n```text\ntest_baseline_2 [tester-baseline]\nfizzbuzz(5) → ['1', '2', 'Fizz', '4', 'Buzz']\n```\n```text\ntest_coder_b_zero [coder-b:zero]\nfizzbuzz(0) → []\nChecks if the function returns an empty list for input 0\n```\n```text\ntest_coder_b_negative [coder-b:negative]\nfizzbuzz(-1) → raises ValueError\nChecks if the function raises a ValueError for negative input\n```\n```text\ntest_coder_b_large_number [coder-b:large_number]\nfizzbuzz(100) → ['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz', '16', '17', 'Fizz', '19', 'Buzz', 'Fizz', '22', '23', 'Fizz', 'Buzz', '26', 'Fizz', '28', '29', 'FizzBuzz', '31', '32', 'Fizz', '34', 'Buzz', 'Fizz', '37', '38', 'Fizz', 'Buzz', '41', 'Fizz', '43', '44', 'FizzBuzz', '46', '47', 'Fizz', '49', 'Buzz', 'Fizz', '52', '53', 'Fizz', 'Buzz', '56', 'Fizz', '58', '59', 'FizzBuzz', '61', '62', 'Fizz', '64', 'Buzz', 'Fizz', '67', '68', 'Fizz', 'Buzz', '71', 'Fizz', '73', '74', 'FizzBuzz', '76', '77', 'Fizz', '79', 'Buzz', 'Fizz', '82', '83', 'Fizz', 'Buzz', '86', 'Fizz', '88', '89', 'FizzBuzz', '91', '92', 'Fizz', '94', 'Buzz', 'Fizz', '97', '98', 'Fizz', 'Buzz']\nChecks if the function handles large numbers correctly\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 ae8e0faa48f82bea1307a90d9bdac972890b467550a40fc63a9efceacd67191a\n```python\ndef fizzbuzz(n):\n    if n < 0:\n        raise ValueError(\"Input must be a non-negative integer\")\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n```\n```text\nfizzbuzz has no docstring\nfizzbuzz has no return type annotation\nfizzbuzz parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_zero ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_large_number ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  fizzbuzz(30)[29]  expected 'FizzBuzz'  observed 'FizzBuzz'\npass  fizzbuzz(16)[15]  expected '16'  observed '16'\npass  fizzbuzz(9)[8]  expected 'Fizz'  observed 'Fizz'\n```\n\nFinal · 3/3\n```text\npass  fizzbuzz(30)[29]  expected 'FizzBuzz'  observed 'FizzBuzz'\npass  fizzbuzz(16)[15]  expected '16'  observed '16'\npass  fizzbuzz(9)[8]  expected 'Fizz'  observed 'Fizz'\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Planner [plan] Freeze fizzbuzz(n)\n03. 15333 ms  Planner [plan] Contract shared with both coders\n04. 15334 ms  Coder-A [code] Prepare the first revision\n05. 15334 ms  Coder-B [code] Find independent edge cases\n06. 43533 ms  Coder-A [code] Draft ready · fizzbuzz\n07. 44093 ms  Coder-B [code] 3 proposed edge cases\n08. 44094 ms  Reviewer [review] Check the signature and each probe\n09. 44097 ms  Reviewer [review] Signature checked · 3 verified probes\n10. 44097 ms  Tester [test] Build the baseline and freeze the suite\n11. 52933 ms  Tester [test] 6 checks ready\n12. 53107 ms  Tester [test] v1 · 6/6 passed\n13. 53107 ms  Merger [merge] Freeze both versions for independent checks\n14. 53352 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 34
+}

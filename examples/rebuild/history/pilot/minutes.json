@@ -1,0 +1,40 @@
+{
+  "failed": "Use a list comprehension for this expression.",
+  "request": {
+    "name": "booked_minutes",
+    "kind": "numbers",
+    "brief": "A room calendar uses a flat list of minute marks from 0 to 60, as consecutive start and end pairs, in any order. Count the number of distinct whole minutes booked. Include start and exclude end. Count overlapping time only once. Ignore an unmatched final mark, reversed pairs and empty intervals.",
+    "reference": "def booked_minutes(times):\n    booked = set()\n    for i in range(0, len(times) - 1, 2):\n        for minute in range(times[i], times[i + 1]):\n            booked.add(minute)\n    return len(booked)\n",
+    "examples": [
+      [
+        8,
+        10,
+        9,
+        12
+      ],
+      [
+        15,
+        20,
+        0,
+        5,
+        5
+      ],
+      [
+        50,
+        10,
+        12,
+        12
+      ],
+      [
+        0,
+        60,
+        2,
+        4
+      ]
+    ]
+  },
+  "initial_replies": [
+    "{\n  \"cases\": [\n    {\n      \"id\": \"case1\",\n      \"finding\": \"Overlapping intervals not handled correctly\",\n      \"input\": [0, 10, 5, 15, 10, 20]\n    },\n    {\n      \"id\": \"case2\",\n      \"finding\": \"Unmatched final mark not ignored\",\n      \"input\": [0, 10, 10, 20, 20, 30, 30]\n    },\n    {\n      \"id\": \"case3\",\n      \"finding\": \"Reversed pairs not handled correctly\",\n      \"input\": [10, 5, 20, 15]\n    }\n  ]\n}",
+    "```python\ndef booked_minutes(value):\n    if not isinstance(value, list) or len(value) % 2 != 0:\n        raise ValueError(\"Input must be a list of even length\")\n    if not all(isinstance(x, int) and -10000 <= x <= 10000 for x in value):\n        raise ValueError(\"All elements in the list must be integers between -10000 and 10000\")\n    calendar = set()\n    for i in range(0, len(value), 2):\n        start, end = value[i], value[i + 1]\n        if start >= end or start < 0 or end > 60:\n            continue\n        for minute in range(start, end):\n            calendar.add(minute)\n    return len(calendar)\n```"
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "task": "word_count",
+  "key": "word_count",
+  "spec_title": "Word counter",
+  "signature": "word_count(text)",
+  "contract": "Map lowercased words to counts. Split on whitespace, ignore empty fields and retain punctuation. Return a plain dict.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "crew",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 43511,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "edges": "model",
+    "review": "static",
+    "baseline": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Planner",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 12549,
+      "response": true,
+      "completion_tokens": 80,
+      "prompt_tokens": 85
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "draft",
+      "start_ms": 12552,
+      "end_ms": 29025,
+      "response": true,
+      "completion_tokens": 70,
+      "prompt_tokens": 225
+    },
+    {
+      "agent": "Coder-B",
+      "stage": "edges",
+      "start_ms": 12550,
+      "end_ms": 35197,
+      "response": true,
+      "completion_tokens": 113,
+      "prompt_tokens": 216
+    },
+    {
+      "agent": "Tester",
+      "stage": "baseline",
+      "start_ms": 35198,
+      "end_ms": 43178,
+      "response": true,
+      "completion_tokens": 45,
+      "prompt_tokens": 186
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "punctuation",
+      "text": "The function should retain punctuation with words.",
+      "expr": "word_count('Hello, world!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": ""
+    },
+    {
+      "id": "mixed-case",
+      "text": "The function should handle mixed case words correctly.",
+      "expr": "word_count('Hello, World!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": ""
+    },
+    {
+      "id": "empty-string",
+      "text": "The function should handle empty strings gracefully.",
+      "expr": "word_count('')",
+      "expected_repr": "{}",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": "Hello, world!",
+      "index": null,
+      "expr": "word_count('Hello, world!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": "This is a test. This is only a test.",
+      "index": null,
+      "expr": "word_count('This is a test. This is only a test.')",
+      "expected_repr": "{'this': 2, 'is': 2, 'a': 2, 'test.': 2, 'only': 1}",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": "",
+      "index": null,
+      "expr": "word_count('')",
+      "expected_repr": "{}",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_punctuation",
+      "arg": "Hello, world!",
+      "index": null,
+      "expr": "word_count('Hello, world!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": "",
+      "origin": "coder-b:punctuation",
+      "source_finding": "The function should retain punctuation with words."
+    },
+    {
+      "name": "test_coder_b_mixed_case",
+      "arg": "Hello, World!",
+      "index": null,
+      "expr": "word_count('Hello, World!')",
+      "expected_repr": "{'hello,': 1, 'world!': 1}",
+      "raises": "",
+      "origin": "coder-b:mixed-case",
+      "source_finding": "The function should handle mixed case words correctly."
+    },
+    {
+      "name": "test_coder_b_empty_string",
+      "arg": "",
+      "index": null,
+      "expr": "word_count('')",
+      "expected_repr": "{}",
+      "raises": "",
+      "origin": "coder-b:empty-string",
+      "source_finding": "The function should handle empty strings gracefully."
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Freeze word_count(text)",
+      "detail": "Map lowercased words to counts. Split on whitespace, ignore empty fields and retain punctuation. Return a plain dict.",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Contract shared with both coders",
+      "detail": "**Coder-A:** Implement the `word_count(text)` function to map lowercased words to their counts, splitting on whitespace, ignoring empty fields, and retaining punctuation. Return a plain dictionary. **Coder-B:** Independently verify the correctness of Coder-A's implementation by testing with various inputs, including sentences with punctuation, mixed case, and empty strings. Ensure the function handles edge cases appropriately.",
+      "elapsed_ms": 12549,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Prepare the first revision",
+      "detail": "",
+      "elapsed_ms": 12550,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 5,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Find independent edge cases",
+      "detail": "",
+      "elapsed_ms": 12550,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 6,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Draft ready · word_count",
+      "detail": "def word_count(text):\n    words = text.split()\n    word_counts = {}\n    for word in words:\n        if word:\n            word = word.lower()\n            if word in word_counts:\n                word_counts[word] += 1\n            else:\n                word_counts[word] = 1\n    return word_counts\n",
+      "elapsed_ms": 29025,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 7,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "3 proposed edge cases",
+      "detail": "punctuation · The function should retain punctuation with words.  word_count('Hello, world!')\nmixed-case · The function should handle mixed case words correctly.  word_count('Hello, World!')\nempty-string · The function should handle empty strings gracefully.  word_count('')",
+      "elapsed_ms": 35197,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 8,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Check the signature and each probe",
+      "detail": "",
+      "elapsed_ms": 35197,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Signature checked · 3 verified probes",
+      "detail": "word_count has no docstring\nword_count has no return type annotation\nword_count parameters lack type annotations\npunctuation → word_count('Hello, world!') checked against word_count\nmixed-case → word_count('Hello, World!') checked against word_count\nempty-string → word_count('') checked against word_count",
+      "elapsed_ms": 35198,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Build the baseline and freeze the suite",
+      "detail": "",
+      "elapsed_ms": 35198,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [tester-baseline] \ntest_baseline_1 [tester-baseline] \ntest_baseline_2 [tester-baseline] \ntest_coder_b_punctuation [coder-b:punctuation] The function should retain punctuation with words.\ntest_coder_b_mixed_case [coder-b:mixed-case] The function should handle mixed case words correctly.\ntest_coder_b_empty_string [coder-b:empty-string] The function should handle empty strings gracefully.",
+      "elapsed_ms": 43178,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_punctuation ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_string ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 43310,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 13,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 43310,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 43511,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def word_count(text):\n    words = text.split()\n    word_counts = {}\n    for word in words:\n        if word:\n            word = word.lower()\n            if word in word_counts:\n                word_counts[word] += 1\n            else:\n                word_counts[word] = 1\n    return word_counts\n",
+      "sha256": "6a119a257bfbc0ad747b2bc61257ce19986981975bed92b143ec1995cd6f6cb3",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": "Hello, world!",
+            "index": null,
+            "expr": "word_count('Hello, world!')",
+            "expected_repr": "{'hello,': 1, 'world!': 1}",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'hello,': 1, 'world!': 1}"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": "This is a test. This is only a test.",
+            "index": null,
+            "expr": "word_count('This is a test. This is only a test.')",
+            "expected_repr": "{'this': 2, 'is': 2, 'a': 2, 'test.': 2, 'only': 1}",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{'this': 2, 'is': 2, 'a': 2, 'test.': 2, 'only': 1}"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": "",
+            "index": null,
+            "expr": "word_count('')",
+            "expected_repr": "{}",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "{}"
+          },
+          {
+            "name": "test_coder_b_punctuation",
+            "arg": "Hello, world!",
+            "index": null,
+            "expr": "word_count('Hello, world!')",
+            "expected_repr": "{'hello,': 1, 'world!': 1}",
+            "raises": "",
+            "origin": "coder-b:punctuation",
+            "source_finding": "The function should retain punctuation with words.",
+            "status": "pass",
+            "actual": "{'hello,': 1, 'world!': 1}"
+          },
+          {
+            "name": "test_coder_b_mixed_case",
+            "arg": "Hello, World!",
+            "index": null,
+            "expr": "word_count('Hello, World!')",
+            "expected_repr": "{'hello,': 1, 'world!': 1}",
+            "raises": "",
+            "origin": "coder-b:mixed-case",
+            "source_finding": "The function should handle mixed case words correctly.",
+            "status": "pass",
+            "actual": "{'hello,': 1, 'world!': 1}"
+          },
+          {
+            "name": "test_coder_b_empty_string",
+            "arg": "",
+            "index": null,
+            "expr": "word_count('')",
+            "expected_repr": "{}",
+            "raises": "",
+            "origin": "coder-b:empty-string",
+            "source_finding": "The function should handle empty strings gracefully.",
+            "status": "pass",
+            "actual": "{}"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_punctuation ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_string ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "word_count has no docstring",
+        "word_count has no return type annotation",
+        "word_count parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_punctuation",
+      "origin": "coder-b:punctuation",
+      "finding": "The function should retain punctuation with words.",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_mixed_case",
+      "origin": "coder-b:mixed-case",
+      "finding": "The function should handle mixed case words correctly.",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_empty_string",
+      "origin": "coder-b:empty-string",
+      "finding": "The function should handle empty strings gracefully.",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": "  Lab  lab   ",
+          "index": null,
+          "expr": "word_count('  Lab  lab   ')",
+          "expected_repr": "{'lab': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'lab': 2}"
+        },
+        {
+          "name": "test_external_1",
+          "arg": "x\ty",
+          "index": null,
+          "expr": "word_count('x\\ty')",
+          "expected_repr": "{'x': 1, 'y': 1}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 1}"
+        },
+        {
+          "name": "test_external_2",
+          "arg": "X y Y",
+          "index": null,
+          "expr": "word_count('X y Y')",
+          "expected_repr": "{'x': 1, 'y': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 2}"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": "  Lab  lab   ",
+          "index": null,
+          "expr": "word_count('  Lab  lab   ')",
+          "expected_repr": "{'lab': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'lab': 2}"
+        },
+        {
+          "name": "test_external_1",
+          "arg": "x\ty",
+          "index": null,
+          "expr": "word_count('x\\ty')",
+          "expected_repr": "{'x': 1, 'y': 1}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 1}"
+        },
+        {
+          "name": "test_external_2",
+          "arg": "X y Y",
+          "index": null,
+          "expr": "word_count('X y Y')",
+          "expected_repr": "{'x': 1, 'y': 2}",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "{'x': 1, 'y': 2}"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 3,
+    "baseline_passed": 3,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "6a119a257bfbc0ad747b2bc61257ce19986981975bed92b143ec1995cd6f6cb3",
+    "extra_failures": 0
+  },
+  "final_code": "def word_count(text):\n    words = text.split()\n    word_counts = {}\n    for word in words:\n        if word:\n            word = word.lower()\n            if word in word_counts:\n                word_counts[word] += 1\n            else:\n                word_counts[word] = 1\n    return word_counts\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_punctuation ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_string ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Word counter\n\n**LIVE MODE** · PASSED\nRequested live · crew · 0 repair(s) · 43511 ms\n\nMap lowercased words to counts. Split on whitespace, ignore empty fields and retain punctuation. Return a plain dict.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nedges → model\nreview → static\nbaseline → model\nexecution → local\nvalidation → local\n```\n\n## Same draft, different tests\nBaseline passed 3/3. With Coder-B, 6/6 passed. 0 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [tester-baseline]\nword_count('Hello, world!') → {'hello,': 1, 'world!': 1}\n```\n```text\ntest_baseline_1 [tester-baseline]\nword_count('This is a test. This is only a test.') → {'this': 2, 'is': 2, 'a': 2, 'test.': 2, 'only': 1}\n```\n```text\ntest_baseline_2 [tester-baseline]\nword_count('') → {}\n```\n```text\ntest_coder_b_punctuation [coder-b:punctuation]\nword_count('Hello, world!') → {'hello,': 1, 'world!': 1}\nThe function should retain punctuation with words.\n```\n```text\ntest_coder_b_mixed_case [coder-b:mixed-case]\nword_count('Hello, World!') → {'hello,': 1, 'world!': 1}\nThe function should handle mixed case words correctly.\n```\n```text\ntest_coder_b_empty_string [coder-b:empty-string]\nword_count('') → {}\nThe function should handle empty strings gracefully.\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 6a119a257bfbc0ad747b2bc61257ce19986981975bed92b143ec1995cd6f6cb3\n```python\ndef word_count(text):\n    words = text.split()\n    word_counts = {}\n    for word in words:\n        if word:\n            word = word.lower()\n            if word in word_counts:\n                word_counts[word] += 1\n            else:\n                word_counts[word] = 1\n    return word_counts\n```\n```text\nword_count has no docstring\nword_count has no return type annotation\nword_count parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_punctuation ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_string ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  word_count('  Lab  lab   ')  expected {'lab': 2}  observed {'lab': 2}\npass  word_count('x\\ty')  expected {'x': 1, 'y': 1}  observed {'x': 1, 'y': 1}\npass  word_count('X y Y')  expected {'x': 1, 'y': 2}  observed {'x': 1, 'y': 2}\n```\n\nFinal · 3/3\n```text\npass  word_count('  Lab  lab   ')  expected {'lab': 2}  observed {'lab': 2}\npass  word_count('x\\ty')  expected {'x': 1, 'y': 1}  observed {'x': 1, 'y': 1}\npass  word_count('X y Y')  expected {'x': 1, 'y': 2}  observed {'x': 1, 'y': 2}\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Planner [plan] Freeze word_count(text)\n03. 12549 ms  Planner [plan] Contract shared with both coders\n04. 12550 ms  Coder-A [code] Prepare the first revision\n05. 12550 ms  Coder-B [code] Find independent edge cases\n06. 29025 ms  Coder-A [code] Draft ready · word_count\n07. 35197 ms  Coder-B [code] 3 proposed edge cases\n08. 35197 ms  Reviewer [review] Check the signature and each probe\n09. 35198 ms  Reviewer [review] Signature checked · 3 verified probes\n10. 35198 ms  Tester [test] Build the baseline and freeze the suite\n11. 43178 ms  Tester [test] 6 checks ready\n12. 43310 ms  Tester [test] v1 · 6/6 passed\n13. 43310 ms  Merger [merge] Freeze both versions for independent checks\n14. 43511 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 17,
+  "sequence": 14
+}

@@ -1,0 +1,836 @@
+{
+  "task": "clean_checkins",
+  "key": "clean_checkins",
+  "spec_title": "Event check-ins",
+  "signature": "clean_checkins(rows)",
+  "contract": "Clean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "crew",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 86687,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "edges": "model",
+    "review": "static",
+    "baseline": "model",
+    "execution": "local",
+    "repair_1": "model",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Planner",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 13808,
+      "response": true,
+      "completion_tokens": 88,
+      "prompt_tokens": 101
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "draft",
+      "start_ms": 13811,
+      "end_ms": 29926,
+      "response": true,
+      "completion_tokens": 59,
+      "prompt_tokens": 249
+    },
+    {
+      "agent": "Coder-B",
+      "stage": "edges",
+      "start_ms": 13811,
+      "end_ms": 46057,
+      "response": true,
+      "completion_tokens": 167,
+      "prompt_tokens": 251
+    },
+    {
+      "agent": "Tester",
+      "stage": "baseline",
+      "start_ms": 46059,
+      "end_ms": 70336,
+      "response": true,
+      "completion_tokens": 125,
+      "prompt_tokens": 221
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "repair_1",
+      "start_ms": 70506,
+      "end_ms": 86297,
+      "response": true,
+      "completion_tokens": 57,
+      "prompt_tokens": 402
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "leading_zeros",
+      "text": "Leading zeros should not be dropped",
+      "expr": "clean_checkins(['  00123', '00456', '  00789'])",
+      "expected_repr": "['00123', '00456', '00789']",
+      "raises": ""
+    },
+    {
+      "id": "mixed_case",
+      "text": "Casefolding should be applied but order should be preserved",
+      "expr": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+      "expected_repr": "['ABC', 'def']",
+      "raises": ""
+    },
+    {
+      "id": "empty_and_blank",
+      "text": "Blanks and empty strings should be discarded",
+      "expr": "clean_checkins(['', '  ', '123', '  456  ', ''])",
+      "expected_repr": "['123', '456']",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": [
+        "  123  ",
+        "  123  ",
+        "  456  ",
+        "  789  "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['  123  ', '  123  ', '  456  ', '  789  '])",
+      "expected_repr": "['123', '456', '789']",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": [
+        "  ABC  ",
+        "  abc  ",
+        "  def  ",
+        "  DEF  "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+      "expected_repr": "['ABC', 'def']",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": [
+        "  001  ",
+        "  002  ",
+        "  003  ",
+        "  001  "
+      ],
+      "index": null,
+      "expr": "clean_checkins(['  001  ', '  002  ', '  003  ', '  001  '])",
+      "expected_repr": "['001', '002', '003']",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_leading_zeros",
+      "arg": [
+        "  00123",
+        "00456",
+        "  00789"
+      ],
+      "index": null,
+      "expr": "clean_checkins(['  00123', '00456', '  00789'])",
+      "expected_repr": "['00123', '00456', '00789']",
+      "raises": "",
+      "origin": "coder-b:leading_zeros",
+      "source_finding": "Leading zeros should not be dropped"
+    },
+    {
+      "name": "test_coder_b_mixed_case",
+      "arg": [
+        "ABC",
+        "abc",
+        "AbC",
+        "def",
+        "Def"
+      ],
+      "index": null,
+      "expr": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+      "expected_repr": "['ABC', 'def']",
+      "raises": "",
+      "origin": "coder-b:mixed_case",
+      "source_finding": "Casefolding should be applied but order should be preserved"
+    },
+    {
+      "name": "test_coder_b_empty_and_blank",
+      "arg": [
+        "",
+        "  ",
+        "123",
+        "  456  ",
+        ""
+      ],
+      "index": null,
+      "expr": "clean_checkins(['', '  ', '123', '  456  ', ''])",
+      "expected_repr": "['123', '456']",
+      "raises": "",
+      "origin": "coder-b:empty_and_blank",
+      "source_finding": "Blanks and empty strings should be discarded"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Freeze clean_checkins(rows)",
+      "detail": "Clean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Contract shared with both coders",
+      "detail": "**Coder-A:** Implement the `clean_checkins` function following the provided contract. Ensure to handle whitespace, blanks, and casefolding correctly while preserving the first occurrence and order. **Coder-B:** Independently verify the correctness of the `clean_checkins` function by testing it with various scenarios, including edge cases like leading zeros and mixed case inputs. Confirm that the function adheres to the contract and produces the expected output.",
+      "elapsed_ms": 13808,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Prepare the first revision",
+      "detail": "",
+      "elapsed_ms": 13810,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 5,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Find independent edge cases",
+      "detail": "",
+      "elapsed_ms": 13810,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 6,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Draft ready · clean_checkins",
+      "detail": "def clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "elapsed_ms": 29926,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 7,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "3 proposed edge cases",
+      "detail": "leading_zeros · Leading zeros should not be dropped  clean_checkins(['  00123', '00456', '  00789'])\nmixed_case · Casefolding should be applied but order should be preserved  clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])\nempty_and_blank · Blanks and empty strings should be discarded  clean_checkins(['', '  ', '123', '  456  ', ''])",
+      "elapsed_ms": 46057,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 8,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Check the signature and each probe",
+      "detail": "",
+      "elapsed_ms": 46058,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Signature checked · 3 verified probes",
+      "detail": "clean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in cleaned, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.\nleading_zeros → clean_checkins(['  00123', '00456', '  00789']) checked against clean_checkins\nmixed_case → clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def']) checked against clean_checkins\nempty_and_blank → clean_checkins(['', '  ', '123', '  456  ', '']) checked against clean_checkins",
+      "elapsed_ms": 46059,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Build the baseline and freeze the suite",
+      "detail": "",
+      "elapsed_ms": 46059,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [tester-baseline] \ntest_baseline_1 [tester-baseline] \ntest_baseline_2 [tester-baseline] \ntest_coder_b_leading_zeros [coder-b:leading_zeros] Leading zeros should not be dropped\ntest_coder_b_mixed_case [coder-b:mixed_case] Casefolding should be applied but order should be preserved\ntest_coder_b_empty_and_blank [coder-b:empty_and_blank] Blanks and empty strings should be discarded",
+      "elapsed_ms": 70337,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 4/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... FAIL\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nFAILED (failures=2)",
+      "elapsed_ms": 70505,
+      "state": "failed",
+      "source": "local"
+    },
+    {
+      "seq": 13,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Return only failing probes to the author",
+      "detail": "test_baseline_1 [tester-baseline] clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  ']) expected ['ABC', 'def'], observed ['ABC', 'def', 'DEF']\ntest_coder_b_mixed_case [coder-b:mixed_case] clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def']) expected ['ABC', 'def'], observed ['ABC', 'AbC', 'def', 'Def'] | Casefolding should be applied but order should be preserved",
+      "elapsed_ms": 70505,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Send a static diagnosis to Coder-A",
+      "detail": "Line 6 looks up trimmed in cleaned, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.",
+      "elapsed_ms": 70506,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 15,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "fix",
+      "message": "Revise the implementation",
+      "detail": "",
+      "elapsed_ms": 70506,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 16,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "fix",
+      "message": "Candidate v2",
+      "detail": "def clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "elapsed_ms": 86297,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 17,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Review candidate against the same signature",
+      "detail": "clean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations",
+      "elapsed_ms": 86299,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 18,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Rerun every frozen check",
+      "detail": "",
+      "elapsed_ms": 86299,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 19,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v2 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 86447,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 20,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 86448,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 21,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 86687,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "sha256": "e4fdb35420c039e8b99d5f2058cac1d0cc55445a1ee01a7c48a4ae2a9ee05532",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 4,
+        "ok": false,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              "  123  ",
+              "  123  ",
+              "  456  ",
+              "  789  "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  123  ', '  123  ', '  456  ', '  789  '])",
+            "expected_repr": "['123', '456', '789']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123', '456', '789']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "  ABC  ",
+              "  abc  ",
+              "  def  ",
+              "  DEF  "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+            "expected_repr": "['ABC', 'def']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "['ABC', 'def', 'DEF']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              "  001  ",
+              "  002  ",
+              "  003  ",
+              "  001  "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  001  ', '  002  ', '  003  ', '  001  '])",
+            "expected_repr": "['001', '002', '003']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['001', '002', '003']"
+          },
+          {
+            "name": "test_coder_b_leading_zeros",
+            "arg": [
+              "  00123",
+              "00456",
+              "  00789"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  00123', '00456', '  00789'])",
+            "expected_repr": "['00123', '00456', '00789']",
+            "raises": "",
+            "origin": "coder-b:leading_zeros",
+            "source_finding": "Leading zeros should not be dropped",
+            "status": "pass",
+            "actual": "['00123', '00456', '00789']"
+          },
+          {
+            "name": "test_coder_b_mixed_case",
+            "arg": [
+              "ABC",
+              "abc",
+              "AbC",
+              "def",
+              "Def"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+            "expected_repr": "['ABC', 'def']",
+            "raises": "",
+            "origin": "coder-b:mixed_case",
+            "source_finding": "Casefolding should be applied but order should be preserved",
+            "status": "fail",
+            "actual": "['ABC', 'AbC', 'def', 'Def']"
+          },
+          {
+            "name": "test_coder_b_empty_and_blank",
+            "arg": [
+              "",
+              "  ",
+              "123",
+              "  456  ",
+              ""
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '123', '  456  ', ''])",
+            "expected_repr": "['123', '456']",
+            "raises": "",
+            "origin": "coder-b:empty_and_blank",
+            "source_finding": "Blanks and empty strings should be discarded",
+            "status": "pass",
+            "actual": "['123', '456']"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... FAIL\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nFAILED (failures=2)"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations",
+        "Line 6 looks up trimmed in cleaned, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines."
+      ],
+      "diff": ""
+    },
+    {
+      "code": "def clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+      "sha256": "4382ff02e01a8e3d8d01530b9d29a59a80bb4892ad6f441481b2ee1ec072b451",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": [
+              "  123  ",
+              "  123  ",
+              "  456  ",
+              "  789  "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  123  ', '  123  ', '  456  ', '  789  '])",
+            "expected_repr": "['123', '456', '789']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['123', '456', '789']"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": [
+              "  ABC  ",
+              "  abc  ",
+              "  def  ",
+              "  DEF  "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  '])",
+            "expected_repr": "['ABC', 'def']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['ABC', 'def']"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": [
+              "  001  ",
+              "  002  ",
+              "  003  ",
+              "  001  "
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  001  ', '  002  ', '  003  ', '  001  '])",
+            "expected_repr": "['001', '002', '003']",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "['001', '002', '003']"
+          },
+          {
+            "name": "test_coder_b_leading_zeros",
+            "arg": [
+              "  00123",
+              "00456",
+              "  00789"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['  00123', '00456', '  00789'])",
+            "expected_repr": "['00123', '00456', '00789']",
+            "raises": "",
+            "origin": "coder-b:leading_zeros",
+            "source_finding": "Leading zeros should not be dropped",
+            "status": "pass",
+            "actual": "['00123', '00456', '00789']"
+          },
+          {
+            "name": "test_coder_b_mixed_case",
+            "arg": [
+              "ABC",
+              "abc",
+              "AbC",
+              "def",
+              "Def"
+            ],
+            "index": null,
+            "expr": "clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def'])",
+            "expected_repr": "['ABC', 'def']",
+            "raises": "",
+            "origin": "coder-b:mixed_case",
+            "source_finding": "Casefolding should be applied but order should be preserved",
+            "status": "pass",
+            "actual": "['ABC', 'def']"
+          },
+          {
+            "name": "test_coder_b_empty_and_blank",
+            "arg": [
+              "",
+              "  ",
+              "123",
+              "  456  ",
+              ""
+            ],
+            "index": null,
+            "expr": "clean_checkins(['', '  ', '123', '  456  ', ''])",
+            "expected_repr": "['123', '456']",
+            "raises": "",
+            "origin": "coder-b:empty_and_blank",
+            "source_finding": "Blanks and empty strings should be discarded",
+            "status": "pass",
+            "actual": "['123', '456']"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "clean_checkins has no docstring",
+        "clean_checkins has no return type annotation",
+        "clean_checkins parameters lack type annotations"
+      ],
+      "diff": "--- draft.py\n+++ candidate.py\n@@ -1,9 +1,9 @@\n def clean_checkins(rows):\n     cleaned = set()\n     result = []\n     for row in rows:\n         trimmed = row.strip()\n-        if trimmed and trimmed not in cleaned:\n+        if trimmed and trimmed.casefold() not in cleaned:\n             cleaned.add(trimmed.casefold())\n             result.append(trimmed)\n     return result"
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_leading_zeros",
+      "origin": "coder-b:leading_zeros",
+      "finding": "Leading zeros should not be dropped",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_mixed_case",
+      "origin": "coder-b:mixed_case",
+      "finding": "Casefolding should be applied but order should be preserved",
+      "unique": true,
+      "before": "fail",
+      "after": "pass",
+      "resolved": true
+    },
+    {
+      "name": "test_coder_b_empty_and_blank",
+      "origin": "coder-b:empty_and_blank",
+      "finding": "Blanks and empty strings should be discarded",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 2,
+      "ok": false,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": [
+            " X2",
+            "x2 ",
+            "X3"
+          ],
+          "index": null,
+          "expr": "clean_checkins([' X2', 'x2 ', 'X3'])",
+          "expected_repr": "['X2', 'X3']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['X2', 'X3']"
+        },
+        {
+          "name": "test_external_1",
+          "arg": [
+            "\t",
+            "001",
+            "1",
+            "  "
+          ],
+          "index": null,
+          "expr": "clean_checkins(['\\t', '001', '1', '  '])",
+          "expected_repr": "['001', '1']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['001', '1']"
+        },
+        {
+          "name": "test_external_2",
+          "arg": [
+            "Groß",
+            "GROSS",
+            "Lee"
+          ],
+          "index": null,
+          "expr": "clean_checkins(['Groß', 'GROSS', 'Lee'])",
+          "expected_repr": "['Groß', 'Lee']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "fail",
+          "actual": "['Groß', 'GROSS', 'Lee']"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... FAIL\n\nRan 3 tests\nFAILED (failures=1)"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": [
+            " X2",
+            "x2 ",
+            "X3"
+          ],
+          "index": null,
+          "expr": "clean_checkins([' X2', 'x2 ', 'X3'])",
+          "expected_repr": "['X2', 'X3']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['X2', 'X3']"
+        },
+        {
+          "name": "test_external_1",
+          "arg": [
+            "\t",
+            "001",
+            "1",
+            "  "
+          ],
+          "index": null,
+          "expr": "clean_checkins(['\\t', '001', '1', '  '])",
+          "expected_repr": "['001', '1']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['001', '1']"
+        },
+        {
+          "name": "test_external_2",
+          "arg": [
+            "Groß",
+            "GROSS",
+            "Lee"
+          ],
+          "index": null,
+          "expr": "clean_checkins(['Groß', 'GROSS', 'Lee'])",
+          "expected_repr": "['Groß', 'Lee']",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "['Groß', 'Lee']"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 3,
+    "baseline_passed": 2,
+    "total": 6,
+    "passed": 4,
+    "draft_sha256": "e4fdb35420c039e8b99d5f2058cac1d0cc55445a1ee01a7c48a4ae2a9ee05532",
+    "extra_failures": 1
+  },
+  "final_code": "def clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 1,
+  "report_markdown": "# AgentCrew Report — Event check-ins\n\n**LIVE MODE** · PASSED\nRequested live · crew · 1 repair(s) · 86687 ms\n\nClean a list of attendee IDs. Trim whitespace, discard blanks and deduplicate using casefold(). Keep the first trimmed spelling and order. Return a list of strings. Never drop leading zeros.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nedges → model\nreview → static\nbaseline → model\nexecution → local\nrepair_1 → model\nvalidation → local\n```\n\n## Same draft, different tests\nBaseline passed 2/3. With Coder-B, 4/6 passed. 1 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [tester-baseline]\nclean_checkins(['  123  ', '  123  ', '  456  ', '  789  ']) → ['123', '456', '789']\n```\n```text\ntest_baseline_1 [tester-baseline]\nclean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  ']) → ['ABC', 'def']\n```\n```text\ntest_baseline_2 [tester-baseline]\nclean_checkins(['  001  ', '  002  ', '  003  ', '  001  ']) → ['001', '002', '003']\n```\n```text\ntest_coder_b_leading_zeros [coder-b:leading_zeros]\nclean_checkins(['  00123', '00456', '  00789']) → ['00123', '00456', '00789']\nLeading zeros should not be dropped\n```\n```text\ntest_coder_b_mixed_case [coder-b:mixed_case]\nclean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def']) → ['ABC', 'def']\nCasefolding should be applied but order should be preserved\n```\n```text\ntest_coder_b_empty_and_blank [coder-b:empty_and_blank]\nclean_checkins(['', '  ', '123', '  456  ', '']) → ['123', '456']\nBlanks and empty strings should be discarded\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 e4fdb35420c039e8b99d5f2058cac1d0cc55445a1ee01a7c48a4ae2a9ee05532\n```python\ndef clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\nLine 6 looks up trimmed in cleaned, but line 7 stores trimmed.casefold(). Use the same key expression trimmed.casefold() on both lines.\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... FAIL\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nFAILED (failures=2)\n```\n```text\ntest_baseline_1 [tester-baseline] clean_checkins(['  ABC  ', '  abc  ', '  def  ', '  DEF  ']) expected ['ABC', 'def'], observed ['ABC', 'def', 'DEF']\ntest_coder_b_mixed_case [coder-b:mixed_case] clean_checkins(['ABC', 'abc', 'AbC', 'def', 'Def']) expected ['ABC', 'def'], observed ['ABC', 'AbC', 'def', 'Def'] | Casefolding should be applied but order should be preserved\n```\n\n## Revision 2 · model · Bounded AST\nSHA-256 4382ff02e01a8e3d8d01530b9d29a59a80bb4892ad6f441481b2ee1ec072b451\n```python\ndef clean_checkins(rows):\n    cleaned = set()\n    result = []\n    for row in rows:\n        trimmed = row.strip()\n        if trimmed and trimmed.casefold() not in cleaned:\n            cleaned.add(trimmed.casefold())\n            result.append(trimmed)\n    return result\n```\n```text\nclean_checkins has no docstring\nclean_checkins has no return type annotation\nclean_checkins parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_leading_zeros ... ok\ntest_coder_b_mixed_case ... ok\ntest_coder_b_empty_and_blank ... ok\n\nRan 6 tests\nOK\n```\n\n## Draft to final\n```diff\n--- draft.py\n+++ candidate.py\n@@ -1,9 +1,9 @@\n def clean_checkins(rows):\n     cleaned = set()\n     result = []\n     for row in rows:\n         trimmed = row.strip()\n-        if trimmed and trimmed not in cleaned:\n+        if trimmed and trimmed.casefold() not in cleaned:\n             cleaned.add(trimmed.casefold())\n             result.append(trimmed)\n     return result\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 2/3\n```text\npass  clean_checkins([' X2', 'x2 ', 'X3'])  expected ['X2', 'X3']  observed ['X2', 'X3']\npass  clean_checkins(['\\t', '001', '1', '  '])  expected ['001', '1']  observed ['001', '1']\nfail  clean_checkins(['Groß', 'GROSS', 'Lee'])  expected ['Groß', 'Lee']  observed ['Groß', 'GROSS', 'Lee']\n```\n\nFinal · 3/3\n```text\npass  clean_checkins([' X2', 'x2 ', 'X3'])  expected ['X2', 'X3']  observed ['X2', 'X3']\npass  clean_checkins(['\\t', '001', '1', '  '])  expected ['001', '1']  observed ['001', '1']\npass  clean_checkins(['Groß', 'GROSS', 'Lee'])  expected ['Groß', 'Lee']  observed ['Groß', 'Lee']\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Planner [plan] Freeze clean_checkins(rows)\n03. 13808 ms  Planner [plan] Contract shared with both coders\n04. 13810 ms  Coder-A [code] Prepare the first revision\n05. 13810 ms  Coder-B [code] Find independent edge cases\n06. 29926 ms  Coder-A [code] Draft ready · clean_checkins\n07. 46057 ms  Coder-B [code] 3 proposed edge cases\n08. 46058 ms  Reviewer [review] Check the signature and each probe\n09. 46059 ms  Reviewer [review] Signature checked · 3 verified probes\n10. 46059 ms  Tester [test] Build the baseline and freeze the suite\n11. 70337 ms  Tester [test] 6 checks ready\n12. 70505 ms  Tester [test] v1 · 4/6 passed\n13. 70505 ms  Tester [test] Return only failing probes to the author\n14. 70506 ms  Reviewer [review] Send a static diagnosis to Coder-A\n15. 70506 ms  Coder-A [fix] Revise the implementation\n16. 86297 ms  Coder-A [fix] Candidate v2\n17. 86299 ms  Reviewer [review] Review candidate against the same signature\n18. 86299 ms  Tester [test] Rerun every frozen check\n19. 86447 ms  Tester [test] v2 · 6/6 passed\n20. 86448 ms  Merger [merge] Freeze both versions for independent checks\n21. 86687 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 30
+}

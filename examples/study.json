@@ -1,0 +1,109 @@
+{
+  "kind": "solo",
+  "rows": [
+    {
+      "key": "clean_checkins",
+      "title": "Event check-ins",
+      "validation_count": 3,
+      "solo": {
+        "status": "missed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 350,
+        "draft": 2,
+        "final": 2,
+        "elapsed_ms": 66618,
+        "error": "",
+        "sha256": "fdfed0f309ecad0b8d3007abe7e262c5acfc998f4750f828e3600baddfe771ba",
+        "unique": 3
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 397,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 70430,
+        "error": "",
+        "sha256": "55bc3b6003892a298f0d700cde00daf0c46e1462afefcc3b3bfcbae78ae1a3a5",
+        "unique": 6
+      }
+    },
+    {
+      "key": "fibonacci",
+      "title": "Fibonacci function",
+      "validation_count": 3,
+      "crew": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 358,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 49834,
+        "error": "",
+        "sha256": "380b8889da0226f6f49024f6887a92957af1ccd64e4b1d1a46100b3cc63755f9",
+        "unique": 5
+      },
+      "solo": {
+        "status": "missed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 228,
+        "draft": 2,
+        "final": 2,
+        "elapsed_ms": 44485,
+        "error": "",
+        "sha256": "7b4875f95c13b2df01d663d4db5338f7b562bc89f50da78d86c382504a48fcc9",
+        "unique": 3
+      }
+    },
+    {
+      "key": "word_count",
+      "title": "Word counter",
+      "validation_count": 3,
+      "solo": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 287,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 51963,
+        "error": "",
+        "sha256": "27b554f027f4e3f693b0dfd4ffe2cbf8045614be07c63345c6919ffdfe518eb3",
+        "unique": 4
+      },
+      "crew": {
+        "status": "passed",
+        "mode": "live",
+        "repairs": 0,
+        "checks": 6,
+        "calls": 4,
+        "tokens": 337,
+        "draft": 3,
+        "final": 3,
+        "elapsed_ms": 52088,
+        "error": "",
+        "sha256": "6a119a257bfbc0ad747b2bc61257ce19986981975bed92b143ec1995cd6f6cb3",
+        "unique": 5
+      }
+    }
+  ],
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "max_calls_each": 6,
+  "max_tokens_per_response": 640,
+  "budget_s_each": 240,
+  "created_utc": "2026-12-26T12:08:53Z"
+}

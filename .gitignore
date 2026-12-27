@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.venv/
+.ruff_cache/
+*.gguf
+*.onnx
+*.bin
+*.key
+*.pem
+*.log
+.DS_Store
+.screens/

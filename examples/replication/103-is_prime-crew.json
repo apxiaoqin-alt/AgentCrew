@@ -1,0 +1,537 @@
+{
+  "task": "is_prime",
+  "key": "is_prime",
+  "spec_title": "Primality test",
+  "signature": "is_prime(n)",
+  "contract": "Return True if n is a prime number.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "crew",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 45639,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "edges": "model",
+    "review": "static",
+    "baseline": "model",
+    "execution": "local",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Planner",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 14641,
+      "response": true,
+      "completion_tokens": 100,
+      "prompt_tokens": 71
+    },
+    {
+      "agent": "Coder-A",
+      "stage": "draft",
+      "start_ms": 14644,
+      "end_ms": 37949,
+      "response": true,
+      "completion_tokens": 121,
+      "prompt_tokens": 231
+    },
+    {
+      "agent": "Coder-B",
+      "stage": "edges",
+      "start_ms": 14642,
+      "end_ms": 38521,
+      "response": true,
+      "completion_tokens": 125,
+      "prompt_tokens": 232
+    },
+    {
+      "agent": "Tester",
+      "stage": "baseline",
+      "start_ms": 38523,
+      "end_ms": 45330,
+      "response": true,
+      "completion_tokens": 36,
+      "prompt_tokens": 202
+    }
+  ],
+  "coder_b_enabled": true,
+  "coder_b_findings": [
+    {
+      "id": "negative",
+      "text": "The function should handle negative numbers correctly.",
+      "expr": "is_prime(-1)",
+      "expected_repr": "False",
+      "raises": ""
+    },
+    {
+      "id": "one",
+      "text": "The function should return False for 1, as it is not a prime number.",
+      "expr": "is_prime(1)",
+      "expected_repr": "False",
+      "raises": ""
+    },
+    {
+      "id": "two",
+      "text": "The function should return True for 2, as it is the smallest prime number.",
+      "expr": "is_prime(2)",
+      "expected_repr": "True",
+      "raises": ""
+    }
+  ],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": 2,
+      "index": null,
+      "expr": "is_prime(2)",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 17,
+      "index": null,
+      "expr": "is_prime(17)",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": 1,
+      "index": null,
+      "expr": "is_prime(1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "tester-baseline",
+      "source_finding": ""
+    },
+    {
+      "name": "test_coder_b_negative",
+      "arg": -1,
+      "index": null,
+      "expr": "is_prime(-1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "coder-b:negative",
+      "source_finding": "The function should handle negative numbers correctly."
+    },
+    {
+      "name": "test_coder_b_one",
+      "arg": 1,
+      "index": null,
+      "expr": "is_prime(1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "coder-b:one",
+      "source_finding": "The function should return False for 1, as it is not a prime number."
+    },
+    {
+      "name": "test_coder_b_two",
+      "arg": 2,
+      "index": null,
+      "expr": "is_prime(2)",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "coder-b:two",
+      "source_finding": "The function should return True for 2, as it is the smallest prime number."
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Freeze is_prime(n)",
+      "detail": "Return True if n is a prime number.",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Planner",
+      "role": "planner",
+      "kind": "plan",
+      "message": "Contract shared with both coders",
+      "detail": "**Coder-A:** Implement the `is_prime(n)` function using a loop to check divisibility from 2 to the square root of n. Return True if n is only divisible by 1 and itself, otherwise return False. **Coder-B:** Independently verify the correctness of Coder-A's implementation by testing various cases including edge cases like 0, 1, 2, and large prime numbers. Ensure the function handles non-integer inputs gracefully by returning an appropriate error message.",
+      "elapsed_ms": 14641,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Prepare the first revision",
+      "detail": "",
+      "elapsed_ms": 14642,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 5,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "Find independent edge cases",
+      "detail": "",
+      "elapsed_ms": 14642,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 6,
+      "agent": "Coder-A",
+      "role": "coder",
+      "kind": "code",
+      "message": "Draft ready · is_prime",
+      "detail": "def is_prime(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer.\")\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n",
+      "elapsed_ms": 37949,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 7,
+      "agent": "Coder-B",
+      "role": "coder",
+      "kind": "code",
+      "message": "3 proposed edge cases",
+      "detail": "negative · The function should handle negative numbers correctly.  is_prime(-1)\none · The function should return False for 1, as it is not a prime number.  is_prime(1)\ntwo · The function should return True for 2, as it is the smallest prime number.  is_prime(2)",
+      "elapsed_ms": 38521,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 8,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Check the signature and each probe",
+      "detail": "",
+      "elapsed_ms": 38521,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Reviewer",
+      "role": "reviewer",
+      "kind": "review",
+      "message": "Signature checked · 3 verified probes",
+      "detail": "is_prime has no docstring\nis_prime has no return type annotation\nis_prime parameters lack type annotations\nnegative → is_prime(-1) checked against is_prime\none → is_prime(1) checked against is_prime\ntwo → is_prime(2) checked against is_prime",
+      "elapsed_ms": 38523,
+      "state": "done",
+      "source": "static"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Build the baseline and freeze the suite",
+      "detail": "",
+      "elapsed_ms": 38523,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [tester-baseline] \ntest_baseline_1 [tester-baseline] \ntest_baseline_2 [tester-baseline] \ntest_coder_b_negative [coder-b:negative] The function should handle negative numbers correctly.\ntest_coder_b_one [coder-b:one] The function should return False for 1, as it is not a prime number.\ntest_coder_b_two [coder-b:two] The function should return True for 2, as it is the smallest prime number.",
+      "elapsed_ms": 45331,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_one ... ok\ntest_coder_b_two ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 45437,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 13,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 45437,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 14,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 45639,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def is_prime(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer.\")\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n",
+      "sha256": "1460145167fbcd481e4337e33e0c106ce64c26518634cb38dd41225b8160b6b7",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": 2,
+            "index": null,
+            "expr": "is_prime(2)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 17,
+            "index": null,
+            "expr": "is_prime(17)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": 1,
+            "index": null,
+            "expr": "is_prime(1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "tester-baseline",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_coder_b_negative",
+            "arg": -1,
+            "index": null,
+            "expr": "is_prime(-1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "coder-b:negative",
+            "source_finding": "The function should handle negative numbers correctly.",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_coder_b_one",
+            "arg": 1,
+            "index": null,
+            "expr": "is_prime(1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "coder-b:one",
+            "source_finding": "The function should return False for 1, as it is not a prime number.",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_coder_b_two",
+            "arg": 2,
+            "index": null,
+            "expr": "is_prime(2)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "coder-b:two",
+            "source_finding": "The function should return True for 2, as it is the smallest prime number.",
+            "status": "pass",
+            "actual": "True"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_one ... ok\ntest_coder_b_two ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "is_prime has no docstring",
+        "is_prime has no return type annotation",
+        "is_prime parameters lack type annotations"
+      ],
+      "diff": ""
+    }
+  ],
+  "contributions": [
+    {
+      "name": "test_coder_b_negative",
+      "origin": "coder-b:negative",
+      "finding": "The function should handle negative numbers correctly.",
+      "unique": true,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_one",
+      "origin": "coder-b:one",
+      "finding": "The function should return False for 1, as it is not a prime number.",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    },
+    {
+      "name": "test_coder_b_two",
+      "origin": "coder-b:two",
+      "finding": "The function should return True for 2, as it is the smallest prime number.",
+      "unique": false,
+      "before": "pass",
+      "after": "pass",
+      "resolved": false
+    }
+  ],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -7,
+          "index": null,
+          "expr": "is_prime(-7)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 49,
+          "index": null,
+          "expr": "is_prime(49)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 3,
+          "index": null,
+          "expr": "is_prime(3)",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -7,
+          "index": null,
+          "expr": "is_prime(-7)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 49,
+          "index": null,
+          "expr": "is_prime(49)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 3,
+          "index": null,
+          "expr": "is_prime(3)",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 3,
+    "baseline_passed": 3,
+    "total": 6,
+    "passed": 6,
+    "draft_sha256": "1460145167fbcd481e4337e33e0c106ce64c26518634cb38dd41225b8160b6b7",
+    "extra_failures": 0
+  },
+  "final_code": "def is_prime(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer.\")\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_one ... ok\ntest_coder_b_two ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 0,
+  "report_markdown": "# AgentCrew Report — Primality test\n\n**LIVE MODE** · PASSED\nRequested live · crew · 0 repair(s) · 45639 ms\n\nReturn True if n is a prime number.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nedges → model\nreview → static\nbaseline → model\nexecution → local\nvalidation → local\n```\n\n## Same draft, different tests\nBaseline passed 3/3. With Coder-B, 6/6 passed. 0 additional failing input(s).\nThis compares coverage on a frozen draft. It does not measure solo AI performance.\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [tester-baseline]\nis_prime(2) → True\n```\n```text\ntest_baseline_1 [tester-baseline]\nis_prime(17) → True\n```\n```text\ntest_baseline_2 [tester-baseline]\nis_prime(1) → False\n```\n```text\ntest_coder_b_negative [coder-b:negative]\nis_prime(-1) → False\nThe function should handle negative numbers correctly.\n```\n```text\ntest_coder_b_one [coder-b:one]\nis_prime(1) → False\nThe function should return False for 1, as it is not a prime number.\n```\n```text\ntest_coder_b_two [coder-b:two]\nis_prime(2) → True\nThe function should return True for 2, as it is the smallest prime number.\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 1460145167fbcd481e4337e33e0c106ce64c26518634cb38dd41225b8160b6b7\n```python\ndef is_prime(n):\n    if not isinstance(n, int):\n        raise TypeError(\"Input must be an integer.\")\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n```\n```text\nis_prime has no docstring\nis_prime has no return type annotation\nis_prime parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_coder_b_negative ... ok\ntest_coder_b_one ... ok\ntest_coder_b_two ... ok\n\nRan 6 tests\nOK\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 3/3\n```text\npass  is_prime(-7)  expected False  observed False\npass  is_prime(49)  expected False  observed False\npass  is_prime(3)  expected True  observed True\n```\n\nFinal · 3/3\n```text\npass  is_prime(-7)  expected False  observed False\npass  is_prime(49)  expected False  observed False\npass  is_prime(3)  expected True  observed True\n```\n\n## Crew timeline\n```text\n01. 0 ms  Planner [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Planner [plan] Freeze is_prime(n)\n03. 14641 ms  Planner [plan] Contract shared with both coders\n04. 14642 ms  Coder-A [code] Prepare the first revision\n05. 14642 ms  Coder-B [code] Find independent edge cases\n06. 37949 ms  Coder-A [code] Draft ready · is_prime\n07. 38521 ms  Coder-B [code] 3 proposed edge cases\n08. 38521 ms  Reviewer [review] Check the signature and each probe\n09. 38523 ms  Reviewer [review] Signature checked · 3 verified probes\n10. 38523 ms  Tester [test] Build the baseline and freeze the suite\n11. 45331 ms  Tester [test] 6 checks ready\n12. 45437 ms  Tester [test] v1 · 6/6 passed\n13. 45437 ms  Merger [merge] Freeze both versions for independent checks\n14. 45639 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 103,
+  "sequence": 38
+}

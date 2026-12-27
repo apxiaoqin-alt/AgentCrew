@@ -1,0 +1,577 @@
+{
+  "task": "is_prime",
+  "key": "is_prime",
+  "spec_title": "Primality test",
+  "signature": "is_prime(n)",
+  "contract": "Return True if n is a prime number.",
+  "mode": "live",
+  "requested_mode": "live",
+  "backend": "llm",
+  "track": "solo",
+  "model": "Qwen2.5-Coder-7B-Instruct-Q4_K_M",
+  "endpoint": "127.0.0.1",
+  "status": "passed",
+  "error": "",
+  "elapsed_ms": 62247,
+  "fallback_occurred": false,
+  "fallback_reasons": [],
+  "sources": {
+    "plan": "model",
+    "draft": "model",
+    "self_tests": "model",
+    "second_look": "model",
+    "execution": "local",
+    "repair_1": "model",
+    "validation": "local"
+  },
+  "calls": [
+    {
+      "agent": "Solo",
+      "stage": "plan",
+      "start_ms": 0,
+      "end_ms": 24802,
+      "response": true,
+      "completion_tokens": 169,
+      "prompt_tokens": 49
+    },
+    {
+      "agent": "Solo",
+      "stage": "draft",
+      "start_ms": 24802,
+      "end_ms": 37260,
+      "response": true,
+      "completion_tokens": 74,
+      "prompt_tokens": 286
+    },
+    {
+      "agent": "Solo",
+      "stage": "self_tests",
+      "start_ms": 37261,
+      "end_ms": 45418,
+      "response": true,
+      "completion_tokens": 35,
+      "prompt_tokens": 343
+    },
+    {
+      "agent": "Solo",
+      "stage": "second_look",
+      "start_ms": 45418,
+      "end_ms": 49661,
+      "response": true,
+      "completion_tokens": 27,
+      "prompt_tokens": 361
+    },
+    {
+      "agent": "Solo",
+      "stage": "repair_1",
+      "start_ms": 49776,
+      "end_ms": 61902,
+      "response": true,
+      "completion_tokens": 59,
+      "prompt_tokens": 308
+    }
+  ],
+  "coder_b_enabled": false,
+  "coder_b_findings": [],
+  "generated_tests": [
+    {
+      "name": "test_baseline_0",
+      "arg": -1,
+      "index": null,
+      "expr": "is_prime(-1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_1",
+      "arg": 1,
+      "index": null,
+      "expr": "is_prime(1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_2",
+      "arg": 2,
+      "index": null,
+      "expr": "is_prime(2)",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_3",
+      "arg": -1,
+      "index": null,
+      "expr": "is_prime(-1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_4",
+      "arg": 1,
+      "index": null,
+      "expr": "is_prime(1)",
+      "expected_repr": "False",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    },
+    {
+      "name": "test_baseline_5",
+      "arg": 2,
+      "index": null,
+      "expr": "is_prime(2)",
+      "expected_repr": "True",
+      "raises": "",
+      "origin": "solo",
+      "source_finding": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "info",
+      "message": "Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 2,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "plan",
+      "message": "Solo programmer · self-review allowed",
+      "detail": "",
+      "elapsed_ms": 0,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 3,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "code",
+      "message": "Draft ready for self-review",
+      "detail": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        raise ValueError(\"Input must be an integer greater than 1\")\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+      "elapsed_ms": 37261,
+      "state": "running",
+      "source": "model"
+    },
+    {
+      "seq": 4,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "test",
+      "message": "Selected 6 self-checks",
+      "detail": "",
+      "elapsed_ms": 49661,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 5,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "6 checks ready",
+      "detail": "test_baseline_0 [solo] \ntest_baseline_1 [solo] \ntest_baseline_2 [solo] \ntest_baseline_3 [solo] \ntest_baseline_4 [solo] \ntest_baseline_5 [solo] ",
+      "elapsed_ms": 49661,
+      "state": "running",
+      "source": "local"
+    },
+    {
+      "seq": 6,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v1 · 2/6 passed",
+      "detail": "test_baseline_0 ... FAIL\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... FAIL\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=4)",
+      "elapsed_ms": 49775,
+      "state": "failed",
+      "source": "local"
+    },
+    {
+      "seq": 7,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Return only failing probes to the author",
+      "detail": "test_baseline_0 [solo] is_prime(-1) expected False, observed raises ValueError\ntest_baseline_1 [solo] is_prime(1) expected False, observed raises ValueError\ntest_baseline_3 [solo] is_prime(-1) expected False, observed raises ValueError\ntest_baseline_4 [solo] is_prime(1) expected False, observed raises ValueError",
+      "elapsed_ms": 49775,
+      "state": "",
+      "source": ""
+    },
+    {
+      "seq": 8,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "fix",
+      "message": "Revise the implementation",
+      "detail": "",
+      "elapsed_ms": 49775,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 9,
+      "agent": "Solo",
+      "role": "solo",
+      "kind": "fix",
+      "message": "Candidate v2",
+      "detail": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+      "elapsed_ms": 61902,
+      "state": "done",
+      "source": "model"
+    },
+    {
+      "seq": 10,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "Rerun every frozen check",
+      "detail": "",
+      "elapsed_ms": 61903,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 11,
+      "agent": "Tester",
+      "role": "tester",
+      "kind": "test",
+      "message": "v2 · 6/6 passed",
+      "detail": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+      "elapsed_ms": 62044,
+      "state": "done",
+      "source": "local"
+    },
+    {
+      "seq": 12,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "Freeze both versions for independent checks",
+      "detail": "",
+      "elapsed_ms": 62044,
+      "state": "running",
+      "source": ""
+    },
+    {
+      "seq": 13,
+      "agent": "Merger",
+      "role": "merger",
+      "kind": "merge",
+      "message": "All suites passed",
+      "detail": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK",
+      "elapsed_ms": 62247,
+      "state": "done",
+      "source": "local"
+    }
+  ],
+  "versions": [
+    {
+      "code": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        raise ValueError(\"Input must be an integer greater than 1\")\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+      "sha256": "b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 2,
+        "ok": false,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": -1,
+            "index": null,
+            "expr": "is_prime(-1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 1,
+            "index": null,
+            "expr": "is_prime(1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": 2,
+            "index": null,
+            "expr": "is_prime(2)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": -1,
+            "index": null,
+            "expr": "is_prime(-1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": 1,
+            "index": null,
+            "expr": "is_prime(1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "fail",
+            "actual": "raises ValueError"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": 2,
+            "index": null,
+            "expr": "is_prime(2)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          }
+        ],
+        "output": "test_baseline_0 ... FAIL\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... FAIL\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=4)"
+      },
+      "review": [
+        "is_prime has no docstring",
+        "is_prime has no return type annotation",
+        "is_prime parameters lack type annotations"
+      ],
+      "diff": ""
+    },
+    {
+      "code": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+      "sha256": "4124195cdd7a8b42263dbdd981240d3f3aad4dbcfb6736fad85f0135b4148a8c",
+      "source": "model",
+      "suite": {
+        "engine": "Bounded AST",
+        "count": 6,
+        "passed": 6,
+        "ok": true,
+        "rows": [
+          {
+            "name": "test_baseline_0",
+            "arg": -1,
+            "index": null,
+            "expr": "is_prime(-1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_baseline_1",
+            "arg": 1,
+            "index": null,
+            "expr": "is_prime(1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_baseline_2",
+            "arg": 2,
+            "index": null,
+            "expr": "is_prime(2)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          },
+          {
+            "name": "test_baseline_3",
+            "arg": -1,
+            "index": null,
+            "expr": "is_prime(-1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_baseline_4",
+            "arg": 1,
+            "index": null,
+            "expr": "is_prime(1)",
+            "expected_repr": "False",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "False"
+          },
+          {
+            "name": "test_baseline_5",
+            "arg": 2,
+            "index": null,
+            "expr": "is_prime(2)",
+            "expected_repr": "True",
+            "raises": "",
+            "origin": "solo",
+            "source_finding": "",
+            "status": "pass",
+            "actual": "True"
+          }
+        ],
+        "output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK"
+      },
+      "review": [
+        "is_prime has no docstring",
+        "is_prime has no return type annotation",
+        "is_prime parameters lack type annotations"
+      ],
+      "diff": "--- draft.py\n+++ candidate.py\n@@ -1,7 +1,7 @@\n def is_prime(n):\n     if not isinstance(n, int) or n <= 1:\n-        raise ValueError(\"Input must be an integer greater than 1\")\n+        return False\n     for i in range(2, int(n**0.5) + 1):\n         if n % i == 0:\n             return False\n     return True"
+    }
+  ],
+  "contributions": [],
+  "validation": {
+    "draft": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 2,
+      "ok": false,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -7,
+          "index": null,
+          "expr": "is_prime(-7)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "fail",
+          "actual": "raises ValueError"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 49,
+          "index": null,
+          "expr": "is_prime(49)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 3,
+          "index": null,
+          "expr": "is_prime(3)",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        }
+      ],
+      "output": "test_external_0 ... FAIL\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nFAILED (failures=1)"
+    },
+    "final": {
+      "engine": "Bounded AST",
+      "count": 3,
+      "passed": 3,
+      "ok": true,
+      "rows": [
+        {
+          "name": "test_external_0",
+          "arg": -7,
+          "index": null,
+          "expr": "is_prime(-7)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_1",
+          "arg": 49,
+          "index": null,
+          "expr": "is_prime(49)",
+          "expected_repr": "False",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "False"
+        },
+        {
+          "name": "test_external_2",
+          "arg": 3,
+          "index": null,
+          "expr": "is_prime(3)",
+          "expected_repr": "True",
+          "raises": "",
+          "origin": "validation",
+          "source_finding": "",
+          "status": "pass",
+          "actual": "True"
+        }
+      ],
+      "output": "test_external_0 ... ok\ntest_external_1 ... ok\ntest_external_2 ... ok\n\nRan 3 tests\nOK"
+    }
+  },
+  "comparison": {
+    "baseline_total": 6,
+    "baseline_passed": 2,
+    "total": 6,
+    "passed": 2,
+    "draft_sha256": "b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd",
+    "extra_failures": 0
+  },
+  "final_code": "def is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n",
+  "test_output": "test_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK",
+  "tests_passed": true,
+  "fix_rounds": 1,
+  "report_markdown": "# AgentCrew Report — Primality test\n\n**LIVE MODE** · PASSED\nRequested live · solo · 1 repair(s) · 62247 ms\n\nReturn True if n is a prime number.\n\nConfigured model and endpoint host\n```text\nQwen2.5-Coder-7B-Instruct-Q4_K_M @ 127.0.0.1\n```\n\n## Provenance\n```text\nplan → model\ndraft → model\nself_tests → model\nsecond_look → model\nexecution → local\nrepair_1 → model\nvalidation → local\n```\n\n## Generated tests (traceability)\n```text\ntest_baseline_0 [solo]\nis_prime(-1) → False\n```\n```text\ntest_baseline_1 [solo]\nis_prime(1) → False\n```\n```text\ntest_baseline_2 [solo]\nis_prime(2) → True\n```\n```text\ntest_baseline_3 [solo]\nis_prime(-1) → False\n```\n```text\ntest_baseline_4 [solo]\nis_prime(1) → False\n```\n```text\ntest_baseline_5 [solo]\nis_prime(2) → True\n```\n\n## Revision 1 · model · Bounded AST\nSHA-256 b2b7b6f23b002a459dc4e5e9605eb82781b025ddb624a126f7790e0dac9601fd\n```python\ndef is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        raise ValueError(\"Input must be an integer greater than 1\")\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\n```text\nis_prime has no docstring\nis_prime has no return type annotation\nis_prime parameters lack type annotations\n```\n```text\ntest_baseline_0 ... FAIL\ntest_baseline_1 ... FAIL\ntest_baseline_2 ... ok\ntest_baseline_3 ... FAIL\ntest_baseline_4 ... FAIL\ntest_baseline_5 ... ok\n\nRan 6 tests\nFAILED (failures=4)\n```\n```text\ntest_baseline_0 [solo] is_prime(-1) expected False, observed raises ValueError\ntest_baseline_1 [solo] is_prime(1) expected False, observed raises ValueError\ntest_baseline_3 [solo] is_prime(-1) expected False, observed raises ValueError\ntest_baseline_4 [solo] is_prime(1) expected False, observed raises ValueError\n```\n\n## Revision 2 · model · Bounded AST\nSHA-256 4124195cdd7a8b42263dbdd981240d3f3aad4dbcfb6736fad85f0135b4148a8c\n```python\ndef is_prime(n):\n    if not isinstance(n, int) or n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n```\n```text\nis_prime has no docstring\nis_prime has no return type annotation\nis_prime parameters lack type annotations\n```\n```text\ntest_baseline_0 ... ok\ntest_baseline_1 ... ok\ntest_baseline_2 ... ok\ntest_baseline_3 ... ok\ntest_baseline_4 ... ok\ntest_baseline_5 ... ok\n\nRan 6 tests\nOK\n```\n\n## Draft to final\n```diff\n--- draft.py\n+++ candidate.py\n@@ -1,7 +1,7 @@\n def is_prime(n):\n     if not isinstance(n, int) or n <= 1:\n-        raise ValueError(\"Input must be an integer greater than 1\")\n+        return False\n     for i in range(2, int(n**0.5) + 1):\n         if n % i == 0:\n             return False\n     return True\n```\n\n## External checks after freeze\nThese checks never entered the repair prompt. Inputs may overlap model proposals.\n\nDraft · 2/3\n```text\nfail  is_prime(-7)  expected False  observed raises ValueError\npass  is_prime(49)  expected False  observed False\npass  is_prime(3)  expected True  observed True\n```\n\nFinal · 3/3\n```text\npass  is_prime(-7)  expected False  observed False\npass  is_prime(49)  expected False  observed False\npass  is_prime(3)  expected True  observed True\n```\n\n## Crew timeline\n```text\n01. 0 ms  Solo [info] Live requested · Qwen2.5-Coder-7B-Instruct-Q4_K_M · 127.0.0.1\n02. 0 ms  Solo [plan] Solo programmer · self-review allowed\n03. 37261 ms  Solo [code] Draft ready for self-review\n04. 49661 ms  Solo [test] Selected 6 self-checks\n05. 49661 ms  Tester [test] 6 checks ready\n06. 49775 ms  Tester [test] v1 · 2/6 passed\n07. 49775 ms  Tester [test] Return only failing probes to the author\n08. 49775 ms  Solo [fix] Revise the implementation\n09. 61902 ms  Solo [fix] Candidate v2\n10. 61903 ms  Tester [test] Rerun every frozen check\n11. 62044 ms  Tester [test] v2 · 6/6 passed\n12. 62044 ms  Merger [merge] Freeze both versions for independent checks\n13. 62247 ms  Merger [merge] All suites passed\n```\n",
+  "study_seed": 17,
+  "sequence": 9
+}
